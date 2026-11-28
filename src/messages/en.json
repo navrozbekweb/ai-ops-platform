@@ -30,6 +30,8 @@
     "approvals": "Approvals",
     "documents": "Documents",
     "ai": "AI assistant",
+    "command-center": "AI Command Center",
+    "ai-tasks": "AI tasks",
     "audit": "Audit log",
     "settings": "System settings",
     "profile": "Profile"
@@ -651,6 +653,7 @@
       "doc_create": "Added a document",
       "doc_delete": "Deleted a document",
       "doc_download": "Downloaded a document file",
+      "ai_task_decision": "Decided on an AI task",
       "settings_update": "Changed settings",
       "profile_update": "Updated a profile",
       "password_change": "Changed a password"
@@ -680,5 +683,10 @@
     "allowed": "Allowed",
     "denied": "Not allowed",
     "note": "Permissions are checked on the server: a section hidden from the menu can't be opened with a direct link either."
+  },
+  "commandCenter": {
+    "reply": {
+      "attached": "{count} file(s) attached: {names}. In sample mode the file content is not read; with the real AI connected, text files (TXT, CSV) are read."
+    }
   }
 }

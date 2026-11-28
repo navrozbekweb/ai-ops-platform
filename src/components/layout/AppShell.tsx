@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Drawer } from "antd";
 import { SIDEBAR_COOKIE, type SidebarState } from "@/lib/layout";
 import { ToastProvider } from "@/components/ui/Toast";
+import { clearAllSensitiveLocalData } from "@/features/command-center/lib/tenantStorage";
 import { CommandPalette } from "./CommandPalette";
 import { Header } from "./Header";
 import { SidebarContent, type ShellUser } from "./Sidebar";
@@ -47,6 +48,8 @@ export function AppShell({
     try {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
+      // Umumiy kompyuterda keyingi foydalanuvchi AI suhbatlar keshini ko'rmasligi uchun.
+      clearAllSensitiveLocalData();
       router.replace(`/${locale}/login`);
       router.refresh();
     }
