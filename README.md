@@ -12,6 +12,7 @@ Korxona rahbari va xodimlari uchun AI biznes operatsion platformasi: rolga qarab
 - [Hafta 6 hisobi](./docs/weekly/hafta-6.md)
 - [Hafta 7 hisobi](./docs/weekly/hafta-7.md)
 - [Hafta 8 hisobi](./docs/weekly/hafta-8.md)
+- [Hafta 9 hisobi](./docs/weekly/hafta-9.md)
 - [Backendchi uchun qo'llanma](./docs/BACKENDCHI-UCHUN.md)
 
 ## Loyiha tuzilmasi

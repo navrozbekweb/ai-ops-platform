@@ -1,4 +1,5 @@
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { isSameOrigin } from "@/lib/api/guard";
 import { handleCommandCenterApi } from "@/lib/command-center/handler";
 import { createNextBffProxyHandler } from "@/lib/command-center/proxy";
 
@@ -13,7 +14,17 @@ async function route(
   context: { params: Promise<{ path: string[] }> },
 ) {
   const base = process.env.FASTAPI_BACKEND_URL?.trim();
-  if (base) return createNextBffProxyHandler({ fastApiBaseUrl: base })(request);
+  if (base) {
+    // Proksi cookie bilan ishlaydi, shuning uchun yozuvchi so'rovlar faqat shu saytdan kelishi kerak (CSRF).
+    const isWrite = !["GET", "HEAD", "OPTIONS"].includes(request.method);
+    if (isWrite && !isSameOrigin(request)) {
+      return NextResponse.json(
+        { error: { code: "FORBIDDEN", message: "Forbidden", status: 403 } },
+        { status: 403, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+    return createNextBffProxyHandler({ fastApiBaseUrl: base })(request);
+  }
   const { path } = await context.params;
   return handleCommandCenterApi(request, path);
 }
