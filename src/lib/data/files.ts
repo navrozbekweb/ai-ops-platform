@@ -59,12 +59,16 @@ export function sanitizeFileName(raw: string): string {
   return `${clean.slice(0, 110)}.${ext}`;
 }
 
-export function validateUpload(name: string, bytes: Uint8Array): Result<DocFile> {
+export function validateUpload(
+  name: string,
+  bytes: Uint8Array,
+  maxBytes: number = DOC_FILE_MAX_BYTES,
+): Result<DocFile> {
   const clean = sanitizeFileName(name);
   const ext = fileExtension(clean);
   if (!clean || !(ext in DOC_FILE_TYPES)) return fail("fileType");
   if (bytes.byteLength === 0) return fail("validation");
-  if (bytes.byteLength > DOC_FILE_MAX_BYTES) return fail("fileTooLarge");
+  if (bytes.byteLength > maxBytes) return fail("fileTooLarge");
   if (!contentMatches(ext, bytes)) return fail("fileType");
   return ok({ name: clean, size: bytes.byteLength, mime: DOC_FILE_TYPES[ext] });
 }

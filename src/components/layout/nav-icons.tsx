@@ -9,7 +9,9 @@ import {
   SafetyCertificateOutlined,
   SettingOutlined,
   TeamOutlined,
+  RobotOutlined,
   ThunderboltOutlined,
+  ScheduleOutlined,
   UserOutlined,
 } from "@ant-design/icons";
 import type { Section } from "@/lib/auth/roles";
@@ -24,6 +26,8 @@ const ICONS: Record<Section, ReactNode> = {
   approvals: <SafetyCertificateOutlined />,
   documents: <FileTextOutlined />,
   ai: <ThunderboltOutlined />,
+  "command-center": <RobotOutlined />,
+  "ai-tasks": <ScheduleOutlined />,
   audit: <AuditOutlined />,
   settings: <SettingOutlined />,
   profile: <UserOutlined />,

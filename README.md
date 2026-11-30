@@ -11,6 +11,8 @@ Korxona rahbari va xodimlari uchun AI biznes operatsion platformasi: rolga qarab
 - [Hafta 5 hisobi](./docs/weekly/hafta-5.md)
 - [Hafta 6 hisobi](./docs/weekly/hafta-6.md)
 - [Hafta 7 hisobi](./docs/weekly/hafta-7.md)
+- [Hafta 8 hisobi](./docs/weekly/hafta-8.md)
+- [Backendchi uchun qo'llanma](./docs/BACKENDCHI-UCHUN.md)
 
 ## Loyiha tuzilmasi
 
@@ -123,6 +125,8 @@ Kalit faqat serverda o'qiladi va brauzerga yuborilmaydi. Xarajat nazorati: javob
 | Korxona tahlili    | Admin, rahbar | KPI, holat va bo'limlar bo'yicha grafiklar, xodimlar yuklamasi (faqat o'qish)                          |
 | Audit jurnali      | Admin         | Foydalanuvchi, vazifa, hujjat va sozlamalardagi amallar tarixi                                         |
 | Tizim sozlamalari  | Admin         | Kompaniya nomi, AI yordamchini yoqish/o'chirish, email bildirishnomalari                               |
+| AI Markaz          | Hamma         | Suhbatlar tarixi, oqim bilan javob, fayl biriktirish (hafta 8)                                         |
+| AI vazifalar       | Admin, rahbar | AI agentlari vazifalari, tasdiqlash yoki rad etish (hafta 8)                                           |
 | Rollar va huquqlar | Admin         | Rol va bo'limlar matritsasi (faqat ko'rish)                                                            |
 
 Ma'lumotlar xotirada saqlanadi (mock): server qayta ishga tushsa, boshlang'ich holatga qaytadi, parol almashtirish va yuklangan fayllar ham.

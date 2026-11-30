@@ -276,7 +276,7 @@ test.describe("tahlil, audit, sozlamalar, rollar", () => {
       "Rollar va huquqlar",
     );
     const table = page.getByRole("table", { name: "Rollar va bo'limlar matritsasi" });
-    await expect(table.getByRole("row")).toHaveCount(13); // sarlavha + 12 bo'lim
+    await expect(table.getByRole("row")).toHaveCount(15); // sarlavha + 14 bo'lim
     const row = table.getByRole("row", { name: /^Audit jurnali/ });
     await expect(row.getByRole("img", { name: "Ruxsat bor" })).toHaveCount(1);
     await expect(row.getByRole("img", { name: "Ruxsat yo'q" })).toHaveCount(2);

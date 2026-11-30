@@ -30,6 +30,8 @@
     "approvals": "Tasdiqlash",
     "documents": "Hujjatlar",
     "ai": "AI yordamchi",
+    "command-center": "AI Markaz",
+    "ai-tasks": "AI vazifalar",
     "audit": "Audit jurnali",
     "settings": "Tizim sozlamalari",
     "profile": "Profil"
@@ -651,6 +653,7 @@
       "doc_create": "Hujjat qo'shdi",
       "doc_delete": "Hujjatni o'chirdi",
       "doc_download": "Hujjat faylini yuklab oldi",
+      "ai_task_decision": "AI vazifa bo'yicha qaror qabul qildi",
       "settings_update": "Sozlamalarni o'zgartirdi",
       "profile_update": "Profilni yangiladi",
       "password_change": "Parolni almashtirdi"
@@ -680,5 +683,10 @@
     "allowed": "Ruxsat bor",
     "denied": "Ruxsat yo'q",
     "note": "Ruxsatlar serverda tekshiriladi: menyuda ko'rinmagan bo'limga to'g'ridan-to'g'ri havola bilan ham kirib bo'lmaydi."
+  },
+  "commandCenter": {
+    "reply": {
+      "attached": "{count} ta fayl biriktirildi: {names}. Namunaviy rejimda fayl mazmuni o'qilmaydi; haqiqiy AI ulanganda matnli fayllar (TXT, CSV) o'qiladi."
+    }
   }
 }

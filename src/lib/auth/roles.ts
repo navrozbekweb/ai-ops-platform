@@ -16,6 +16,8 @@ export const SECTIONS = [
   "approvals",
   "documents",
   "ai",
+  "command-center",
+  "ai-tasks",
   "audit",
   "settings",
   "profile",
@@ -33,16 +35,27 @@ export type NavGroup = { id: NavGroupId; items: readonly Section[] };
 export const NAV_GROUPS_BY_ROLE: Record<Role, readonly NavGroup[]> = {
   admin: [
     { id: "overview", items: ["dashboard", "analytics"] },
-    { id: "work", items: ["tasks", "documents", "ai"] },
+    { id: "work", items: ["tasks", "documents", "ai", "command-center", "ai-tasks"] },
     { id: "administration", items: ["users", "roles", "audit", "settings"] },
   ],
   manager: [
     { id: "overview", items: ["dashboard", "analytics"] },
-    { id: "work", items: ["team", "tasks", "approvals", "documents", "ai"] },
+    {
+      id: "work",
+      items: [
+        "team",
+        "tasks",
+        "approvals",
+        "documents",
+        "ai",
+        "command-center",
+        "ai-tasks",
+      ],
+    },
   ],
   employee: [
     { id: "overview", items: ["dashboard"] },
-    { id: "work", items: ["tasks", "documents", "ai"] },
+    { id: "work", items: ["tasks", "documents", "ai", "command-center"] },
   ],
 };
 

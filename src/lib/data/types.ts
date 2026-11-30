@@ -61,6 +61,7 @@ export const AUDIT_ACTIONS = [
   "doc_create",
   "doc_delete",
   "doc_download",
+  "ai_task_decision",
   "settings_update",
   "profile_update",
   "password_change",
