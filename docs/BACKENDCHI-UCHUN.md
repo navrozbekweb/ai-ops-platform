@@ -58,16 +58,18 @@ Sahifalar (`src/app/[locale]/(app)/*/page.tsx`) server komponentlar: ma'lumotni 
 
 ## 3. Nimani almashtirish kerak
 
-| Hozir (mock)                                                    | Backendda                                                                            |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `src/lib/data/store.ts` (xotira, restartda yo'qoladi)           | Ma'lumotlar bazasi (jadvallar quyida). `db()` chaqiruvlari repository funksiyalariga |
-| `src/lib/data/service.ts`, `sections.ts` funksiyalari           | Backend API chaqiruvlari yoki bazaga so'rovlar; ruxsat qoidalari backendda           |
-| `src/lib/mock/users.ts` (`verifyCredentials`, `changePassword`) | Haqiqiy foydalanuvchi bazasi, parol hash (argon2id/bcrypt/scrypt), login tekshiruvi  |
-| `src/app/api/auth/forgot-password`, `reset-password`            | Pochta yuborish va bir martalik token (hozir demo havola javobda qaytadi)            |
-| `src/lib/ai/mock.ts`                                            | Kerak emas bo'lsa o'chiring; `live.ts` kalit bilan Claude'ga ulanadi                 |
-| `src/lib/mock/notifications.ts`                                 | Bildirishnomalar API'si                                                              |
-| `rateLimit` (`src/lib/api/guard.ts`, xotirada)                  | Markaziy limit (Redis va h.k.): serverless/ko'p nusxada xotira limiti ishlamaydi     |
-| `MOCK_AUTH_ENABLED`, `SHOW_DEMO_ACCOUNTS`                       | Olib tashlang (production'da mock kirish o'chiq bo'lishi kerak)                      |
+| Hozir (mock)                                                    | Backendda                                                                              |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `src/lib/data/store.ts` (xotira, restartda yo'qoladi)           | Ma'lumotlar bazasi (jadvallar quyida). `db()` chaqiruvlari repository funksiyalariga   |
+| `src/lib/data/service.ts`, `sections.ts` funksiyalari           | Backend API chaqiruvlari yoki bazaga so'rovlar; ruxsat qoidalari backendda             |
+| `src/lib/mock/users.ts` (`verifyCredentials`, `changePassword`) | Haqiqiy foydalanuvchi bazasi, parol hash (argon2id/bcrypt/scrypt), login tekshiruvi    |
+| `src/app/api/auth/forgot-password`, `reset-password`            | Pochta yuborish va bir martalik token (hozir demo havola javobda qaytadi)              |
+| `src/lib/data/files.ts` (hujjat fayllari, xotirada)             | Obyekt ombori (S3, Vercel Blob va h.k.); yozuvda faqat nom, hajm, tur, kalit           |
+| `src/lib/command-center/*`, `src/app/api/v1/[...path]` (mock)   | FastAPI: `FASTAPI_BACKEND_URL` qo'yilsa `/api/v1/*` o'shanga proksi bo'ladi (7-bo'lim) |
+| `src/lib/ai/mock.ts`                                            | Kerak emas bo'lsa o'chiring; `live.ts` kalit bilan Claude'ga ulanadi                   |
+| `src/lib/mock/notifications.ts`                                 | Bildirishnomalar API'si                                                                |
+| `rateLimit` (`src/lib/api/guard.ts`, xotirada)                  | Markaziy limit (Redis va h.k.): serverless/ko'p nusxada xotira limiti ishlamaydi       |
+| `MOCK_AUTH_ENABLED`, `SHOW_DEMO_ACCOUNTS`                       | Olib tashlang (production'da mock kirish o'chiq bo'lishi kerak)                        |
 
 Eng kam o'zgarish yo'li: `service.ts`/`sections.ts` funksiyalarining **imzosini saqlab**, ichini bazaga ko'chirish (ular allaqachon `Result<T>` qaytaradi va xato kodlari tayyor). Shunda sahifalar va API route'lar deyarli o'zgarmaydi. Ular hozir sinxron; bazaga o'tganda `async` bo'ladi va chaqiruvchilarga `await` qo'shiladi (TypeScript xatolari hammasini ko'rsatadi).
 
@@ -80,6 +82,8 @@ Bo'limlarga kirish `src/lib/auth/roles.ts` da (`NAV_GROUPS_BY_ROLE`): proxy (`sr
 | ----------------------------- | :---: | :-----: | :------: |
 | dashboard, profile            |   ✓   |    ✓    |    ✓     |
 | tasks, documents, ai          |   ✓   |    ✓    |    ✓     |
+| command-center (AI Markaz)    |   ✓   |    ✓    |    ✓     |
+| ai-tasks (AI vazifalar)       |   ✓   |    ✓    |          |
 | analytics (faqat o'qish)      |   ✓   |    ✓    |          |
 | team, approvals               |       |    ✓    |          |
 | users, roles, audit, settings |   ✓   |         |          |
@@ -96,25 +100,46 @@ Ma'lumot ko'rinishi:
 Hamma yo'llar `/api/...`, JSON, sessiya cookie bilan. O'zgartiruvchi so'rovlarda `Origin` sarlavhasi saytniki bo'lishi shart (CSRF qatlami). Muvaffaqiyat: `{ "ok": true, ...ma'lumot }`; xato: `{ "ok": false, "error": "<kod>" }`.
 Validatsiya sxemalari (Zod) so'rov tanasining aniq shaklini beradi: `src/lib/auth/schemas.ts`, `src/lib/schemas/directory.ts`, `src/lib/schemas/sections.ts`.
 
-| Metod va yo'l                    | Kim                 | Tana (sxema)                              | Javob                                      |
-| -------------------------------- | ------------------- | ----------------------------------------- | ------------------------------------------ |
-| POST `/api/auth/login`           | ochiq               | `loginSchema` (email, password, locale)   | `{ ok, role, redirectTo }` + cookie        |
-| POST `/api/auth/logout`          | kirgan              | -                                         | `{ ok }`                                   |
-| POST `/api/auth/forgot-password` | ochiq               | email                                     | `{ ok }` (hisob borligini oshkor qilmaydi) |
-| POST `/api/auth/reset-password`  | token bilan         | token, parol                              | `{ ok }`                                   |
-| GET/POST `/api/users`            | admin               | `userCreateSchema`                        | `{ users }` / `{ user }`                   |
-| PATCH/DELETE `/api/users/:id`    | admin               | `userUpdateSchema`                        | `{ user }` / `{ ok }`                      |
-| GET/POST `/api/tasks`            | rolga qarab         | `taskCreateSchema` (rahbar, admin)        | `{ tasks }` / `{ task }`                   |
-| PATCH/DELETE `/api/tasks/:id`    | rolga qarab         | `taskUpdateSchema` (maydonlar yoki holat) | `{ task }` / `{ ok }`                      |
-| GET/POST `/api/docs`             | hamma               | `docCreateSchema`                         | `{ docs }` / `{ doc }`                     |
-| DELETE `/api/docs/:id`           | muallif, admin      | -                                         | `{ ok }`                                   |
-| PATCH `/api/profile`             | o'zi                | `profileSchema` (name)                    | `{ user }`                                 |
-| POST `/api/profile/password`     | o'zi                | `passwordChangeSchema`                    | `{ ok }`                                   |
-| PATCH `/api/settings`            | admin               | `settingsSchema`                          | `{ settings }`                             |
-| POST `/api/ai/chat`              | hamma (AI yoqilgan) | `aiChatSchema` (message, locale, history) | `{ reply, live }`                          |
+| Metod va yo'l                    | Kim                     | Tana (sxema)                                                                       | Javob                                      |
+| -------------------------------- | ----------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------ |
+| POST `/api/auth/login`           | ochiq                   | `loginSchema` (email, password, locale)                                            | `{ ok, role, redirectTo }` + cookie        |
+| POST `/api/auth/logout`          | kirgan                  | -                                                                                  | `{ ok }`                                   |
+| POST `/api/auth/forgot-password` | ochiq                   | email                                                                              | `{ ok }` (hisob borligini oshkor qilmaydi) |
+| POST `/api/auth/reset-password`  | token bilan             | token, parol                                                                       | `{ ok }`                                   |
+| GET/POST `/api/users`            | admin                   | `userCreateSchema`                                                                 | `{ users }` / `{ user }`                   |
+| PATCH/DELETE `/api/users/:id`    | admin                   | `userUpdateSchema`                                                                 | `{ user }` / `{ ok }`                      |
+| GET/POST `/api/tasks`            | rolga qarab             | `taskCreateSchema` (rahbar, admin)                                                 | `{ tasks }` / `{ task }`                   |
+| PATCH/DELETE `/api/tasks/:id`    | rolga qarab             | `taskUpdateSchema` (maydonlar yoki holat)                                          | `{ task }` / `{ ok }`                      |
+| GET/POST `/api/docs`             | hamma                   | `docCreateSchema` (JSON) yoki `multipart/form-data` (maydonlar + ixtiyoriy `file`) | `{ docs }` / `{ doc }`                     |
+| GET `/api/docs/:id/file`         | hujjatni ko'ra oladigan | -                                                                                  | fayl baytlari (`attachment`, `nosniff`)    |
+| DELETE `/api/docs/:id`           | muallif, admin          | -                                                                                  | `{ ok }`                                   |
+| PATCH `/api/profile`             | o'zi                    | `profileSchema` (name)                                                             | `{ user }`                                 |
+| POST `/api/profile/password`     | o'zi                    | `passwordChangeSchema`                                                             | `{ ok }`                                   |
+| PATCH `/api/settings`            | admin                   | `settingsSchema`                                                                   | `{ settings }`                             |
+| POST `/api/ai/chat`              | hamma (AI yoqilgan)     | `aiChatSchema` (message, locale, history)                                          | `{ reply, live }`                          |
 
-Xato kodlari va HTTP statuslari (`ApiErrorCode`, `service.ts`): `unauthorized` 401, `forbidden` 403, `notFound` 404, `emailTaken` 409, `selfAction` 409, `lastAdmin` 409, `hasOpenTasks` 409, `invalidTransition` 409, `invalidAssignee` 400, `invalidManager` 400, `noteRequired` 400, `validation` 400, `wrongPassword` 400, `empty` 400, `aiDisabled` 409, `aiUnavailable` 502; qo'shimcha: `rate_limited` 429, `unsupported` 415, `too_large` 413.
+Xato kodlari va HTTP statuslari (`ApiErrorCode`, `service.ts`): `unauthorized` 401, `forbidden` 403, `notFound` 404, `emailTaken` 409, `selfAction` 409, `lastAdmin` 409, `hasOpenTasks` 409, `invalidTransition` 409, `invalidAssignee` 400, `invalidManager` 400, `noteRequired` 400, `validation` 400, `wrongPassword` 400, `empty` 400, `aiDisabled` 409, `aiUnavailable` 502; `fileTooLarge` 413, `fileType` 415, `storageFull` 507; qo'shimcha: `rate_limited` 429, `unsupported` 415, `too_large` 413.
 Klient bu kodlarni `src/messages/*.json` dagi `apiErrors.<kod>` orqali 3 tilda ko'rsatadi: yangi kod qo'shsangiz, uchala tilga tarjima ham qo'shing (`npm run check:i18n` tekshiradi).
+
+Hujjat fayli: ruxsat etilgan kengaytmalar `src/lib/schemas/files.ts` da (PDF, Word, Excel, PowerPoint, PNG/JPG, TXT, CSV), eng ko'pi 2 MB (Vercel so'rov limiti ~4,5 MB). Server kengaytmadan tashqari faylning birinchi baytlarini ham tekshiradi (`src/lib/data/files.ts`), fayl nomini tozalaydi. Yuklab olish ruxsati hujjatnikiga teng, ruxsatsizga 404.
+
+### AI Markaz (`/api/v1/*`)
+
+AI Markaz moduli (suhbatlar, SSE oqim, fayl biriktirish, AI vazifalar) alohida jamoa tayyorlagan frontend (kodi `src/features/command-center`). U FastAPI uchun mo'ljallangan `/api/v1/*` shartnomasi bilan ishlaydi. Hozir bu yo'llarni bizning mock backend (`src/lib/command-center/handler.ts`) bajaradi; `FASTAPI_BACKEND_URL` sozlansa, `src/app/api/v1/[...path]/route.ts` hamma so'rovni (cookie va sarlavhalar bilan) o'sha backendga uzatadi va mock ishlatilmaydi. Shartnoma (javoblar `apiClient.ts` va `types/api.ts` ga mos):
+
+| Metod va yo'l                     | Kim                  | Izoh                                                                                                                    |
+| --------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| GET `/api/v1/auth/session`        | ochiq                | `PlatformSession` (foydalanuvchi, tashkilot, ruxsatlar). Sahifalar sessiyani serverda o'zi quradi (`session.ts`)        |
+| GET `/api/v1/system/config`       | ochiq                | `allowedExtensions`, `maxFileSizeBytes`                                                                                 |
+| GET/POST `/api/v1/chats`          | kirgan               | foydalanuvchining o'z suhbatlari; POST `{ id?, title? }`                                                                |
+| PATCH/DELETE `/api/v1/chats/:id`  | egasi                | nomini o'zgartirish / o'chirish; boshqaning suhbati 404                                                                 |
+| POST `/api/v1/chat/stream`        | kirgan (AI yoqilgan) | `ChatStreamRequest`; javob `text/event-stream`: `meta`, `delta` (`{text}`), `done`, `error`. Xabarlarni server saqlaydi |
+| POST `/api/v1/files/upload`       | kirgan               | `multipart/form-data` (`file`), 4 MB gacha, javob `{ attachment }`                                                      |
+| GET `/api/v1/files/:id/preview`   | egasi                | `{ attachment, extractedText }`                                                                                         |
+| GET `/api/v1/tasks`               | admin, rahbar        | AI vazifalar ro'yxati                                                                                                   |
+| POST `/api/v1/tasks/:id/decision` | admin, rahbar        | `{ decision: approve\|reject, note? }`; faqat "Awaiting Approval" holatida, aks holda 409                               |
+
+Xato shakli bu yo'llarda boshqacha: `{ "error": { "code", "message", "status" } }` (xabar so'rov tilida). Mock hozir: suhbatlar, fayllar va AI vazifalar xotirada; AI javobi mavjud `src/lib/ai` (Claude yoki namunaviy rejim) orqali, matn bo'laklab "oqim"ga aylantiriladi (haqiqiy token oqimi emas); TXT/CSV mazmuni modelga o'qiladi. AI vazifalar namunaviy (seed) ma'lumot: haqiqiy agentlar backendda yaratiladi.
 
 Qo'shimcha endpointlar (hozir yo'q, kerak bo'lishi mumkin): `GET /api/analytics`, `GET /api/audit`, `GET /api/settings`. Hozir bu ma'lumotlarni sahifalar serverda `sections.ts` dan oladi.
 
@@ -124,9 +149,10 @@ Maydonlar `src/lib/data/types.ts` dagi turlardan:
 
 - **people:** id, name, email (unikal, kichik harf), role, dept, managerId → people, active, passwordHash, createdAt
 - **tasks:** id, title, description, assigneeId → people, creatorId → people, status, priority, due (sana), note, updatedAt
-- **docs:** id, title, category (`contract|report|policy|other`), description, ownerId → people, shared, updatedAt (keyin: fayl havolasi, hajmi)
-- **audit:** id, at, actorId, actorName, action (`user_create…password_change`), target
+- **docs:** id, title, category (`contract|report|policy|other`), description, ownerId → people, shared, updatedAt, file (ixtiyoriy: name, size, mime; baytlar obyekt omborida)
+- **audit:** id, at, actorId, actorName, action (`user_create…password_change`, `doc_download`, `ai_task_decision`), target
 - **settings:** companyName, aiEnabled, emailNotifications (bitta qator)
+- **AI Markaz:** chats (id, userId, title, createdAt, updatedAt), chat_messages (chatId, role, content, status, agentName, attachments), attachments (id, ownerId, fileName, mime, size, sha256, chatId, bayt kaliti), ai_tasks (`AiTask`, `src/features/command-center/types/api.ts`)
 
 Audit yozuvi hozir `service.ts`/`sections.ts` ichidagi har bir o'zgartiruvchi funksiyada `logAudit(...)` bilan yoziladi; backendda ham har o'zgarishda yozilishi kerak.
 
@@ -140,14 +166,15 @@ Audit yozuvi hozir `service.ts`/`sections.ts` ichidagi har bir o'zgartiruvchi fu
 
 ## 8. Muhit o'zgaruvchilari
 
-| Nomi                 | Maqsad                                                                  |
-| -------------------- | ----------------------------------------------------------------------- |
-| `SESSION_SECRET`     | Sessiya imzosi (production'da majburiy, ≥ 32 belgi)                     |
-| `MOCK_AUTH_ENABLED`  | `true` bo'lsa demo kirish ishlaydi (production'da faqat demo uchun)     |
-| `SHOW_DEMO_ACCOUNTS` | `true` bo'lsa login sahifasida demo hisoblar ko'rsatiladi               |
-| `ANTHROPIC_API_KEY`  | Bo'lsa AI chat haqiqiy Claude'dan javob oladi, bo'lmasa namunaviy rejim |
-| `AI_MODEL`           | Ixtiyoriy model nomi (standart `claude-haiku-5-5`)                      |
-| `ANTHROPIC_BASE_URL` | Ixtiyoriy (testlarda soxta server uchun)                                |
+| Nomi                  | Maqsad                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------- |
+| `SESSION_SECRET`      | Sessiya imzosi (production'da majburiy, ≥ 32 belgi)                                 |
+| `MOCK_AUTH_ENABLED`   | `true` bo'lsa demo kirish ishlaydi (production'da faqat demo uchun)                 |
+| `SHOW_DEMO_ACCOUNTS`  | `true` bo'lsa login sahifasida demo hisoblar ko'rsatiladi                           |
+| `ANTHROPIC_API_KEY`   | Bo'lsa AI chat haqiqiy Claude'dan javob oladi, bo'lmasa namunaviy rejim             |
+| `AI_MODEL`            | Ixtiyoriy model nomi (standart `claude-haiku-5-5`)                                  |
+| `ANTHROPIC_BASE_URL`  | Ixtiyoriy (testlarda soxta server uchun)                                            |
+| `FASTAPI_BACKEND_URL` | Ixtiyoriy: sozlansa, `/api/v1/*` o'sha FastAPI backendga uzatiladi (faqat serverda) |
 
 ## 9. Tavsiya etilgan ish tartibi
 
