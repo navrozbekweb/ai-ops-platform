@@ -29,6 +29,10 @@ export type ApiErrorCode =
   | "validation"
   | "wrongPassword"
   | "aiDisabled"
+  | "aiUnavailable"
+  | "fileTooLarge"
+  | "fileType"
+  | "storageFull"
   | "empty";
 
 const STATUS_BY_CODE: Record<ApiErrorCode, number> = {
@@ -46,6 +50,10 @@ const STATUS_BY_CODE: Record<ApiErrorCode, number> = {
   validation: 400,
   wrongPassword: 400,
   aiDisabled: 409,
+  aiUnavailable: 502,
+  fileTooLarge: 413,
+  fileType: 415,
+  storageFull: 507,
   empty: 400,
 };
 

@@ -25,7 +25,9 @@ test.describe("sidebar", () => {
   test("xodim: faqat o'z bo'limlari", async ({ page }) => {
     await loginAs(page, "employee");
     const aside = page.getByRole("complementary");
-    await expect(aside.getByRole("link", { name: "Vazifalar" })).toBeVisible();
+    await expect(
+      aside.getByRole("link", { name: "Vazifalar", exact: true }),
+    ).toBeVisible();
     await expect(aside.getByRole("link", { name: "Korxona tahlili" })).toHaveCount(0);
     await expect(aside.getByRole("link", { name: "Tasdiqlash" })).toHaveCount(0);
   });
@@ -33,12 +35,11 @@ test.describe("sidebar", () => {
   test("joriy sahifa aria-current bilan belgilanadi", async ({ page }) => {
     await loginAs(page, "manager");
     const aside = page.getByRole("complementary");
-    await aside.getByRole("link", { name: "Vazifalar" }).click();
+    await aside.getByRole("link", { name: "Vazifalar", exact: true }).click();
     await expect(page).toHaveURL(/\/uz\/tasks$/);
-    await expect(aside.getByRole("link", { name: "Vazifalar" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(
+      aside.getByRole("link", { name: "Vazifalar", exact: true }),
+    ).toHaveAttribute("aria-current", "page");
     await expect(
       aside.getByRole("link", { name: "Boshqaruv paneli" }),
     ).not.toHaveAttribute("aria-current", "page");
@@ -146,7 +147,9 @@ test.describe("tezkor qidiruv (Ctrl+K)", () => {
     await expect(palette.getByRole("combobox")).toBeFocused();
 
     await palette.getByRole("combobox").fill("vazif");
-    await expect(palette.getByRole("option", { name: "Vazifalar" })).toBeVisible();
+    await expect(
+      palette.getByRole("option", { name: "Vazifalar", exact: true }),
+    ).toBeVisible();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/uz\/tasks$/);
     await expect(palette).toBeHidden();

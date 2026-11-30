@@ -1,8 +1,10 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ProfileHero } from "@/components/profile/ProfileHero";
 import { ProfileView } from "@/components/profile/ProfileView";
 import { requirePageActor } from "@/lib/auth/actor-page";
 import { managerNameOf } from "@/lib/data/service";
+import { profileStats } from "@/lib/data/sections";
 
 export async function generateMetadata({
   params,
@@ -28,7 +30,7 @@ export default async function ProfilePage({
   return (
     <>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <ProfileView
+      <ProfileHero
         profile={{
           name: actor.name,
           email: actor.email,
@@ -36,7 +38,9 @@ export default async function ProfilePage({
           dept: actor.dept,
           managerName: managerNameOf(actor),
         }}
+        stats={profileStats(actor)}
       />
+      <ProfileView profile={{ name: actor.name, email: actor.email }} />
     </>
   );
 }

@@ -9,6 +9,12 @@ Korxona rahbari va xodimlari uchun AI biznes operatsion platformasi: rolga qarab
 - [Hafta 3 hisobi](./docs/weekly/hafta-3.md)
 - [Hafta 4 hisobi](./docs/weekly/hafta-4.md)
 - [Hafta 5 hisobi](./docs/weekly/hafta-5.md)
+- [Hafta 6 hisobi](./docs/weekly/hafta-6.md)
+- [Hafta 7 hisobi](./docs/weekly/hafta-7.md)
+- [Hafta 8 hisobi](./docs/weekly/hafta-8.md)
+- [Hafta 9 hisobi](./docs/weekly/hafta-9.md)
+- [Hafta 10 hisobi](./docs/weekly/hafta-10.md)
+- [Backendchi uchun qo'llanma](./docs/BACKENDCHI-UCHUN.md)
 
 ## Loyiha tuzilmasi
 
@@ -35,7 +41,7 @@ src/
 │   ├── auth/                   # Rollar, token, sessiya, Zod sxemalari
 │   ├── api/                    # API himoyasi: aktyor, limit, javoblar
 │   ├── data/                   # Mock ombor va servis (backend ulanganda almashtiriladi)
-│   ├── ai/                     # Mock AI yordamchi (backend ulanganda LLM bilan almashtiriladi)
+│   ├── ai/                     # AI yordamchi: haqiqiy Claude (live.ts, context.ts) va mock (mock.ts)
 │   ├── mock/                   # Mock hisoblar va bildirishnomalar
 │   └── schemas/                # Umumiy Zod sxemalari
 ├── messages/                   # uz.json, ru.json, en.json
@@ -79,6 +85,21 @@ docs/weekly/                    # Haftalik hisobotlar
    Brauzerda `http://localhost:3000` ochiladi va `/uz/login` ga yo'naltiradi.
 
 
+## AI yordamchi sozlamasi
+
+Chat ikki rejimda ishlaydi:
+
+- **Namunaviy (standart):** `ANTHROPIC_API_KEY` yo'q bo'lsa, javoblar kalit so'zlar bo'yicha tuziladi.
+- **Haqiqiy:** `ANTHROPIC_API_KEY` bo'lsa, javobni Claude (Anthropic API) beradi. Modelga faqat so'rayotgan foydalanuvchi o'zi ko'ra oladigan vazifalar, hujjatlar va ko'rsatkichlar beriladi; model hech narsani o'zgartira olmaydi.
+
+```bash
+# .env.local (yoki Vercel → Settings → Environment Variables, "Sensitive" qilib)
+ANTHROPIC_API_KEY=sk-ant-...
+AI_MODEL=claude-haiku-5-5   # ixtiyoriy; kuchliroq: claude-sonnet-5-5
+```
+
+Kalit faqat serverda o'qiladi va brauzerga yuborilmaydi. Xarajat nazorati: javob 600 tokengacha, suhbat tarixi 8 ta xabargacha, har foydalanuvchiga daqiqasiga 30 ta so'rov, administrator Tizim sozlamalarida AI'ni o'chira oladi. Vercel'da o'zgaruvchi qo'shilgach, loyihani qayta deploy qilish kerak.
+
 ## Rollar
 
 - **Admin:** barcha bo'limlar, foydalanuvchilarni boshqarish, rollar va tizim sozlamalari.
@@ -87,17 +108,21 @@ docs/weekly/                    # Haftalik hisobotlar
 
 ## Bo'limlar (hafta 5)
 
-| Bo'lim             | Kimga         | Nima qiladi                                                                   |
-| ------------------ | ------------- | ----------------------------------------------------------------------------- |
-| Profil             | Hamma         | Ismni tahrirlash, joriy parolni tekshirib almashtirish                        |
-| Hujjatlar          | Hamma         | Ro'yxat, qidirish, qo'shish va o'chirish; shaxsiy yoki umumiy ruxsat          |
-| AI yordamchi       | Hamma         | Chat: vazifalar, kechikishlar, hujjatlar va tasdiqlar haqida (mock javoblar)  |
-| Korxona tahlili    | Admin, rahbar | KPI, holat va bo'limlar bo'yicha grafiklar, xodimlar yuklamasi (faqat o'qish) |
-| Audit jurnali      | Admin         | Foydalanuvchi, vazifa, hujjat va sozlamalardagi amallar tarixi                |
-| Tizim sozlamalari  | Admin         | Kompaniya nomi, AI yordamchini yoqish/o'chirish, email bildirishnomalari      |
-| Rollar va huquqlar | Admin         | Rol va bo'limlar matritsasi (faqat ko'rish)                                   |
+| Bo'lim             | Kimga         | Nima qiladi                                                                                            |
+| ------------------ | ------------- | ------------------------------------------------------------------------------------------------------ |
+| Profil             | Hamma         | Ismni tahrirlash, joriy parolni tekshirib almashtirish                                                 |
+| Hujjatlar          | Hamma         | Ro'yxat, qidirish, qo'shish va o'chirish; fayl biriktirish va yuklab olish; shaxsiy yoki umumiy ruxsat |
+| AI yordamchi       | Hamma         | Chat: vazifalar, kechikishlar, hujjatlar va tasdiqlar haqida (mock javoblar)                           |
+| Korxona tahlili    | Admin, rahbar | KPI, holat va bo'limlar bo'yicha grafiklar, xodimlar yuklamasi (faqat o'qish)                          |
+| Audit jurnali      | Admin         | Foydalanuvchi, vazifa, hujjat va sozlamalardagi amallar tarixi                                         |
+| Tizim sozlamalari  | Admin         | Kompaniya nomi, AI yordamchini yoqish/o'chirish, email bildirishnomalari                               |
+| AI Markaz          | Hamma         | Suhbatlar tarixi, oqim bilan javob, fayl biriktirish (hafta 8)                                         |
+| AI vazifalar       | Admin, rahbar | AI agentlari vazifalari, tasdiqlash yoki rad etish (hafta 8)                                           |
+| Rollar va huquqlar | Admin         | Rol va bo'limlar matritsasi (faqat ko'rish)                                                            |
 
-Ma'lumotlar xotirada saqlanadi (mock): server qayta ishga tushsa, boshlang'ich holatga qaytadi, parol almashtirish ham.
+Ma'lumotlar xotirada saqlanadi (mock): server qayta ishga tushsa, boshlang'ich holatga qaytadi, parol almashtirish va yuklangan fayllar ham.
+
+Hujjatga fayl: PDF, Word, Excel, PowerPoint, PNG/JPG, TXT, CSV; 2 MB gacha. Tur kengaytma va fayl boshidagi baytlar bo'yicha serverda tekshiriladi, yuklab olish faqat `attachment` sifatida va hujjatni ko'ra oladiganlarga beriladi.
 
 Ruxsatlar bitta joyda: [`src/lib/auth/roles.ts`](./src/lib/auth/roles.ts). Himoya uch qatlamda: `src/proxy.ts` (har so'rovda), `(app)/layout.tsx` va har sahifada serverda qayta tekshiruv. API ham ruxsatni serverda tekshiradi.
 
@@ -116,6 +141,8 @@ Ruxsatlar bitta joyda: [`src/lib/auth/roles.ts`](./src/lib/auth/roles.ts). Himoy
 E2E uchun bir marta `npx playwright install chromium` kerak. Tayyor Chromium bo'lsa, `PW_CHROMIUM_PATH=/yo'l/chrome` bilan ishga tushirish mumkin. Testlar production serverda (`next start`) ishlaydi. `git commit` oldidan Husky `lint-staged` va `typecheck` ni ishga tushiradi.
 
 ## Backend ulanganda
+
+Batafsil qo'llanma: [docs/BACKENDCHI-UCHUN.md](./docs/BACKENDCHI-UCHUN.md) (o'rnatish, API shartnomasi, ma'lumot modeli).
 
 1. `src/lib/mock/users.ts` dagi `verifyCredentials` va `src/lib/data/service.ts` funksiyalarini API chaqiruvlariga almashtiring.
 2. `forgot-password` va `reset-password` route'lariga haqiqiy pochta va bir martalik token qo'shing.

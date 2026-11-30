@@ -65,7 +65,9 @@ export default async function AnalyticsPage({
   const maxStatus = Math.max(0, ...data.byStatus.map((s) => s.count));
   const maxDept = Math.max(0, ...data.byDept.map((d) => d.open + d.done));
 
-  const card = "border-border bg-surface flex flex-col gap-4 rounded-xl border p-5";
+  // min-w-0: keng jadval/yorliqlar (masalan, ruscha) grid ustunini telefon kengligidan oshirib yubormasin.
+  const card =
+    "border-border bg-surface flex min-w-0 flex-col gap-4 rounded-xl border p-5";
 
   return (
     <>

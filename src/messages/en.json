@@ -30,6 +30,8 @@
     "approvals": "Approvals",
     "documents": "Documents",
     "ai": "AI assistant",
+    "command-center": "AI Command Center",
+    "ai-tasks": "AI tasks",
     "audit": "Audit log",
     "settings": "System settings",
     "profile": "Profile"
@@ -264,7 +266,10 @@
       "companyRequired": "Enter a company name (at least 2 characters)",
       "companyTooLong": "Name is too long (up to 80 characters)",
       "messageRequired": "Type your question",
-      "messageTooLong": "Question is too long (up to 500 characters)"
+      "messageTooLong": "Question is too long (up to 500 characters)",
+      "fileEmpty": "The file is empty",
+      "fileTooLarge": "The file is too large (up to {size})",
+      "fileType": "This file type is not accepted"
     }
   },
   "apiErrors": {
@@ -284,7 +289,11 @@
     "generic": "Something went wrong. Please try again.",
     "wrongPassword": "The current password is incorrect.",
     "aiDisabled": "The AI assistant has been turned off by an administrator.",
-    "rate_limited": "Too many attempts. Please try again shortly."
+    "rate_limited": "Too many attempts. Please try again shortly.",
+    "aiUnavailable": "The AI service is not responding right now. Please try again shortly.",
+    "fileTooLarge": "The file is too large. Up to 2 MB.",
+    "fileType": "This file type is not accepted or does not match its extension.",
+    "storageFull": "File storage is full. Contact the administrator."
   },
   "users": {
     "title": "Users",
@@ -476,9 +485,6 @@
       "name": "Full name",
       "email": "Email",
       "emailLocked": "Email identifies the account and can't be changed.",
-      "role": "Role",
-      "dept": "Department",
-      "manager": "Manager",
       "save": "Save",
       "saved": "Profile updated"
     },
@@ -490,7 +496,38 @@
       "confirm": "Repeat new password",
       "hint": "At least 8 characters with upper and lower case letters and a digit.",
       "submit": "Update password",
-      "success": "Password updated"
+      "success": "Password updated",
+      "cleared": "For security the password fields were cleared. Enter your current password again.",
+      "strength": {
+        "label": "Password strength",
+        "weak": "Weak",
+        "fair": "Fair",
+        "good": "Good",
+        "strong": "Strong"
+      },
+      "rules": {
+        "length": "At least 8 characters",
+        "lower": "Lowercase letter",
+        "upper": "Uppercase letter",
+        "digit": "Digit",
+        "met": "met",
+        "unmet": "not met"
+      }
+    },
+    "hero": {
+      "label": "Profile summary",
+      "manager": "Manager: {name}"
+    },
+    "stats": {
+      "title": "My numbers",
+      "open": "Open tasks",
+      "done": "Completed",
+      "late": "Overdue",
+      "docs": "My documents"
+    },
+    "prefs": {
+      "title": "Interface",
+      "desc": "Panel language and appearance (light or dark mode)."
     }
   },
   "documents": {
@@ -528,13 +565,15 @@
     "deleteAria": "Delete: {title}",
     "form": {
       "createTitle": "New document",
-      "createDesc": "Enter the document details. File upload will come in a later stage.",
+      "createDesc": "Enter the document details and attach a file if you like.",
       "title": "Title",
       "category": "Type",
       "description": "Description",
       "shared": "Visible to all employees",
       "sharedHint": "If unchecked, only you, your manager and an administrator can see it.",
-      "submit": "Add"
+      "submit": "Add",
+      "file": "File (optional)",
+      "fileHint": "PDF, Word, Excel, PowerPoint, image, TXT or CSV. Up to {size}."
     },
     "confirm": {
       "deleteTitle": "Delete this document?",
@@ -548,7 +587,10 @@
     "empty": {
       "title": "No documents",
       "text": "Add the first document."
-    }
+    },
+    "download": "Download",
+    "downloadAria": "Download file: {title}",
+    "fileMeta": "File: {name} ({size})"
   },
   "ai": {
     "title": "AI assistant",
@@ -588,7 +630,8 @@
       "docs": "Documents visible to you: {count}.",
       "team": "Your team has {count} active members.",
       "fallback": "I didn't understand that yet. Try asking about tasks, overdue work, documents or approvals."
-    }
+    },
+    "subtitleLive": "Ask about tasks, documents and your team. The AI model answers only from data you are allowed to see."
   },
   "analytics": {
     "title": "Company analytics",
@@ -637,6 +680,8 @@
       "task_delete": "Deleted a task",
       "doc_create": "Added a document",
       "doc_delete": "Deleted a document",
+      "doc_download": "Downloaded a document file",
+      "ai_task_decision": "Decided on an AI task",
       "settings_update": "Changed settings",
       "profile_update": "Updated a profile",
       "password_change": "Changed a password"
@@ -666,5 +711,10 @@
     "allowed": "Allowed",
     "denied": "Not allowed",
     "note": "Permissions are checked on the server: a section hidden from the menu can't be opened with a direct link either."
+  },
+  "commandCenter": {
+    "reply": {
+      "attached": "{count} file(s) attached: {names}. In sample mode the file content is not read; with the real AI connected, text files (TXT, CSV) are read."
+    }
   }
 }

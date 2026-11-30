@@ -9,7 +9,9 @@ import {
   SafetyCertificateOutlined,
   SettingOutlined,
   TeamOutlined,
+  RobotOutlined,
   ThunderboltOutlined,
+  ScheduleOutlined,
   UserOutlined,
 } from "@ant-design/icons";
 import type { Section } from "@/lib/auth/roles";
@@ -24,6 +26,8 @@ const ICONS: Record<Section, ReactNode> = {
   approvals: <SafetyCertificateOutlined />,
   documents: <FileTextOutlined />,
   ai: <ThunderboltOutlined />,
+  "command-center": <RobotOutlined />,
+  "ai-tasks": <ScheduleOutlined />,
   audit: <AuditOutlined />,
   settings: <SettingOutlined />,
   profile: <UserOutlined />,
@@ -37,11 +41,4 @@ export function NavIcon({ section }: { section: Section }) {
   );
 }
 
-export function initials(name: string): string {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
+export { initials } from "@/lib/initials";

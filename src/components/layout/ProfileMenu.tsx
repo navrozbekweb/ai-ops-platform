@@ -47,7 +47,7 @@ export function ProfileMenu({
           </div>
 
           <div className="flex flex-col gap-3 px-4 py-3">
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col items-start gap-1.5">
               <span className="text-muted text-xs font-semibold">
                 {t("shell.language")}
               </span>
@@ -55,7 +55,7 @@ export function ProfileMenu({
                 <LanguageSwitcher />
               </Suspense>
             </div>
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col items-start gap-1.5">
               <span className="text-muted text-xs font-semibold">{t("shell.theme")}</span>
               <ThemeToggle />
             </div>

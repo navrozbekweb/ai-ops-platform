@@ -37,9 +37,16 @@ test.describe("profil", () => {
     await page.getByLabel("Yangi parolni takrorlang").fill("Yangi#Parol1");
     await page.getByRole("button", { name: "Parolni yangilash" }).click();
     await expect(page.getByText("Joriy parol noto'g'ri.")).toBeVisible();
+    // Xavfsizlik uchun uchala maydon tozalanadi va fokus "Joriy parol"ga qaytadi.
+    await expect(page.getByLabel("Joriy parol")).toHaveValue("");
+    await expect(page.getByLabel(/^Yangi parol\*?$/)).toHaveValue("");
+    await expect(page.getByLabel("Yangi parolni takrorlang")).toHaveValue("");
+    await expect(page.getByLabel("Joriy parol")).toBeFocused();
+    await expect(page.getByText("parol maydonlari tozalandi")).toBeVisible();
 
     // Parollar mos kelmasa, so'rov yuborilmaydi.
     await page.getByLabel("Joriy parol").fill(ACCOUNTS.manager.password);
+    await page.getByLabel(/^Yangi parol\*?$/).fill("Yangi#Parol1");
     await page.getByLabel("Yangi parolni takrorlang").fill("Boshqa#Parol1");
     await page.getByRole("button", { name: "Parolni yangilash" }).click();
     await expect(page.getByText("Parollar mos kelmadi")).toBeVisible();
@@ -70,6 +77,57 @@ test.describe("profil", () => {
     });
     expect(back.status()).toBe(200);
     await context.close();
+  });
+
+  test("parol kuchi ko'rsatkichi va ko'rsatish tugmasi ishlaydi", async ({ page }) => {
+    await loginAs(page, "employee");
+    await page.goto("/uz/profile");
+    const field = page.getByLabel(/^Yangi parol\*?$/);
+    const strength = page.getByText("Parol kuchi").locator("..");
+
+    await field.fill("abc");
+    await expect(strength).toContainText("Zaif");
+    await field.fill("Abcdefg1");
+    await expect(strength).toContainText("Yaxshi");
+    await field.fill("Abcdefg1234#xyz");
+    await expect(strength).toContainText("Kuchli");
+
+    // Talablar ro'yxati va ko'rsatish/yashirish.
+    await field.fill("abc");
+    await expect(page.getByText("Katta harf")).toBeVisible();
+    await expect(field).toHaveAttribute("type", "password");
+    await page.getByRole("button", { name: "Parolni ko'rsatish" }).nth(1).click();
+    await expect(field).toHaveAttribute("type", "text");
+    await page.getByRole("button", { name: "Parolni yashirish" }).click();
+    await expect(field).toHaveAttribute("type", "password");
+  });
+
+  test("profil sarlavhasida ism, rol va shaxsiy ko'rsatkichlar bor", async ({ page }) => {
+    await loginAs(page, "employee");
+    await page.goto("/uz/profile");
+    const hero = page.getByRole("region", { name: "Profil xulosasi" });
+    await expect(hero).toContainText(ACCOUNTS.employee.email);
+    await expect(hero.getByText("Xodim", { exact: true })).toBeVisible();
+    for (const label of ["Ochiq vazifalar", "Bajarilgan", "Kechikkan", "Hujjatlarim"]) {
+      await expect(hero.getByRole("link", { name: new RegExp(label) })).toBeVisible();
+    }
+    // Ko'rsatkich vazifalar sahifasiga olib boradi.
+    await hero.getByRole("link", { name: /Ochiq vazifalar/ }).click();
+    await expect(page).toHaveURL(/\/uz\/tasks/);
+  });
+
+  test("hisob menyusidagi til va mavzu tanlagichlari butun kenglikka cho'zilmaydi", async ({
+    page,
+  }) => {
+    await loginAs(page, "admin");
+    await page.goto("/uz/dashboard");
+    await page.getByRole("button", { name: "Hisob menyusi" }).click();
+    const menu = page.getByRole("dialog", { name: "Hisob menyusi" });
+    const menuBox = await menu.boundingBox();
+    for (const group of ["Til", "Mavzu"]) {
+      const box = await menu.getByRole("group", { name: group }).boundingBox();
+      expect(box!.width, `${group} tanlagichi`).toBeLessThan(menuBox!.width - 60);
+    }
   });
 
   test("zaif parol serverda ham rad etiladi", async ({ playwright }) => {
@@ -276,7 +334,7 @@ test.describe("tahlil, audit, sozlamalar, rollar", () => {
       "Rollar va huquqlar",
     );
     const table = page.getByRole("table", { name: "Rollar va bo'limlar matritsasi" });
-    await expect(table.getByRole("row")).toHaveCount(13); // sarlavha + 12 bo'lim
+    await expect(table.getByRole("row")).toHaveCount(15); // sarlavha + 14 bo'lim
     const row = table.getByRole("row", { name: /^Audit jurnali/ });
     await expect(row.getByRole("img", { name: "Ruxsat bor" })).toHaveCount(1);
     await expect(row.getByRole("img", { name: "Ruxsat yo'q" })).toHaveCount(2);

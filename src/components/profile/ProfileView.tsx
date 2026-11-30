@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Suspense, useEffect, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
-import { InputField } from "@/components/ui/fields";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { InputField, PasswordField } from "@/components/ui/fields";
 import { useToast } from "@/components/ui/Toast";
 import { ApiError, api, useApiErrorText } from "@/lib/client/api";
 import {
@@ -19,9 +21,6 @@ import {
 type ProfileData = {
   name: string;
   email: string;
-  roleLabel: string;
-  dept: string;
-  managerName: string | null;
 };
 
 const card = "border-border bg-surface flex flex-col gap-4 rounded-xl border p-5";
@@ -29,7 +28,10 @@ const card = "border-border bg-surface flex flex-col gap-4 rounded-xl border p-5
 export function ProfileView({ profile }: { profile: ProfileData }) {
   return (
     <div className="grid items-start gap-6 xl:grid-cols-2">
-      <DetailsForm profile={profile} />
+      <div className="flex flex-col gap-6">
+        <DetailsForm profile={profile} />
+        <PreferencesCard />
+      </div>
       <PasswordForm />
     </div>
   );
@@ -83,20 +85,6 @@ function DetailsForm({ profile }: { profile: ProfileData }) {
           disabled
           hint={t("emailLocked")}
         />
-        <dl className="grid gap-3 text-sm sm:grid-cols-3">
-          <div>
-            <dt className="text-muted text-xs">{t("role")}</dt>
-            <dd className="font-medium">{profile.roleLabel}</dd>
-          </div>
-          <div>
-            <dt className="text-muted text-xs">{t("dept")}</dt>
-            <dd className="font-medium">{profile.dept}</dd>
-          </div>
-          <div>
-            <dt className="text-muted text-xs">{t("manager")}</dt>
-            <dd className="font-medium">{profile.managerName ?? "-"}</dd>
-          </div>
-        </dl>
         {formError ? (
           <p role="alert" className="text-danger text-sm">
             {formError}
@@ -112,6 +100,100 @@ function DetailsForm({ profile }: { profile: ProfileData }) {
   );
 }
 
+function PreferencesCard() {
+  const t = useTranslations("profile.prefs");
+  const tc = useTranslations();
+  return (
+    <section aria-labelledby="profile-prefs" className={card}>
+      <div className="flex flex-col gap-1">
+        <h2 id="profile-prefs" className="text-base font-semibold">
+          {t("title")}
+        </h2>
+        <p className="text-muted text-sm">{t("desc")}</p>
+      </div>
+      <div className="flex flex-wrap gap-x-8 gap-y-4">
+        <div className="flex flex-col items-start gap-1.5">
+          <span className="text-muted text-xs font-semibold">{tc("shell.language")}</span>
+          <Suspense fallback={null}>
+            <LanguageSwitcher />
+          </Suspense>
+        </div>
+        <div className="flex flex-col items-start gap-1.5">
+          <span className="text-muted text-xs font-semibold">{tc("shell.theme")}</span>
+          <ThemeToggle />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const RULES = [
+  { key: "length", test: (value: string) => value.length >= 8 },
+  { key: "lower", test: (value: string) => /[a-z]/.test(value) },
+  { key: "upper", test: (value: string) => /[A-Z]/.test(value) },
+  { key: "digit", test: (value: string) => /\d/.test(value) },
+] as const;
+
+const LEVELS = ["", "weak", "fair", "good", "strong"] as const;
+const LEVEL_BAR = [
+  "",
+  "bg-red-500",
+  "bg-amber-500",
+  "bg-lime-500",
+  "bg-emerald-500",
+] as const;
+
+/** 0 = bo'sh, 1 = zaif ... 4 = kuchli. Server qoidasi (RULES) bajarilmaguncha "yaxshi"dan oshmaydi. */
+function strengthLevel(value: string): number {
+  if (!value) return 0;
+  const passed = RULES.filter((rule) => rule.test(value)).length;
+  if (passed <= 2) return 1;
+  if (passed === 3) return 2;
+  return value.length >= 12 && /[^A-Za-z0-9]/.test(value) ? 4 : 3;
+}
+
+function PasswordStrength({ value }: { value: string }) {
+  const t = useTranslations("profile.password");
+  const level = strengthLevel(value);
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-1.5">
+        <div className="flex items-center justify-between text-xs">
+          <span className="text-muted font-medium">{t("strength.label")}</span>
+          <span className="font-semibold">
+            {level ? t(`strength.${LEVELS[level]}`) : "-"}
+          </span>
+        </div>
+        <div aria-hidden="true" className="grid grid-cols-4 gap-1.5">
+          {[1, 2, 3, 4].map((step) => (
+            <span
+              key={step}
+              className={`h-1.5 rounded-full ${step <= level ? LEVEL_BAR[level] : "bg-surface-2"}`}
+            />
+          ))}
+        </div>
+      </div>
+      <ul className="grid gap-1.5 text-xs sm:grid-cols-2">
+        {RULES.map((rule) => {
+          const met = rule.test(value);
+          return (
+            <li
+              key={rule.key}
+              className={`flex items-center gap-2 ${met ? "text-success" : "text-muted"}`}
+            >
+              <span aria-hidden="true" className="w-3 text-center font-bold">
+                {met ? "✓" : "○"}
+              </span>
+              <span>{t(`rules.${rule.key}`)}</span>
+              <span className="sr-only">{met ? t("rules.met") : t("rules.unmet")}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function PasswordForm() {
   const t = useTranslations("profile.password");
   const tv = useTranslations("forms.validation");
@@ -123,24 +205,36 @@ function PasswordForm() {
     handleSubmit,
     reset,
     setError,
+    setFocus,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<PasswordChangeInput>({
     resolver: zodResolver(passwordChangeSchema),
     defaultValues: { current: "", password: "", confirm: "" },
   });
 
+  const [cleared, setCleared] = useState(false);
+  // Tozalangandan keyin fokus "Joriy parol"ga qaytadi (yuborish tugmasi bloklangan paytda emas, undan keyin).
+  useEffect(() => {
+    if (cleared) setFocus("current");
+  }, [cleared, setFocus]);
+  const newPassword = useWatch({ control, name: "password" }) ?? "";
+
   const fieldError = (key?: string) => (key ? tv(key) : undefined);
 
   const onSubmit = handleSubmit(async (values) => {
     setFormError(null);
+    setCleared(false);
     try {
       await api("/api/profile/password", { method: "POST", body: values });
       toast.show(t("success"));
       reset();
     } catch (error) {
       if (error instanceof ApiError && error.code === "wrongPassword") {
-        // Xato aynan "Joriy parol" maydoni ostida ko'rinadi.
+        // Joriy parol xato: xavfsizlik uchun uchala maydon tozalanadi, xato "Joriy parol" ostida ko'rinadi.
+        reset({ current: "", password: "", confirm: "" });
         setError("current", { type: "server", message: apiError(error) });
+        setCleared(true);
       } else {
         setFormError(apiError(error));
       }
@@ -156,9 +250,8 @@ function PasswordForm() {
         <p className="text-muted text-sm">{t("desc")}</p>
       </div>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-        <InputField
+        <PasswordField
           label={t("current")}
-          type="password"
           required
           autoComplete="current-password"
           error={
@@ -168,23 +261,27 @@ function PasswordForm() {
           }
           {...register("current")}
         />
-        <InputField
+        <PasswordField
           label={t("new")}
-          type="password"
           required
           autoComplete="new-password"
           hint={t("hint")}
           error={fieldError(errors.password?.message)}
           {...register("password")}
         />
-        <InputField
+        <PasswordStrength value={newPassword} />
+        <PasswordField
           label={t("confirm")}
-          type="password"
           required
           autoComplete="new-password"
           error={fieldError(errors.confirm?.message)}
           {...register("confirm")}
         />
+        {cleared ? (
+          <p role="status" className="text-muted text-sm">
+            {t("cleared")}
+          </p>
+        ) : null}
         {formError ? (
           <p role="alert" className="text-danger text-sm">
             {formError}
