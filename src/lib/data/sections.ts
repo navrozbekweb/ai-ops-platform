@@ -37,6 +37,20 @@ export function changeOwnPassword(
   return ok(null);
 }
 
+export type ProfileStats = { open: number; done: number; late: number; docs: number };
+
+/** Profil sahifasidagi shaxsiy ko'rsatkichlar: o'ziga biriktirilgan vazifalar va o'z hujjatlari soni. */
+export function profileStats(actor: Person): ProfileStats {
+  const mine = db().tasks.filter((t) => t.assigneeId === actor.id);
+  const today = todayIso();
+  return {
+    open: mine.filter((t) => t.status !== "done").length,
+    done: mine.filter((t) => t.status === "done").length,
+    late: mine.filter((t) => t.status !== "done" && t.due < today).length,
+    docs: db().docs.filter((d) => d.ownerId === actor.id).length,
+  };
+}
+
 // ---------------------------------------------------------------- hujjatlar
 
 function managerOf(personId: string): string | null {

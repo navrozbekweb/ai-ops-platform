@@ -1,7 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+import { EyeInvisibleOutlined, EyeOutlined } from "@ant-design/icons";
 import {
   useId,
+  useState,
   type InputHTMLAttributes,
   type ReactNode,
   type Ref,
@@ -239,6 +242,49 @@ export function FileField({
           error ? "border-danger" : "border-border"
         }`}
       />
+    </Shell>
+  );
+}
+
+/** Parol maydoni: o'ng tomonda "ko'rsatish / yashirish" tugmasi bor. */
+export function PasswordField({
+  label,
+  error,
+  hint,
+  required,
+  className = "",
+  ref,
+  ...props
+}: Common &
+  Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "id"> & {
+    ref?: Ref<HTMLInputElement>;
+  }) {
+  const id = useId();
+  const t = useTranslations("common");
+  const [visible, setVisible] = useState(false);
+  return (
+    <Shell id={id} label={label} error={error} hint={hint} required={required}>
+      <div className="relative">
+        <input
+          id={id}
+          ref={ref}
+          type={visible ? "text" : "password"}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy(id, error, hint)}
+          aria-required={required || undefined}
+          {...props}
+          className={`h-11 pr-12 ${control} ${error ? "border-red-500" : "border-border"} ${className}`}
+        />
+        <button
+          type="button"
+          onClick={() => setVisible((value) => !value)}
+          aria-label={visible ? t("hidePassword") : t("showPassword")}
+          aria-pressed={visible}
+          className="text-muted hover:text-text focus-visible:outline-accent absolute top-0 right-0 flex size-11 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-1"
+        >
+          {visible ? <EyeInvisibleOutlined /> : <EyeOutlined />}
+        </button>
+      </div>
     </Shell>
   );
 }

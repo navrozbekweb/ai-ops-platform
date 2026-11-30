@@ -41,11 +41,4 @@ export function NavIcon({ section }: { section: Section }) {
   );
 }
 
-export function initials(name: string): string {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
+export { initials } from "@/lib/initials";

@@ -485,9 +485,6 @@
       "name": "Full name",
       "email": "Email",
       "emailLocked": "Email identifies the account and can't be changed.",
-      "role": "Role",
-      "dept": "Department",
-      "manager": "Manager",
       "save": "Save",
       "saved": "Profile updated"
     },
@@ -499,7 +496,38 @@
       "confirm": "Repeat new password",
       "hint": "At least 8 characters with upper and lower case letters and a digit.",
       "submit": "Update password",
-      "success": "Password updated"
+      "success": "Password updated",
+      "cleared": "For security the password fields were cleared. Enter your current password again.",
+      "strength": {
+        "label": "Password strength",
+        "weak": "Weak",
+        "fair": "Fair",
+        "good": "Good",
+        "strong": "Strong"
+      },
+      "rules": {
+        "length": "At least 8 characters",
+        "lower": "Lowercase letter",
+        "upper": "Uppercase letter",
+        "digit": "Digit",
+        "met": "met",
+        "unmet": "not met"
+      }
+    },
+    "hero": {
+      "label": "Profile summary",
+      "manager": "Manager: {name}"
+    },
+    "stats": {
+      "title": "My numbers",
+      "open": "Open tasks",
+      "done": "Completed",
+      "late": "Overdue",
+      "docs": "My documents"
+    },
+    "prefs": {
+      "title": "Interface",
+      "desc": "Panel language and appearance (light or dark mode)."
     }
   },
   "documents": {
