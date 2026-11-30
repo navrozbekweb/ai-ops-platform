@@ -948,17 +948,17 @@ export const CommandCenterPage: React.FC<CommandCenterPageProps> = ({
                 }}
                 placeholder={t.chat.composerPlaceholder}
                 aria-label={t.chat.composerPlaceholder}
-                className="text-text placeholder:text-muted max-h-44 min-h-[40px] flex-1 resize-none bg-transparent py-2 text-sm focus:outline-none"
+                className="text-text placeholder:text-muted max-h-44 min-h-[40px] flex-1 resize-none bg-transparent py-2 text-sm focus:outline-none max-sm:overflow-hidden max-sm:text-ellipsis max-sm:placeholder:whitespace-nowrap"
               />
 
               {isStreaming ? (
                 <button
                   type="button"
                   onClick={handleStopStreaming}
-                  className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-red-600 px-3.5 text-xs font-semibold whitespace-nowrap text-white transition-colors hover:bg-red-700"
+                  className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-red-600 px-3.5 text-xs font-semibold whitespace-nowrap text-white transition-colors hover:bg-red-700 max-sm:w-10 max-sm:justify-center max-sm:px-0"
                 >
                   <Square className="h-3.5 w-3.5 fill-current" />
-                  <span>{t.chat.stop}</span>
+                  <span className="max-sm:sr-only">{t.chat.stop}</span>
                 </button>
               ) : (
                 <button
@@ -969,10 +969,10 @@ export const CommandCenterPage: React.FC<CommandCenterPageProps> = ({
                       attachments.filter((a) => a.status === "ready").length === 0) ||
                     attachments.some((a) => a.status === "uploading")
                   }
-                  className="border-accent/40 bg-accent hover:bg-accent/90 inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border px-4 text-xs font-semibold whitespace-nowrap text-white transition-colors disabled:cursor-not-allowed disabled:opacity-45"
+                  className="border-accent/40 bg-accent hover:bg-accent/90 inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border px-4 text-xs font-semibold whitespace-nowrap text-white transition-colors disabled:cursor-not-allowed disabled:opacity-45 max-sm:w-10 max-sm:justify-center max-sm:px-0"
                 >
                   <Send className="h-3.5 w-3.5" />
-                  <span>{t.chat.send}</span>
+                  <span className="max-sm:sr-only">{t.chat.send}</span>
                 </button>
               )}
             </div>
