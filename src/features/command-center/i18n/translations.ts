@@ -128,7 +128,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     header: {
       newChat: "Yangi suhbat",
       unconnectedBanner: "Ulanmagan · FastAPI Backend kutilmoqda",
-      liveBanner: "BFF API faol (/api/v1)",
+      liveBanner: "Server bilan ulangan",
       noOrganization: "Tashkilot ulanmagan (Backend kutilmoqda)",
       awaitingConnection: "Ulanish kutilmoqda",
       lightMode: "Yorug‘ rejim",
@@ -204,7 +204,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       ],
     },
     tasks: {
-      title: "AI Tasks boshqaruvi",
+      title: "AI vazifalar boshqaruvi",
       subtitle:
         "AI agentlari bajarayotgan operatsion vazifalarni kuzating va ruxsat etilgan amallarni tasdiqlang.",
       searchPlaceholder: "Vazifa nomi, ID yoki agent bo‘yicha qidirish...",
@@ -278,7 +278,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     header: {
       newChat: "New Chat",
       unconnectedBanner: "Not Connected · Ready for Backend Integration",
-      liveBanner: "BFF API Active (/api/v1)",
+      liveBanner: "Connected to server",
       noOrganization: "No organization connected (Awaiting Backend)",
       awaitingConnection: "Awaiting Connection",
       lightMode: "Light Mode",
@@ -427,7 +427,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     header: {
       newChat: "Новый чат",
       unconnectedBanner: "Не подключено · Ожидание FastAPI Backend",
-      liveBanner: "BFF API активен (/api/v1)",
+      liveBanner: "Подключено к серверу",
       noOrganization: "Организация не подключена (Ожидание Backend)",
       awaitingConnection: "Ожидание подключения",
       lightMode: "Светлая тема",

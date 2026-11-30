@@ -101,7 +101,11 @@ export const AiCommandCenterModule: React.FC<AiCommandCenterModuleProps> = ({
     };
   }, [orgId, userId, session.authenticated, persistChatsCache]);
 
+  const canViewTasks = session.permissions.canViewTasks;
+
   const fetchTasksForOrg = useCallback(async () => {
+    // Vazifalarni ko'rish huquqi yo'q foydalanuvchi uchun so'rov yuborilmaydi (aks holda har safar 403 qaytadi).
+    if (!canViewTasks) return;
     setTasksLoading(true);
     setTasksError(null);
     try {
@@ -113,11 +117,11 @@ export const AiCommandCenterModule: React.FC<AiCommandCenterModuleProps> = ({
     } finally {
       setTasksLoading(false);
     }
-  }, [orgId]);
+  }, [orgId, canViewTasks]);
 
   // Fetch tenant-scoped AI tasks from BFF when backend is connected
   useEffect(() => {
-    if (!session.backendConfigured || !session.authenticated || !orgId) {
+    if (!session.backendConfigured || !session.authenticated || !orgId || !canViewTasks) {
       return;
     }
     let cancelled = false;
@@ -140,7 +144,7 @@ export const AiCommandCenterModule: React.FC<AiCommandCenterModuleProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [orgId, session.backendConfigured, session.authenticated]);
+  }, [orgId, session.backendConfigured, session.authenticated, canViewTasks]);
 
   const handleCreateChat = useCallback((): string => {
     const now = new Date().toISOString();

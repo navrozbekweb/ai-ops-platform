@@ -92,7 +92,7 @@ test.describe("AI Markaz: interfeys", () => {
     const manager = await newSession(browser, "manager");
     await manager.page.goto("/uz/ai-tasks");
     await expect(manager.page.getByRole("heading", { level: 1 })).toContainText(
-      "AI Tasks",
+      "AI vazifalar boshqaruvi",
     );
     await expect(manager.page.getByText("Haftalik vazifalar hisoboti")).toBeVisible();
     await manager.context.close();

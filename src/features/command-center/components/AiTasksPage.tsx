@@ -246,7 +246,7 @@ export const AiTasksPage: React.FC<AiTasksPageProps> = ({
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-border bg-surface-2 text-muted border-b text-xs font-semibold">
-                <th className="px-4 py-3">{t.tasks.taskId}</th>
+                <th className="px-4 py-3 max-sm:hidden">{t.tasks.taskId}</th>
                 <th className="px-4 py-3">{t.tasks.taskName}</th>
                 <th className="px-4 py-3">{t.tasks.agent}</th>
                 <th className="px-4 py-3">{t.tasks.status}</th>
@@ -265,7 +265,7 @@ export const AiTasksPage: React.FC<AiTasksPageProps> = ({
                   }}
                   className="hover:bg-surface-2 cursor-pointer transition-colors"
                 >
-                  <td className="text-muted px-4 py-3 font-mono text-xs font-medium whitespace-nowrap tabular-nums">
+                  <td className="text-muted px-4 py-3 font-mono text-xs font-medium whitespace-nowrap tabular-nums max-sm:hidden">
                     {task.id}
                   </td>
                   <td className="max-w-xs px-4 py-3">

@@ -485,9 +485,6 @@
       "name": "To'liq ism",
       "email": "Email",
       "emailLocked": "Email hisob identifikatori, uni o'zgartirib bo'lmaydi.",
-      "role": "Rol",
-      "dept": "Bo'lim",
-      "manager": "Rahbar",
       "save": "Saqlash",
       "saved": "Profil yangilandi"
     },
@@ -499,7 +496,38 @@
       "confirm": "Yangi parolni takrorlang",
       "hint": "Kamida 8 belgi: katta va kichik harf hamda raqam.",
       "submit": "Parolni yangilash",
-      "success": "Parol yangilandi"
+      "success": "Parol yangilandi",
+      "cleared": "Xavfsizlik uchun parol maydonlari tozalandi. Joriy parolni qayta kiriting.",
+      "strength": {
+        "label": "Parol kuchi",
+        "weak": "Zaif",
+        "fair": "O'rtacha",
+        "good": "Yaxshi",
+        "strong": "Kuchli"
+      },
+      "rules": {
+        "length": "Kamida 8 belgi",
+        "lower": "Kichik harf",
+        "upper": "Katta harf",
+        "digit": "Raqam",
+        "met": "bajarildi",
+        "unmet": "bajarilmadi"
+      }
+    },
+    "hero": {
+      "label": "Profil xulosasi",
+      "manager": "Rahbar: {name}"
+    },
+    "stats": {
+      "title": "Mening ko'rsatkichlarim",
+      "open": "Ochiq vazifalar",
+      "done": "Bajarilgan",
+      "late": "Kechikkan",
+      "docs": "Hujjatlarim"
+    },
+    "prefs": {
+      "title": "Interfeys",
+      "desc": "Panel tili va ko'rinishi (yorug' yoki tungi rejim)."
     }
   },
   "documents": {
