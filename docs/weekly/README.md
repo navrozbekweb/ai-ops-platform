@@ -1,6 +1,6 @@
 # Haftalik hisobotlar
 
-Har bir hisobot "Qilingan ishlar" (sana bilan), "Muammolar" va "Yechim" bo'limlaridan iborat. Hamma hafta tugagan va `main` branch'ida.
+Har bir hisobot "Qilingan ishlar" (sana bilan), "Muammolar" va "Yechim" bo'limlaridan iborat. Hamma hafta tugagan va `main` branch'ida. Har bir hisobotda "Ko'rinish" bo'limida ekran rasmlari bor (`img/` papkasida; ular 02.12 kuni ilovaning hozirgi versiyasidan olingan).
 
 | Hafta | Sana  | Mavzu                                                                               | Holat                                   | Hisobot                      |
 | ----- | ----- | ----------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------- |
