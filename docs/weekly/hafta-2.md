@@ -1,4 +1,4 @@
-# Hafta 2 hisobi
+# Hafta 2: sidebar, header va navigation
 
 ## Qilingan ishlar
 

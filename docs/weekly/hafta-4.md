@@ -1,4 +1,4 @@
-# Hafta 4 hisobi
+# Hafta 4: responsive, qulaylik va yakuniy tekshiruv
 
 ## Qilingan ishlar
 

@@ -1,4 +1,4 @@
-# Hafta 1 hisobi
+# Hafta 1: poydevor va rolli kirish
 
 ## Qilingan ishlar
 

@@ -1,4 +1,4 @@
-# Hafta 3 hisobi
+# Hafta 3: modal, jadval, forma va rolli sahifalar
 
 ## Qilingan ishlar
 
