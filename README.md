@@ -4,16 +4,17 @@ Korxona rahbari va xodimlari uchun AI biznes operatsion platformasi: rolga qarab
 
 ## Hisobotlar
 
-- [Hafta 1 hisobi](./docs/weekly/hafta-1.md)
-- [Hafta 2 hisobi](./docs/weekly/hafta-2.md)
-- [Hafta 3 hisobi](./docs/weekly/hafta-3.md)
-- [Hafta 4 hisobi](./docs/weekly/hafta-4.md)
-- [Hafta 5 hisobi](./docs/weekly/hafta-5.md)
-- [Hafta 6 hisobi](./docs/weekly/hafta-6.md)
-- [Hafta 7 hisobi](./docs/weekly/hafta-7.md)
-- [Hafta 8 hisobi](./docs/weekly/hafta-8.md)
-- [Hafta 9 hisobi](./docs/weekly/hafta-9.md)
-- [Hafta 10 hisobi](./docs/weekly/hafta-10.md)
+- [Hafta 1 — Poydevor: Next.js, dizayn tizimi, login, parolni tiklash, rollar, Light/Dark, 3 til](./docs/weekly/hafta-1.md)
+- [Hafta 2 — Sidebar, Header, Navigation, rolli menyu, breadcrumb, qidiruv](./docs/weekly/hafta-2.md)
+- [Hafta 3 — Modal, Table, Form komponentlari, vazifalar va foydalanuvchilar sahifalari](./docs/weekly/hafta-3.md)
+- [Hafta 4 — Responsive, qulaylik (axe), xavfsizlik va yakuniy tekshiruv](./docs/weekly/hafta-4.md)
+- [Hafta 5 — Profil, hujjatlar, AI yordamchi, tahlil, audit, sozlamalar, rollar matritsasi](./docs/weekly/hafta-5.md)
+- [Hafta 6 — AI yordamchi haqiqiy Claude modeli bilan](./docs/weekly/hafta-6.md)
+- [Hafta 7 — Hujjatlarga fayl yuklash va yuklab olish](./docs/weekly/hafta-7.md)
+- [Hafta 8 — AI Command Center moduli: AI Markaz va AI vazifalar](./docs/weekly/hafta-8.md)
+- [Hafta 9 — Yakuniy tekshiruv: xavfsizlik sarlavhalari, proksida CSRF](./docs/weekly/hafta-9.md)
+- [Hafta 10 — Profil sahifasi, menyu, parol formasi va umumiy xatolar](./docs/weekly/hafta-10.md)
+- [Hamma hisobotlar jadvali](./docs/weekly/README.md)
 - [Backendchi uchun qo'llanma](./docs/BACKENDCHI-UCHUN.md)
 
 ## Loyiha tuzilmasi
