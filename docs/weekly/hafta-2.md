@@ -1,4 +1,4 @@
-# Hafta 2 hisobi
+# Hafta 2: sidebar, header va navigation
 
 ## Qilingan ishlar
 
@@ -13,6 +13,19 @@
 - 21.11 `loading.tsx`, `error.tsx` ("Qayta urinish" tugmasi bilan) va `not-found.tsx` ni panel ichida ko'rsatadigan qildim.
 - 21.11 Yangi matnlarni uch tilga tarjima qildim, kalit to'plamlari bir xilligini tekshirdim.
 - 21.11 Navigatsiya va login limiti uchun 19 ta yangi E2E test yozdim (jami 39). Hammasi o'tdi.
+
+## Ko'rinish
+
+> Rasmlar ilovaning hozirgi versiyasidan 02.12 kuni olingan, shuning uchun oldingi haftalar rasmlarida keyinroq qo'shilgan menyu bandlari ham ko'rinishi mumkin.
+
+![Administrator ko'rinishi: sidebar, header, boshqaruv paneli](./img/h2-admin-boshqaruv.png)
+_Administrator ko'rinishi: sidebar, header, boshqaruv paneli_
+
+![Xodim ko'rinishi: menyu rolga qarab qisqaradi](./img/h2-xodim-boshqaruv.png)
+_Xodim ko'rinishi: menyu rolga qarab qisqaradi_
+
+![Telefonda ochilgan menyu](./img/h2-telefon-menyu.png)
+_Telefonda ochilgan menyu_
 
 ## Muammolar
 

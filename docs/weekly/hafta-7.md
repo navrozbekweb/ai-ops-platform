@@ -17,6 +17,16 @@
 - Yuklab olish javobida `Content-Disposition: attachment`, `X-Content-Type-Options: nosniff`, `Content-Security-Policy: sandbox`, `Cache-Control: private, no-store`: fayl brauzerda ochilib skript ishlata olmaydi.
 - Daqiqasiga 20 ta yuklash, butun ombor 50 MB bilan cheklangan.
 
+## Ko'rinish
+
+> Rasmlar ilovaning hozirgi versiyasidan 02.12 kuni olingan, shuning uchun oldingi haftalar rasmlarida keyinroq qo'shilgan menyu bandlari ham ko'rinishi mumkin.
+
+![Hujjatga fayl biriktirish formasi](./img/h7-fayl-forma.png)
+_Hujjatga fayl biriktirish formasi_
+
+![Fayli bor hujjatlar jadvali](./img/h7-fayl-jadval.png)
+_Fayli bor hujjatlar jadvali_
+
 ## Muammolar
 
 - Ma'lumotlar bazasi hozircha xotirada, shuning uchun fayllar ham xotirada: server qayta ishga tushsa yoki Vercel boshqa instansiyaga o'tkazsa, fayllar yo'qoladi.

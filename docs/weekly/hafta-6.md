@@ -9,6 +9,13 @@
 - 27.11 Xato holati: model xizmati javob bermasa, 502 va tushunarli xabar (3 tilda).
 - 27.11 7 ta yangi E2E test soxta Anthropic serveriga qarshi (tarmoqqa chiqilmaydi): so'rov shakli, ma'lumot chegarasi, prompt himoyasi, xato, o'chirish, tarix chegarasi.
 
+## Ko'rinish
+
+> Rasmlar ilovaning hozirgi versiyasidan 02.12 kuni olingan, shuning uchun oldingi haftalar rasmlarida keyinroq qo'shilgan menyu bandlari ham ko'rinishi mumkin.
+
+![AI yordamchi](./img/h6-ai-yordamchi.png)
+_AI yordamchi_
+
 ## Muammolar
 
 - Haqiqiy API kaliti sinov muhitida yo'q, tashqi tarmoqqa chiqish ham cheklangan.

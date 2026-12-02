@@ -1,4 +1,4 @@
-# Hafta 4 hisobi
+# Hafta 4: responsive, qulaylik va yakuniy tekshiruv
 
 ## Qilingan ishlar
 
@@ -9,6 +9,19 @@
 - 22.11 Tarjimalarni qayta tekshirdim: har uch tilda 315 kalit, kodda ishlatilgan hammasi mavjud.
 - 22.11 README'ni va haftalik hisobotlarni (`reports/` va `docs/weekly/`) yangiladim.
 - 22.11 Yakuniy tekshiruv: lint, typecheck, build va 107 ta E2E testning hammasi o'tdi.
+
+## Ko'rinish
+
+> Rasmlar ilovaning hozirgi versiyasidan 02.12 kuni olingan, shuning uchun oldingi haftalar rasmlarida keyinroq qo'shilgan menyu bandlari ham ko'rinishi mumkin.
+
+![Planshet ekrani](./img/h4-planshet.png)
+_Planshet ekrani_
+
+![Telefonda vazifalar (Light)](./img/h4-telefon-vazifalar-yorug.png)
+_Telefonda vazifalar (Light)_
+
+![Telefonda boshqaruv paneli (Dark)](./img/h4-telefon-boshqaruv-tungi.png)
+_Telefonda boshqaruv paneli (Dark)_
 
 ## Muammolar
 
