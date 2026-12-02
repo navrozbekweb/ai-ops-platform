@@ -14,6 +14,19 @@
   - "AI Tasks boshqaruvi" sarlavhasi o'zbekchaga o'tkazildi; AI vazifalar jadvalida telefonda ID ustuni yashirildi.
 - 01.12 Yangi E2E testlar: profil (tozalash, kuch ko'rsatkichi, ko'rsatkichlar), menyu o'lchami, sayqal (403, ruscha/inglizcha tahlil, favicon).
 
+## Ko'rinish
+
+> Rasmlar ilovaning hozirgi versiyasidan 02.12 kuni olingan, shuning uchun oldingi haftalar rasmlarida keyinroq qo'shilgan menyu bandlari ham ko'rinishi mumkin.
+
+![Yangi profil sahifasi](./img/h10-profil.png)
+_Yangi profil sahifasi_
+
+![Hisob menyusi (til va rejim tanlagichlar)](./img/h10-hisob-menyusi.png)
+_Hisob menyusi (til va rejim tanlagichlar)_
+
+![Profil telefonda (Dark)](./img/h10-profil-telefon-tungi.png)
+_Profil telefonda (Dark)_
+
 ## Muammolar
 
 - Profil sahifasida shaxsiy ko'rsatkichlar bor edi, lekin parol tozalanishi va menyu kengligi qo'lda ko'rinmasdan qolgan edi.

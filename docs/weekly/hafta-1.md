@@ -17,6 +17,16 @@
 - 21.11 Responsive qildim: kompyuterda doimiy sidebar, telefonda menyu tugmasi va `Drawer`.
 - 21.11 20 ta Playwright E2E test yozdim (himoya, uch rolda kirish, parolni tiklash, til, tungi rejim, telefon). Lint, typecheck, build va testlar o'tdi.
 
+## Ko'rinish
+
+> Rasmlar ilovaning hozirgi versiyasidan 02.12 kuni olingan, shuning uchun oldingi haftalar rasmlarida keyinroq qo'shilgan menyu bandlari ham ko'rinishi mumkin.
+
+![Kirish sahifasi (til va rejim tanlagich bilan)](./img/h1-login-yorug.png)
+_Kirish sahifasi (til va rejim tanlagich bilan)_
+
+![Parolni tiklash sahifasi](./img/h1-parolni-tiklash.png)
+_Parolni tiklash sahifasi_
+
 ## Muammolar
 
 - Tungi rejim sahifa yangilangandan keyin saqlanmadi.

@@ -10,6 +10,19 @@
 - 22.11 README'ni va haftalik hisobotlarni (`reports/` va `docs/weekly/`) yangiladim.
 - 22.11 Yakuniy tekshiruv: lint, typecheck, build va 107 ta E2E testning hammasi o'tdi.
 
+## Ko'rinish
+
+> Rasmlar ilovaning hozirgi versiyasidan 02.12 kuni olingan, shuning uchun oldingi haftalar rasmlarida keyinroq qo'shilgan menyu bandlari ham ko'rinishi mumkin.
+
+![Planshet ekrani](./img/h4-planshet.png)
+_Planshet ekrani_
+
+![Telefonda vazifalar (Light)](./img/h4-telefon-vazifalar-yorug.png)
+_Telefonda vazifalar (Light)_
+
+![Telefonda boshqaruv paneli (Dark)](./img/h4-telefon-boshqaruv-tungi.png)
+_Telefonda boshqaruv paneli (Dark)_
+
 ## Muammolar
 
 - Qidiruv tugmasida "Qidirish Ctrl K" ko'rinar, lekin ekran o'qish dasturi faqat `aria-label` ni o'qirdi (WCAG 2.5.3).

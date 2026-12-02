@@ -15,6 +15,19 @@
 - 22.11 `npm run check:i18n` skriptini yozdim: uch tilda kalitlar to'liqligi va kodda ishlatilgan har bir kalit mavjudligini tekshiradi (315 kalit).
 - 22.11 35 ta yangi E2E test yozdim (jami 74): API ruxsatlari, vazifa aylanishi uch rol bilan, jadval, modal klaviaturasi, bloklangan sessiya. Hammasi o'tdi.
 
+## Ko'rinish
+
+> Rasmlar ilovaning hozirgi versiyasidan 02.12 kuni olingan, shuning uchun oldingi haftalar rasmlarida keyinroq qo'shilgan menyu bandlari ham ko'rinishi mumkin.
+
+![Vazifalar jadvali: qidiruv, filtr, saralash](./img/h3-vazifalar-jadval.png)
+_Vazifalar jadvali: qidiruv, filtr, saralash_
+
+![Vazifa qo'shish modali va forma](./img/h3-vazifa-modal.png)
+_Vazifa qo'shish modali va forma_
+
+![Foydalanuvchilar sahifasi](./img/h3-foydalanuvchilar.png)
+_Foydalanuvchilar sahifasi_
+
 ## Muammolar
 
 - Bloklangan foydalanuvchi yaroqli cookie bilan 8 soat kira olardi.

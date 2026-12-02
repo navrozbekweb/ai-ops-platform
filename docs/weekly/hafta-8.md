@@ -14,6 +14,19 @@
 - Olindi: chat sahifasi, AI vazifalar sahifasi, xavfsiz Markdown, API klient, fayl tekshiruvi, tarjimalar (uz, ru, en), BFF proksi.
 - Olinmadi: modulning o'z `PlatformShell`, Bosh sahifa (Overview) va Sozlamalar sahifalari: panelda ularning o'zi bor. Vite/Express qoldiqlari, `public/assets/aistudio` va modulning o'z testlari (vitest) ham kiritilmadi.
 
+## Ko'rinish
+
+> Rasmlar ilovaning hozirgi versiyasidan 02.12 kuni olingan, shuning uchun oldingi haftalar rasmlarida keyinroq qo'shilgan menyu bandlari ham ko'rinishi mumkin.
+
+![AI Markaz](./img/h8-ai-markaz.png)
+_AI Markaz_
+
+![AI vazifalar boshqaruvi](./img/h8-ai-vazifalar.png)
+_AI vazifalar boshqaruvi_
+
+![AI Markaz telefonda (Dark)](./img/h8-ai-markaz-telefon-tungi.png)
+_AI Markaz telefonda (Dark)_
+
 ## Muammolar
 
 - Modul Frontend 1'dan alohida yozilgan: o'z i18n tizimi (`TRANSLATIONS`), o'z API klienti va boshqa dizayni bor.

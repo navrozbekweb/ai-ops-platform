@@ -9,6 +9,10 @@
 - 30.11 Backendchi qo'llanmasiga yozildi: proksi kirishni o'zi tekshirmaydi, FastAPI sessiyani o'zi tekshirishi shart.
 - 30.11 To'liq E2E to'plam: 144 ta test o'tdi.
 
+## Ko'rinish
+
+Bu hafta ko'rinadigan o'zgarish yo'q: ish xavfsizlik sarlavhalari va proksi orqali yozuvlarda CSRF himoyasi bo'yicha edi, shuning uchun rasm qo'shilmadi.
+
 ## Muammolar
 
 - To'liq CSP (`script-src`) hozircha yo'q.

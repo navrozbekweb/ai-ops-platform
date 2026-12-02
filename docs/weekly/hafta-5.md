@@ -11,6 +11,25 @@
 - 26.11 Rollar va huquqlar: har rol uchun bo'limlar matritsasi, `roles.ts` dan hisoblanadi.
 - 26.11 14 ta yangi E2E test; jami 121 ta test, hammasi o'tdi (axe tekshiruvi yangi sahifalarni ham qamraydi).
 
+## Ko'rinish
+
+> Rasmlar ilovaning hozirgi versiyasidan 02.12 kuni olingan, shuning uchun oldingi haftalar rasmlarida keyinroq qo'shilgan menyu bandlari ham ko'rinishi mumkin.
+
+![Hujjatlar](./img/h5-hujjatlar.png)
+_Hujjatlar_
+
+![Tahlil](./img/h5-tahlil.png)
+_Tahlil_
+
+![Audit jurnali](./img/h5-audit.png)
+_Audit jurnali_
+
+![Sozlamalar](./img/h5-sozlamalar.png)
+_Sozlamalar_
+
+![Rollar matritsasi](./img/h5-rollar.png)
+_Rollar matritsasi_
+
 ## Muammolar
 
 - Server komponentda Ant Design ikonkasi build'ni to'xtatdi (`createContext is not a function`).
