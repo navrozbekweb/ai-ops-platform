@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { requirePageActor } from "@/lib/auth/actor-page";
 import { HOME_SECTION } from "@/lib/auth/roles";
-import { analytics } from "@/lib/data/sections";
+import { fetchAnalytics } from "@/lib/backend/services";
 
 export async function generateMetadata({
   params,
@@ -47,8 +47,8 @@ export default async function AnalyticsPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const actor = await requirePageActor(locale, "analytics");
-  const result = analytics(actor);
+  await requirePageActor(locale, "analytics");
+  const result = await fetchAnalytics();
   if (!result.ok) redirect(`/${locale}/${HOME_SECTION}`);
   const data = result.value;
 

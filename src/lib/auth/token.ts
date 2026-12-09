@@ -2,19 +2,40 @@ import { SignJWT, jwtVerify } from "jose";
 import { isRole, type Role } from "./roles";
 
 /**
- * JWT imzolash/tekshirish. Proxy (edge) va server ikkalasida ishlaydi.
+ * JWT imzolash/tekshirish. Proxy va server ikkalasida ishlaydi.
  * Cookie bilan ishlash lib/auth/session.ts da (server-only).
+ *
+ * Sessiya cookie'si (httpOnly, imzolangan) backend tokenlarini saqlaydi: brauzer JS ularni ko'rmaydi.
+ * Cookie umri backend refresh tokeni umriga (7 kun) teng; access token (15 daqiqa) `accessExp`
+ * yaqinlashganda proxy.ts yoki so'rov ichida refresh orqali yangilanadi.
  */
 export const SESSION_COOKIE = "aiops_session";
-export const SESSION_TTL_SECONDS = 60 * 60 * 8; // 8 soat
+export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 kun, backend refresh token umri
 export const RESET_TTL_SECONDS = 60 * 15; // 15 daqiqa
 
+/** Cookie sozlamalari (proxy va server bir xil ishlatadi). */
+export const SESSION_COOKIE_OPTIONS = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+  path: "/",
+  maxAge: SESSION_TTL_SECONDS,
+} as const;
+
 export type SessionPayload = {
+  /** Backend foydalanuvchi id'si (satr). */
   sub: string;
+  /** Joriy tashkilotdagi rol (sahifa himoyasi uchun tezkor nusxa; haqiqiysi `/auth/me` dan olinadi). */
   role: Role;
   name: string;
   email: string;
   dept: string;
+  /** Joriy tashkilot id'si (satr). */
+  orgId: string;
+  accessToken: string;
+  refreshToken: string;
+  /** Access token tugash vaqti, epoch soniyada. */
+  accessExp: number;
 };
 
 const ISSUER = "ai-ops-platform";
@@ -36,6 +57,10 @@ export async function signSession(payload: SessionPayload): Promise<string> {
     name: payload.name,
     email: payload.email,
     dept: payload.dept,
+    org: payload.orgId,
+    at: payload.accessToken,
+    rt: payload.refreshToken,
+    ae: payload.accessExp,
     typ: "session",
   })
     .setProtectedHeader({ alg: "HS256" })
@@ -56,17 +81,34 @@ export async function verifySession(
       algorithms: ["HS256"],
     });
     if (payload.typ !== "session") return null;
-    const { sub, role, name, email, dept } = payload as Record<string, unknown>;
+    const { sub, role, name, email, dept, org, at, rt, ae } = payload as Record<
+      string,
+      unknown
+    >;
     if (
       typeof sub !== "string" ||
       !isRole(role) ||
       typeof name !== "string" ||
       typeof email !== "string" ||
-      typeof dept !== "string"
+      typeof dept !== "string" ||
+      typeof org !== "string" ||
+      typeof at !== "string" ||
+      typeof rt !== "string" ||
+      typeof ae !== "number"
     ) {
       return null;
     }
-    return { sub, role, name, email, dept };
+    return {
+      sub,
+      role,
+      name,
+      email,
+      dept,
+      orgId: org,
+      accessToken: at,
+      refreshToken: rt,
+      accessExp: ae,
+    };
   } catch {
     return null;
   }

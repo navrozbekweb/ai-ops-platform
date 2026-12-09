@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { DataTable, type Column } from "@/components/ui/DataTable";
-import type { TeamRow } from "@/lib/data/service";
+import type { TeamRow } from "@/lib/backend/services";
 import { TaskFormModal, type AssigneeOption } from "@/components/tasks/TaskFormModal";
 
 /** Rahbarning jamoasi: faqat o'qish + vazifa tayinlash. Xodim qo'shish/o'chirish yo'q. */

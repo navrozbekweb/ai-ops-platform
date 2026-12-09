@@ -1,22 +1,22 @@
 import type { NextRequest } from "next/server";
 import { readJson } from "@/lib/api/guard";
-import { respond, withActor } from "@/lib/api/respond";
-import { createTask, listTasks } from "@/lib/data/service";
+import { respondBackend, withActor } from "@/lib/api/respond";
+import { createTask, fetchTasks } from "@/lib/backend/services";
 import { taskCreateSchema } from "@/lib/schemas/directory";
 
 export async function GET(request: NextRequest) {
-  return withActor(request, (actor) =>
-    respond({ ok: true, value: listTasks(actor) }, (tasks) => ({ tasks })),
+  return withActor(request, async () =>
+    respondBackend(await fetchTasks(), (tasks) => ({ tasks })),
   );
 }
 
 export async function POST(request: NextRequest) {
   return withActor(
     request,
-    async (actor) => {
+    async () => {
       const body = await readJson(request, taskCreateSchema);
       if (!body.ok) return body.response;
-      return respond(createTask(actor, body.data), (task) => ({ task }));
+      return respondBackend(await createTask(body.data), (task) => ({ task }));
     },
     { write: true },
   );

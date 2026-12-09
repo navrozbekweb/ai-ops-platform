@@ -2,7 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import {
   SESSION_COOKIE,
-  SESSION_TTL_SECONDS,
+  SESSION_COOKIE_OPTIONS,
   signSession,
   verifySession,
   type SessionPayload,
@@ -16,13 +16,7 @@ export async function getSession(): Promise<SessionPayload | null> {
 export async function createSession(payload: SessionPayload): Promise<void> {
   const token = await signSession(payload);
   const store = await cookies();
-  store.set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: SESSION_TTL_SECONDS,
-  });
+  store.set(SESSION_COOKIE, token, SESSION_COOKIE_OPTIONS);
 }
 
 export async function destroySession(): Promise<void> {

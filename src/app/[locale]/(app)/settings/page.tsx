@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SettingsForm } from "@/components/settings/SettingsForm";
 import { requirePageActor } from "@/lib/auth/actor-page";
-import { getSettings } from "@/lib/data/sections";
+import { fetchSettings, orThrow } from "@/lib/backend/services";
 
 export async function generateMetadata({
   params,
@@ -27,7 +27,7 @@ export default async function SettingsPage({
   return (
     <>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <SettingsForm settings={getSettings()} />
+      <SettingsForm settings={orThrow(await fetchSettings())} />
     </>
   );
 }

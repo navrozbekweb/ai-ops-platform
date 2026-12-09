@@ -4,7 +4,7 @@ import { AuditView } from "@/components/audit/AuditView";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { requirePageActor } from "@/lib/auth/actor-page";
 import { HOME_SECTION } from "@/lib/auth/roles";
-import { listAudit } from "@/lib/data/sections";
+import { fetchAudit } from "@/lib/backend/services";
 
 export async function generateMetadata({
   params,
@@ -23,8 +23,8 @@ export default async function AuditPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const actor = await requirePageActor(locale, "audit");
-  const result = listAudit(actor);
+  await requirePageActor(locale, "audit");
+  const result = await fetchAudit();
   if (!result.ok) redirect(`/${locale}/${HOME_SECTION}`);
   const t = await getTranslations("audit");
 

@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { UsersView } from "@/components/users/UsersView";
 import { requirePageActor } from "@/lib/auth/actor-page";
-import { listPeople } from "@/lib/data/service";
+import { fetchMembers, orThrow } from "@/lib/backend/services";
 
 export async function generateMetadata({
   params,
@@ -22,9 +22,8 @@ export default async function UsersPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const actor = await requirePageActor(locale, "users");
-  const result = listPeople(actor);
-  // Rol ombordan tekshirildi; admin bo'lmasa bu yerga yetib kelmaydi.
-  const people = result.ok ? result.value : [];
+  // Ro'yxatni backend beradi: faqat joriy tashkilot a'zolari, faqat admin ko'ra oladi.
+  const people = orThrow(await fetchMembers());
   const t = await getTranslations("users");
 
   return (

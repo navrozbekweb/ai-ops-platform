@@ -5,9 +5,10 @@ import { destroySession } from "@/lib/auth/session";
 import { HOME_SECTION } from "@/lib/auth/roles";
 
 /**
- * Hisob bloklangan yoki o'chirilgan, lekin brauzerda hali imzosi yaroqli sessiya bor.
- * Panel shu manzilga yo'naltiradi: cookie tozalanadi va login sahifasi ochiladi.
- * Hisob aslida faol bo'lsa (masalan, qayta yoqilgan), hech narsa o'chirilmaydi.
+ * Brauzerda imzosi yaroqli cookie bor, lekin backend sessiyani rad etdi (refresh token tugagan,
+ * sessiya yopilgan, hisob bloklangan yoki tashkilotdan chiqarilgan). Panel shu manzilga
+ * yo'naltiradi: cookie tozalanadi va login sahifasi ochiladi. Sessiya aslida yaroqli bo'lsa
+ * (masalan, access token shu yerda yangilangan), hech narsa o'chirilmaydi.
  */
 export async function GET(request: NextRequest) {
   const requested = request.nextUrl.searchParams.get("locale") ?? "";
@@ -20,6 +21,6 @@ export async function GET(request: NextRequest) {
   }
   await destroySession();
   const url = new URL(`/${locale}/login`, request.url);
-  url.searchParams.set("reason", "blocked");
+  url.searchParams.set("reason", "expired");
   return NextResponse.redirect(url);
 }

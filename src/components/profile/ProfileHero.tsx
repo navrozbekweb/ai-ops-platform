@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { initials } from "@/lib/initials";
-import type { ProfileStats } from "@/lib/data/sections";
+import type { ProfileStats } from "@/lib/backend/services";
 
 type HeroProfile = {
   name: string;
@@ -15,7 +15,6 @@ const TONES = {
   open: "bg-blue-500",
   done: "bg-emerald-500",
   late: "bg-red-500",
-  docs: "bg-violet-500",
 } as const;
 
 /** Profil sahifasining yuqori qismi: avatar, asosiy ma'lumot va shaxsiy ko'rsatkichlar. */
@@ -32,7 +31,6 @@ export async function ProfileHero({
     { key: "open", href: "/tasks", value: stats.open },
     { key: "done", href: "/tasks", value: stats.done },
     { key: "late", href: "/tasks", value: stats.late },
-    { key: "docs", href: "/documents", value: stats.docs },
   ] as const;
 
   return (

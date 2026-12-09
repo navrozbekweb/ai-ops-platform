@@ -2,7 +2,14 @@ import { cookies } from "next/headers";
 import { setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/layout/AppShell";
 import { requirePageActor } from "@/lib/auth/actor-page";
+import type { Role } from "@/lib/auth/roles";
 import { SIDEBAR_COOKIE, parseSidebarState } from "@/lib/layout";
+
+const toShellOrg = (org: { id: string; name: string; role: Role }) => ({
+  id: org.id,
+  name: org.name,
+  role: org.role,
+});
 
 export default async function AppLayout({
   children,
@@ -21,7 +28,14 @@ export default async function AppLayout({
 
   return (
     <AppShell
-      user={{ name: user.name, email: user.email, role: user.role, dept: user.dept }}
+      user={{
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        dept: user.dept,
+        organization: toShellOrg(user.organization),
+        organizations: user.organizations.map(toShellOrg),
+      }}
       initialSidebar={initialSidebar}
     >
       {children}
