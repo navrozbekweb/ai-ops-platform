@@ -1,5 +1,37 @@
 import { expect, test, type Page } from "@playwright/test";
 import { loginAs, newSession } from "./helpers";
+import { ACCOUNTS_BACKEND } from "./fixtures/accounts";
+import { backendCall, backendLogin } from "./fixtures/backend";
+
+/** Rahbar nomidan backendda vazifa yaratadi (sinov ma'lumoti); `cleanup` uni o'chiradi. */
+async function seedTask(title: string, assigneeEmail: string) {
+  const manager = await backendLogin(
+    ACCOUNTS_BACKEND.manager.email,
+    ACCOUNTS_BACKEND.manager.password,
+  );
+  const assignees = await backendCall<{ id: number; email: string }[]>(
+    manager.access_token,
+    "/tasks/assignees",
+  );
+  const assignee = assignees.body.find((a) => a.email === assigneeEmail);
+  if (!assignee) throw new Error(`ijrochi topilmadi: ${assigneeEmail}`);
+  const created = await backendCall<{ id: number }>(manager.access_token, "/tasks/", {
+    method: "POST",
+    json: {
+      title,
+      description: "",
+      assignee_id: assignee.id,
+      priority: "medium",
+      due: "2030-01-01",
+    },
+  });
+  return {
+    cleanup: () =>
+      backendCall(manager.access_token, `/tasks/${created.body.id}`, {
+        method: "DELETE",
+      }),
+  };
+}
 
 const rowFor = (page: Page, text: string) =>
   page.getByRole("row").filter({ hasText: text });
@@ -8,24 +40,25 @@ test.describe("xodim: vazifalarim", () => {
   test("faqat o'z vazifalari, yaratish tugmasi yo'q, holatni o'zgartiradi", async ({
     page,
   }) => {
+    const title = `Shartnomalarni tekshirish ${Date.now()}`;
+    const seeded = await seedTask(title, ACCOUNTS_BACKEND.employee.email);
     await loginAs(page, "employee");
     await page.goto("/uz/tasks");
     await expect(
       page.getByRole("heading", { level: 1, name: "Vazifalar" }),
     ).toBeVisible();
 
-    await expect(rowFor(page, "Oylik moliyaviy hisobotni tayyorlash")).toBeVisible();
-    await expect(rowFor(page, "Hisob-fakturalarni solishtirish")).toHaveCount(0); // boshqa xodimniki
+    await expect(rowFor(page, "Mijozlar bazasini yangilash")).toBeVisible();
+    await expect(rowFor(page, "Yangi narxlar ro'yxati")).toHaveCount(0); // boshqa xodimniki
+    await expect(rowFor(page, "Ombor qoldig'ini sanash")).toHaveCount(0); // boshqa tashkilot
     await expect(page.getByRole("button", { name: "Yangi vazifa" })).toHaveCount(0);
     await expect(page.getByRole("columnheader", { name: "Ijrochi" })).toHaveCount(0);
 
     // Tekshiruvdagi ishni xodim o'zi tasdiqlay olmaydi: tugma yo'q.
-    const review = rowFor(page, "Byudjet rejasini yangilash");
+    const review = rowFor(page, "Oylik savdo hisoboti");
     await expect(review.getByText("Tekshiruvda")).toBeVisible();
     await expect(review.getByRole("button")).toHaveCount(0);
-    await expect(review.getByText("Muddati o'tgan")).toBeVisible();
 
-    const title = "Yetkazib beruvchilar shartnomalarini tekshirish";
     const row = rowFor(page, title);
     await expect(row.getByText("Kutilmoqda")).toBeVisible();
     await row.getByRole("button", { name: `Boshlash: ${title}` }).click();
@@ -35,6 +68,7 @@ test.describe("xodim: vazifalarim", () => {
       .getByRole("button", { name: `Orqaga: ${title}` })
       .click();
     await expect(rowFor(page, title).getByText("Kutilmoqda")).toBeVisible();
+    await seeded.cleanup();
   });
 
   test("holat bo'yicha filtr va bo'sh natija", async ({ page }) => {
@@ -43,7 +77,7 @@ test.describe("xodim: vazifalarim", () => {
     await page.getByLabel("Holat", { exact: true }).selectOption("done");
     await expect(page.getByText("Bu holatda vazifalar yo'q")).toBeVisible();
     await page.getByLabel("Holat", { exact: true }).selectOption("all");
-    await expect(rowFor(page, "Oylik moliyaviy hisobotni tayyorlash")).toBeVisible();
+    await expect(rowFor(page, "Mijozlar bazasini yangilash")).toBeVisible();
   });
 
   test("telefonda jadval sahifani kengaytirmaydi", async ({ browser }) => {
@@ -70,27 +104,23 @@ test.describe("rahbar", () => {
   test("faqat o'z jamoasini ko'radi; xodim qo'sha olmaydi", async ({ page }) => {
     await loginAs(page, "manager");
     await page.goto("/uz/team");
-    for (const name of [
-      "Dilshod Karimov",
-      "Nodira Yusupova",
-      "Bobur Aliyev",
-      "Zilola Qodirova",
-    ]) {
+    for (const name of ["Dilnoza Rahimova", "Bekzod Aliyev"]) {
       await expect(rowFor(page, name)).toBeVisible();
     }
-    await expect(rowFor(page, "Aziz Tursunov")).toHaveCount(0); // boshqa rahbar jamoasi
+    await expect(rowFor(page, "Aziza Karimova")).toHaveCount(0); // jamoa a'zosi emas
+    await expect(rowFor(page, "Barno Yusupova")).toHaveCount(0); // boshqa tashkilot
     await expect(page.getByRole("button", { name: /qo'shish/i })).toHaveCount(0);
 
     await page.goto("/uz/tasks");
-    await expect(rowFor(page, "Hisob-fakturalarni solishtirish")).toBeVisible();
-    await expect(rowFor(page, "Narxlar ro'yxatini yangilash")).toHaveCount(0);
+    await expect(rowFor(page, "Yangi narxlar ro'yxati")).toBeVisible();
+    await expect(rowFor(page, "Ombor qoldig'ini sanash")).toHaveCount(0); // boshqa tashkilot
 
     // Yangi vazifada ijrochi faqat o'z jamoasidan.
     await page.getByRole("button", { name: "Yangi vazifa" }).click();
     const dialog = page.getByRole("dialog", { name: "Yangi vazifa" });
     const options = dialog.getByLabel(/^Ijrochi/).locator("option");
-    await expect(options).toHaveCount(5); // tanlang + 4 xodim
-    await expect(options.filter({ hasText: "Aziz Tursunov" })).toHaveCount(0);
+    await expect(options).toHaveCount(3); // tanlang + 2 xodim
+    await expect(options.filter({ hasText: "Barno Yusupova" })).toHaveCount(0);
   });
 
   test("dashboarddagi 'Tasdiq kutmoqda' soni tasdiqlash ro'yxatiga mos", async ({
@@ -119,15 +149,14 @@ test.describe("rahbar", () => {
   }) => {
     await loginAs(page, "admin");
     await page.goto("/uz/tasks");
-    await expect(rowFor(page, "Narxlar ro'yxatini yangilash")).toBeVisible();
+    await expect(rowFor(page, "Yangi narxlar ro'yxati")).toBeVisible();
+    await expect(rowFor(page, "Ombor qoldig'ini sanash")).toHaveCount(0); // boshqa tashkilot
     await page.getByRole("button", { name: "Yangi vazifa" }).click();
     const options = page
       .getByRole("dialog", { name: "Yangi vazifa" })
       .getByLabel(/^Ijrochi/);
-    await expect(options.locator("option", { hasText: "Gulnora Ismoilova" })).toHaveCount(
-      0,
-    );
-    await expect(options.locator("option", { hasText: "Javlon Ergashev" })).toHaveCount(
+    await expect(options.locator("option", { hasText: "Aziza Karimova" })).toHaveCount(0);
+    await expect(options.locator("option", { hasText: "Dilnoza Rahimova" })).toHaveCount(
       1,
     );
   });
@@ -155,11 +184,11 @@ test.describe("vazifa aylanishi: tayinlash -> bajarish -> tekshiruv -> qaytarish
     try {
       // 1. Rahbar jamoa sahifasidan Dilshodga vazifa tayinlaydi.
       await manager.page.goto("/uz/team");
-      await rowFor(manager.page, "Dilshod Karimov")
-        .getByRole("button", { name: "Vazifa tayinlash: Dilshod Karimov" })
+      await rowFor(manager.page, "Dilnoza Rahimova")
+        .getByRole("button", { name: "Vazifa tayinlash: Dilnoza Rahimova" })
         .click();
       const form = manager.page.getByRole("dialog", { name: "Yangi vazifa" });
-      await expect(form.getByLabel(/^Ijrochi/)).toHaveValue("u_employee");
+      await expect(form.getByLabel(/^Ijrochi/)).toHaveValue("3");
       await form.getByRole("button", { name: "Yaratish" }).click();
       await expect(form.getByText("Sarlavhani kiriting (kamida 3 belgi)")).toBeVisible();
       await form.getByLabel(/^Sarlavha/).fill(title);
@@ -237,7 +266,7 @@ test.describe("vazifa aylanishi: tayinlash -> bajarish -> tekshiruv -> qaytarish
     await page.getByRole("button", { name: "Yangi vazifa" }).click();
     const form = page.getByRole("dialog", { name: "Yangi vazifa" });
     await form.getByLabel(/^Sarlavha/).fill(title);
-    await form.getByLabel(/^Ijrochi/).selectOption({ label: "Bobur Aliyev" });
+    await form.getByLabel(/^Ijrochi/).selectOption({ label: "Bekzod Aliyev" });
     await form.getByLabel(/^Muhimlik/).selectOption("high");
     await form.getByLabel(/^Muddat/).fill("2030-05-20");
     await form.getByRole("button", { name: "Yaratish" }).click();

@@ -9,6 +9,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { clearAllSensitiveLocalData } from "@/features/command-center/lib/tenantStorage";
 import { CommandPalette } from "./CommandPalette";
 import { Header } from "./Header";
+import { ApiError, useApiErrorText } from "@/lib/client/api";
 import { SidebarContent, type ShellUser } from "./Sidebar";
 
 export function AppShell({
@@ -26,6 +27,7 @@ export function AppShell({
   const [menuOpen, setMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(initialSidebar === "collapsed");
+  const apiErrorText = useApiErrorText();
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -52,6 +54,33 @@ export function AppShell({
       clearAllSensitiveLocalData();
       router.replace(`/${locale}/login`);
       router.refresh();
+    }
+  }
+
+  /**
+   * Tashkilotni almashtiradi. Muvaffaqiyatda xato `null`, aks holda foydalanuvchiga ko'rsatiladigan matn.
+   * Rol tashkilotga qarab o'zgarishi mumkin, shuning uchun bosh sahifaga o'tiladi va hamma ma'lumot
+   * serverdan qayta olinadi; avvalgi tashkilotning brauzerdagi AI suhbat keshi tozalanadi.
+   */
+  async function switchOrganization(organizationId: string): Promise<string | null> {
+    try {
+      const response = await fetch("/api/auth/switch-organization", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ organizationId }),
+      });
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+      } | null;
+      if (!response.ok || !data?.ok)
+        return apiErrorText(new ApiError(data?.error ?? "generic"));
+      clearAllSensitiveLocalData();
+      router.replace(`/${locale}/dashboard`);
+      router.refresh();
+      return null;
+    } catch {
+      return apiErrorText(new ApiError("generic"));
     }
   }
 
@@ -101,6 +130,7 @@ export function AppShell({
             onOpenMenu={() => setMenuOpen(true)}
             onOpenSearch={() => setPaletteOpen(true)}
             onLogout={logout}
+            onSwitchOrganization={switchOrganization}
           />
           <main
             id="main-content"

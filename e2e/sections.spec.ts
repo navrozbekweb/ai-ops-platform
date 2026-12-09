@@ -20,7 +20,7 @@ test.describe("profil", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Dilmurod");
     await page.goto("/uz/profile");
 
-    await page.getByLabel("To'liq ism").fill("Dilshod Karimov");
+    await page.getByLabel("To'liq ism").fill("Dilnoza Rahimova");
     await page.getByRole("button", { name: "Saqlash" }).click();
     await expect(page.getByText("Profil yangilandi").first()).toBeVisible();
   });
@@ -108,7 +108,7 @@ test.describe("profil", () => {
     const hero = page.getByRole("region", { name: "Profil xulosasi" });
     await expect(hero).toContainText(ACCOUNTS.employee.email);
     await expect(hero.getByText("Xodim", { exact: true })).toBeVisible();
-    for (const label of ["Ochiq vazifalar", "Bajarilgan", "Kechikkan", "Hujjatlarim"]) {
+    for (const label of ["Ochiq vazifalar", "Bajarilgan", "Kechikkan"]) {
       await expect(hero.getByRole("link", { name: new RegExp(label) })).toBeVisible();
     }
     // Ko'rsatkich vazifalar sahifasiga olib boradi.
@@ -275,26 +275,29 @@ test.describe("tahlil, audit, sozlamalar, rollar", () => {
     playwright,
     browser,
   }) => {
-    const employee = await apiAs(playwright, "employee");
-    const created = await employee.post("/api/docs", {
+    // Amallar backend audit jurnaliga tushadi (hujjatlar hali backendda emas, shuning uchun vazifa bilan).
+    const manager = await apiAs(playwright, "manager");
+    const title = `Audit sinov vazifasi ${Date.now()}`;
+    const created = await manager.post("/api/tasks", {
       data: {
-        title: "Audit sinov hujjati",
-        category: "other",
+        title,
         description: "",
-        shared: false,
+        assigneeId: "3",
+        priority: "low",
+        due: "2030-01-15",
       },
     });
     expect(created.status()).toBe(200);
-    const { doc } = await created.json();
+    const { task } = await created.json();
 
     const { page, context } = await newSession(browser, "admin");
     await page.goto("/uz/audit");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Audit jurnali");
-    await expect(page.getByText("Audit sinov hujjati")).toBeVisible();
-    await expect(page.getByText("Dilshod Karimov").first()).toBeVisible();
+    await expect(page.getByText(title).first()).toBeVisible();
+    await expect(page.getByText("Jasur Toshmatov").first()).toBeVisible();
     await context.close();
 
-    await employee.delete(`/api/docs/${doc.id}`);
+    await manager.delete(`/api/tasks/${task.id}`);
 
     const { page: mgr, context: mctx } = await newSession(browser, "manager");
     await mgr.goto("/uz/audit");

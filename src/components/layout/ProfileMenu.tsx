@@ -1,8 +1,13 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { useTranslations } from "next-intl";
-import { DownOutlined, LogoutOutlined, UserOutlined } from "@ant-design/icons";
+import {
+  CheckOutlined,
+  DownOutlined,
+  LogoutOutlined,
+  UserOutlined,
+} from "@ant-design/icons";
 import { Link } from "@/i18n/navigation";
 import { Popover } from "@/components/ui/Popover";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -13,11 +18,26 @@ import type { ShellUser } from "./Sidebar";
 export function ProfileMenu({
   user,
   onLogout,
+  onSwitchOrganization,
 }: {
   user: ShellUser;
   onLogout: () => void;
+  /** Muvaffaqiyatda `null`, aks holda foydalanuvchiga ko'rsatiladigan xato matni. */
+  onSwitchOrganization: (organizationId: string) => Promise<string | null>;
 }) {
   const t = useTranslations();
+  const [switchingTo, setSwitchingTo] = useState<string | null>(null);
+  const [switchError, setSwitchError] = useState<string | null>(null);
+
+  async function switchTo(organizationId: string, close: () => void) {
+    if (switchingTo) return;
+    setSwitchError(null);
+    setSwitchingTo(organizationId);
+    const error = await onSwitchOrganization(organizationId);
+    setSwitchingTo(null);
+    if (error) setSwitchError(error);
+    else close();
+  }
 
   return (
     <Popover
@@ -44,6 +64,63 @@ export function ProfileMenu({
             <span className="text-accent-text mt-1 text-xs font-semibold">
               {t(`roles.${user.role}`)} · {user.dept}
             </span>
+          </div>
+
+          <div className="border-border flex flex-col gap-1.5 border-b px-4 py-3">
+            <span id="org-switch-label" className="text-muted text-xs font-semibold">
+              {t("shell.organization")}
+            </span>
+            {user.organizations.length > 1 ? (
+              <ul aria-labelledby="org-switch-label" className="flex flex-col gap-1">
+                {user.organizations.map((org) => {
+                  const current = org.id === user.organization.id;
+                  return (
+                    <li key={org.id}>
+                      <button
+                        type="button"
+                        aria-current={current ? "true" : undefined}
+                        disabled={current || switchingTo !== null}
+                        onClick={() => switchTo(org.id, close)}
+                        className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-sm ${
+                          current
+                            ? "bg-surface-2 font-semibold"
+                            : "hover:bg-surface-2 font-medium disabled:opacity-60"
+                        }`}
+                      >
+                        <span className="flex min-w-0 flex-col">
+                          <span className="truncate">{org.name}</span>
+                          <span className="text-muted text-xs font-normal">
+                            {t(`roles.${org.role}`)}
+                          </span>
+                        </span>
+                        {current ? (
+                          <CheckOutlined
+                            aria-hidden="true"
+                            className="text-accent-text"
+                          />
+                        ) : switchingTo === org.id ? (
+                          <span className="text-muted text-xs">
+                            {t("shell.switching")}
+                          </span>
+                        ) : null}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <span aria-labelledby="org-switch-label" className="text-sm font-semibold">
+                {user.organization.name}
+              </span>
+            )}
+            {switchError ? (
+              <p
+                role="alert"
+                className="text-xs font-medium text-red-600 dark:text-red-400"
+              >
+                {switchError}
+              </p>
+            ) : null}
           </div>
 
           <div className="flex flex-col gap-3 px-4 py-3">

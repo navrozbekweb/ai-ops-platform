@@ -1,16 +1,16 @@
 import type { NextRequest } from "next/server";
 import { readJson } from "@/lib/api/guard";
-import { respond, withActor } from "@/lib/api/respond";
-import { updateSettings } from "@/lib/data/sections";
+import { respondBackend, withActor } from "@/lib/api/respond";
+import { saveSettings } from "@/lib/backend/services";
 import { settingsSchema } from "@/lib/schemas/sections";
 
 export async function PATCH(request: NextRequest) {
   return withActor(
     request,
-    async (actor) => {
+    async () => {
       const body = await readJson(request, settingsSchema);
       if (!body.ok) return body.response;
-      return respond(updateSettings(actor, body.data), (settings) => ({ settings }));
+      return respondBackend(await saveSettings(body.data), (settings) => ({ settings }));
     },
     { write: true },
   );

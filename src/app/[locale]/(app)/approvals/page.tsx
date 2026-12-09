@@ -2,7 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ApprovalsView } from "@/components/tasks/ApprovalsView";
 import { requirePageActor } from "@/lib/auth/actor-page";
-import { listTasks, todayIso } from "@/lib/data/service";
+import { fetchTasks, orThrow } from "@/lib/backend/services";
+import { todayIso } from "@/lib/data/service";
 
 export async function generateMetadata({
   params,
@@ -21,9 +22,9 @@ export default async function ApprovalsPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const actor = await requirePageActor(locale, "approvals");
+  await requirePageActor(locale, "approvals");
   const t = await getTranslations("approvals");
-  const pending = listTasks(actor).filter(
+  const pending = orThrow(await fetchTasks()).filter(
     (task) => task.status === "review" && task.can.manage,
   );
 

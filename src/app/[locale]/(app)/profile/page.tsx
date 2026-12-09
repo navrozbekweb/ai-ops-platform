@@ -3,8 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { ProfileHero } from "@/components/profile/ProfileHero";
 import { ProfileView } from "@/components/profile/ProfileView";
 import { requirePageActor } from "@/lib/auth/actor-page";
-import { managerNameOf } from "@/lib/data/service";
-import { profileStats } from "@/lib/data/sections";
+import { fetchProfileStats } from "@/lib/backend/services";
 
 export async function generateMetadata({
   params,
@@ -36,9 +35,9 @@ export default async function ProfilePage({
           email: actor.email,
           roleLabel: tRoles(actor.role),
           dept: actor.dept,
-          managerName: managerNameOf(actor),
+          managerName: actor.managerName,
         }}
-        stats={profileStats(actor)}
+        stats={await fetchProfileStats(actor)}
       />
       <ProfileView profile={{ name: actor.name, email: actor.email }} />
     </>

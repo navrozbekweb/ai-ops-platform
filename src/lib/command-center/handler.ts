@@ -7,9 +7,7 @@ import { aiReply } from "@/lib/ai/mock";
 import { currentActor } from "@/lib/api/actor";
 import { clientIp, isSameOrigin, rateLimit } from "@/lib/api/guard";
 import { validateUpload } from "@/lib/data/files";
-import { getSettings } from "@/lib/data/sections";
-import { logAudit } from "@/lib/data/store";
-import type { Person } from "@/lib/data/types";
+import type { Actor } from "@/lib/data/types";
 import { routing } from "@/i18n/routing";
 import {
   ALLOWED_EXTENSIONS,
@@ -21,7 +19,7 @@ import type {
   ApiErrorResponse,
   SystemConfigResponse,
 } from "@/features/command-center/types/api";
-import { buildSession } from "./session";
+import { aiEnabled, buildSession, ownerKey } from "./session";
 import {
   appendMessage,
   bindAttachments,
@@ -248,7 +246,7 @@ export async function handleCommandCenterApi(
         frontend1LoginUrl: `/${locale}/login`,
       });
     }
-    return json(buildSession(actor, locale));
+    return json(await buildSession(actor, locale));
   }
   if (!actor) return errorResponse("UNAUTHENTICATED", locale);
 
@@ -278,29 +276,29 @@ export async function handleCommandCenterApi(
 
 async function handleChats(
   request: NextRequest,
-  actor: Person,
+  actor: Actor,
   path: string[],
   locale: Locale,
 ) {
   const [, id] = path;
   if (!id && request.method === "GET") {
-    return json({ chats: listChats(actor.id), mode: "live" });
+    return json({ chats: listChats(ownerKey(actor)), mode: "live" });
   }
   if (!id && request.method === "POST") {
     const body = await readBody(request, createChatSchema);
     if (!body) return errorResponse("VALIDATION", locale);
-    const chat = createChat(actor.id, body);
+    const chat = createChat(ownerKey(actor), body);
     return chat ? json({ chat }, 201) : errorResponse("RATE_LIMITED", locale);
   }
   if (id && !idSchema.safeParse(id).success) return errorResponse("VALIDATION", locale);
   if (id && request.method === "PATCH") {
     const body = await readBody(request, renameSchema);
     if (!body) return errorResponse("VALIDATION", locale);
-    const chat = renameChat(actor.id, id, body.title);
+    const chat = renameChat(ownerKey(actor), id, body.title);
     return chat ? json({ chat }) : errorResponse("NOT_FOUND", locale);
   }
   if (id && request.method === "DELETE") {
-    return deleteChat(actor.id, id)
+    return deleteChat(ownerKey(actor), id)
       ? json({ ok: true })
       : errorResponse("NOT_FOUND", locale);
   }
@@ -311,7 +309,7 @@ async function handleChats(
 
 async function handleTasks(
   request: NextRequest,
-  actor: Person,
+  actor: Actor,
   path: string[],
   locale: Locale,
 ) {
@@ -323,7 +321,6 @@ async function handleTasks(
     if (!body) return errorResponse("VALIDATION", locale);
     const result = decideAiTask(path[1], body.decision, body.note);
     if ("error" in result) return errorResponse(result.error, locale);
-    logAudit(actor, "ai_task_decision", result.task.title);
     return json({ task: result.task });
   }
   return errorResponse("NOT_IMPLEMENTED", locale);
@@ -333,12 +330,12 @@ async function handleTasks(
 
 async function handleFiles(
   request: NextRequest,
-  actor: Person,
+  actor: Actor,
   path: string[],
   locale: Locale,
 ) {
   if (path[1] === "upload" && request.method === "POST") {
-    if (!getSettings().aiEnabled) return errorResponse("AI_DISABLED", locale);
+    if (!(await aiEnabled())) return errorResponse("AI_DISABLED", locale);
     const limit = rateLimit(`ccupload:${actor.id}:${clientIp(request)}`, 20, 60_000);
     if (!limit.allowed) {
       return errorResponse("RATE_LIMITED", locale, {
@@ -374,7 +371,7 @@ async function handleFiles(
       return errorResponse("UNSUPPORTED_TYPE", locale);
     }
     const attachment = saveAttachment(
-      actor.id,
+      ownerKey(actor),
       checked.value.name,
       checked.value.mime,
       bytes,
@@ -383,7 +380,7 @@ async function handleFiles(
   }
 
   if (path.length === 3 && path[2] === "preview" && request.method === "GET") {
-    const stored = findAttachment(actor.id, path[1]);
+    const stored = findAttachment(ownerKey(actor), path[1]);
     if (!stored) return errorResponse("NOT_FOUND", locale);
     return json({
       attachment: stored.meta,
@@ -403,13 +400,13 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const AGENT_NAME = "AI Ops Agent";
 const FILE_CONTEXT_CHARS = 3000;
 
-async function handleStream(request: NextRequest, actor: Person): Promise<Response> {
+async function handleStream(request: NextRequest, actor: Actor): Promise<Response> {
   const requestLocale = localeOf(request);
   const body = await readBody(request, streamSchema);
   if (!body) return errorResponse("VALIDATION", requestLocale);
   const locale = body.locale;
 
-  if (!getSettings().aiEnabled) return errorResponse("AI_DISABLED", locale);
+  if (!(await aiEnabled())) return errorResponse("AI_DISABLED", locale);
   const limit = rateLimit(`ccchat:${actor.id}:${clientIp(request)}`, 30, 60_000);
   if (!limit.allowed) {
     return errorResponse("RATE_LIMITED", locale, {
@@ -418,12 +415,13 @@ async function handleStream(request: NextRequest, actor: Person): Promise<Respon
   }
 
   const chat =
-    findChat(actor.id, body.chatId) ?? createChat(actor.id, { id: body.chatId });
+    findChat(ownerKey(actor), body.chatId) ??
+    createChat(ownerKey(actor), { id: body.chatId });
   if (!chat) return errorResponse("RATE_LIMITED", locale);
 
   // Biriktirilgan fayllar faqat egasiga tegishli bo'lsa hisobga olinadi.
   const files = body.attachments
-    .map((item) => findAttachment(actor.id, item.id))
+    .map((item) => findAttachment(ownerKey(actor), item.id))
     .filter((file): file is NonNullable<typeof file> => Boolean(file));
 
   // Xatodan keyingi qayta urinish bir xil foydalanuvchi xabarini ikki marta yozmasin.
@@ -438,7 +436,7 @@ async function handleStream(request: NextRequest, actor: Person): Promise<Respon
       ...(files.length ? { attachments: files.map((file) => file.meta) } : {}),
     });
     bindAttachments(
-      actor.id,
+      ownerKey(actor),
       files.map((file) => file.meta.id),
       chat.id,
     );
@@ -484,7 +482,7 @@ async function handleStream(request: NextRequest, actor: Person): Promise<Respon
         if (isLiveAi()) {
           reply = await liveReply(actor, history, modelMessage, locale);
         } else {
-          const { key, params } = aiReply(actor, body.message);
+          const { key, params } = await aiReply(actor, body.message);
           const t = await getTranslations({ locale, namespace: "ai.replies" });
           reply = t(key, params);
           if (files.length > 0) {

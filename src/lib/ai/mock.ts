@@ -1,7 +1,8 @@
 import "server-only";
-import { listTasks, statsFor, teamOf, todayIso } from "@/lib/data/service";
+import { fetchStats, fetchTasks, fetchTeam } from "@/lib/backend/services";
+import { todayIso } from "@/lib/data/service";
 import { listDocs } from "@/lib/data/sections";
-import type { Person } from "@/lib/data/types";
+import type { Actor } from "@/lib/data/types";
 
 /**
  * MOCK AI yordamchi: kalit so'zlar bo'yicha foydalanuvchining haqiqiy (xotiradagi) ma'lumotlaridan
@@ -12,9 +13,10 @@ export type AiReply = { key: string; params: Record<string, string | number> };
 
 const has = (text: string, words: string[]) => words.some((w) => text.includes(w));
 
-export function aiReply(actor: Person, message: string): AiReply {
+export async function aiReply(actor: Actor, message: string): Promise<AiReply> {
   const text = message.toLowerCase();
-  const stats = statsFor(actor);
+  const statsResult = await fetchStats();
+  const stats = statsResult.ok ? statsResult.value : { myTasks: 0, late: 0, pending: 0 };
 
   if (
     has(text, [
@@ -27,7 +29,10 @@ export function aiReply(actor: Person, message: string): AiReply {
     ])
   ) {
     const today = todayIso();
-    const late = listTasks(actor).filter((t) => t.status !== "done" && t.due < today);
+    const tasks = await fetchTasks();
+    const late = (tasks.ok ? tasks.value : []).filter(
+      (t) => t.status !== "done" && t.due < today,
+    );
     if (late.length === 0) return { key: "noLate", params: {} };
     return {
       key: "late",
@@ -50,7 +55,8 @@ export function aiReply(actor: Person, message: string): AiReply {
     return { key: "docs", params: { count: listDocs(actor).length } };
   }
   if (has(text, ["jamoa", "команд", "team"]) && actor.role === "manager") {
-    return { key: "team", params: { count: teamOf(actor).length } };
+    const team = await fetchTeam();
+    return { key: "team", params: { count: team.ok ? team.value.length : 0 } };
   }
   if (has(text, ["yordam", "помощ", "help", "nima qila", "умеешь"])) {
     return { key: "help", params: {} };

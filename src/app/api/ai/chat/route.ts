@@ -4,7 +4,7 @@ import { AiUnavailableError, isLiveAi, liveReply } from "@/lib/ai/live";
 import { aiReply } from "@/lib/ai/mock";
 import { clientIp, jsonError, jsonOk, rateLimit, readJson } from "@/lib/api/guard";
 import { withActor } from "@/lib/api/respond";
-import { getSettings } from "@/lib/data/sections";
+import { fetchSettings } from "@/lib/backend/services";
 import { aiChatSchema } from "@/lib/schemas/sections";
 
 export async function POST(request: NextRequest) {
@@ -13,7 +13,9 @@ export async function POST(request: NextRequest) {
     async (actor) => {
       const body = await readJson(request, aiChatSchema);
       if (!body.ok) return body.response;
-      if (!getSettings().aiEnabled) return jsonError("aiDisabled", 409);
+      const settings = await fetchSettings();
+      if (!settings.ok) return jsonError(settings.error, settings.status);
+      if (!settings.value.aiEnabled) return jsonError("aiDisabled", 409);
 
       const limit = rateLimit(`ai:${actor.id}:${clientIp(request)}`, 30, 60 * 1000);
       if (!limit.allowed) {
@@ -37,7 +39,7 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      const { key, params } = aiReply(actor, body.data.message);
+      const { key, params } = await aiReply(actor, body.data.message);
       const t = await getTranslations({
         locale: body.data.locale,
         namespace: "ai.replies",

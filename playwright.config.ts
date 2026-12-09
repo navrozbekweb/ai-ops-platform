@@ -5,9 +5,12 @@ const PORT = 3100;
 const FAKE_AI_PORT = 3101;
 const LIVE_PORT = 3102;
 const SECRET = "e2e-test-secret-with-more-than-thirty-two-characters";
+// Testlar haqiqiy backendga qarshi ishlaydi (seed qilingan demo hisoblar bilan).
+const BACKEND_API_URL = process.env.BACKEND_API_URL ?? "http://127.0.0.1:8000/api/v1";
 
 export default defineConfig({
   testDir: "./e2e",
+  globalSetup: "./e2e/global-setup.ts",
   fullyParallel: false,
   workers: 1,
   retries: process.env.CI ? 1 : 0,
@@ -34,7 +37,12 @@ export default defineConfig({
       url: `http://localhost:${PORT}/uz/login`,
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,
-      env: { SESSION_SECRET: SECRET, MOCK_AUTH_ENABLED: "true" },
+      env: {
+        SESSION_SECRET: SECRET,
+        MOCK_AUTH_ENABLED: "true",
+        BACKEND_API_URL,
+        BACKEND_TRUST_PROXY: "true",
+      },
     },
     {
       command: "node e2e/fake-anthropic.mjs",
@@ -50,6 +58,8 @@ export default defineConfig({
       env: {
         SESSION_SECRET: SECRET,
         MOCK_AUTH_ENABLED: "true",
+        BACKEND_API_URL,
+        BACKEND_TRUST_PROXY: "true",
         ANTHROPIC_API_KEY: "test-key",
         ANTHROPIC_BASE_URL: `http://localhost:${FAKE_AI_PORT}`,
       },

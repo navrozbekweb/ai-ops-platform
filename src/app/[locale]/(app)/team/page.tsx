@@ -2,7 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { TeamView } from "@/components/team/TeamView";
 import { requirePageActor } from "@/lib/auth/actor-page";
-import { teamOf, teamRows, todayIso } from "@/lib/data/service";
+import { fetchTeam, orThrow } from "@/lib/backend/services";
+import { todayIso } from "@/lib/data/service";
 
 export async function generateMetadata({
   params,
@@ -21,15 +22,16 @@ export default async function TeamPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const actor = await requirePageActor(locale, "team");
+  await requirePageActor(locale, "team");
   const t = await getTranslations("team");
+  const rows = orThrow(await fetchTeam());
 
   return (
     <>
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
       <TeamView
-        rows={teamRows(actor)}
-        assignees={teamOf(actor).map(({ id, name }) => ({ id, name }))}
+        rows={rows}
+        assignees={rows.filter((r) => r.active).map(({ id, name }) => ({ id, name }))}
         today={todayIso()}
       />
     </>
