@@ -20,6 +20,8 @@ export type Actor = Person & {
   organization: OrgRef;
   organizations: OrgRef[];
   managerName: string | null;
+  /** Faol tashkilotdagi filial (backend `membership.branch_id`). */
+  branchId: string | null;
 };
 
 export type Task = {

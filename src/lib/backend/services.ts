@@ -10,6 +10,7 @@ import type {
   Actor,
   AuditAction,
   AuditEntry,
+  OrgRef,
   Person,
   Settings,
   TaskView,
@@ -17,13 +18,15 @@ import type {
 import { AUDIT_ACTIONS } from "@/lib/data/types";
 import { backendAuthed } from "./authed";
 import type { BackendResult } from "./client";
-import { memberToPerson, taskToView } from "./mappers";
+import { memberToPerson, orgRef, taskToView } from "./mappers";
 import type {
   BackendAnalytics,
   BackendAudit,
+  BackendBranch,
   BackendDepartment,
   BackendInvitation,
   BackendMember,
+  BackendOrg,
   BackendOrgCurrent,
   BackendStats,
   BackendTask,
@@ -85,6 +88,17 @@ export async function fetchTasks(): Promise<BackendResult<TaskView[]>> {
 }
 
 /** Vazifa tayinlash mumkin bo'lgan odamlar. */
+/** `GET /organizations/`: foydalanuvchi a'zo bo'lgan tashkilotlar (faqat o'zinikilar). */
+export async function fetchOrganizations(): Promise<BackendResult<OrgRef[]>> {
+  const result = await backendAuthed<BackendOrg[]>("/organizations/");
+  return map(result, (orgs) => orgs.map(orgRef));
+}
+
+/** `GET /branches/`: faol tashkilot filiallari. */
+export async function fetchBranches(): Promise<BackendResult<BackendBranch[]>> {
+  return backendAuthed<BackendBranch[]>("/branches/");
+}
+
 export async function fetchAssignees(): Promise<
   BackendResult<{ id: string; name: string }[]>
 > {

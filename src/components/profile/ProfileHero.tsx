@@ -9,6 +9,8 @@ type HeroProfile = {
   roleLabel: string;
   dept: string;
   managerName: string | null;
+  organizationName: string;
+  branchName: string | null;
 };
 
 const TONES = {
@@ -63,6 +65,14 @@ export async function ProfileHero({
           <li className="bg-surface-2 text-muted rounded-full px-3 py-1">
             {profile.dept}
           </li>
+          <li className="bg-surface-2 text-muted rounded-full px-3 py-1">
+            {profile.organizationName}
+          </li>
+          {profile.branchName ? (
+            <li className="bg-surface-2 text-muted rounded-full px-3 py-1">
+              {profile.branchName}
+            </li>
+          ) : null}
           {profile.managerName ? (
             <li className="text-muted px-1 font-medium">
               {t("hero.manager", { name: profile.managerName })}

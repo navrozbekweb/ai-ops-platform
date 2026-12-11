@@ -2,7 +2,7 @@ import type { Actor, OrgRef, Person, TaskView } from "@/lib/data/types";
 import type { BackendMember, BackendOrg, BackendTask, MeResponse } from "./types";
 
 /** Backend id'lari son, frontendda satr; `snake_case` → `camelCase`. */
-const orgRef = (org: BackendOrg): OrgRef => ({
+export const orgRef = (org: BackendOrg): OrgRef => ({
   id: String(org.id),
   name: org.name,
   slug: org.slug,
@@ -22,6 +22,7 @@ export function meToActor(me: MeResponse): Actor | null {
     managerId:
       me.membership?.manager_id != null ? String(me.membership.manager_id) : null,
     managerName: me.membership?.manager_name ?? null,
+    branchId: me.membership?.branch_id != null ? String(me.membership.branch_id) : null,
     active: true,
     organization: org,
     organizations: me.organizations.map(orgRef),

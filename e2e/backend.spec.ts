@@ -97,6 +97,9 @@ test.describe("4. profil backenddan", () => {
       await expect(hero).toContainText(renamed);
       await expect(hero).toContainText(admin.email);
       await expect(hero.getByText("Admin", { exact: true })).toBeVisible();
+      // Tashkilot (GET /organizations/ ro'yxati) va filial (GET /branches/) backenddan.
+      await expect(hero.getByText("AI Ops", { exact: true })).toBeVisible();
+      await expect(hero.getByText("Bosh ofis", { exact: true })).toBeVisible();
     } finally {
       await backendCall(tokens.access_token, "/profile/", {
         method: "PATCH",

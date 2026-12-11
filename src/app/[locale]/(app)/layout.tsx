@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/layout/AppShell";
 import { requirePageActor } from "@/lib/auth/actor-page";
 import type { Role } from "@/lib/auth/roles";
+import { fetchOrganizations } from "@/lib/backend/services";
 import { SIDEBAR_COOKIE, parseSidebarState } from "@/lib/layout";
 
 const toShellOrg = (org: { id: string; name: string; role: Role }) => ({
@@ -24,6 +25,10 @@ export default async function AppLayout({
   // Proxy asosiy himoya, bu esa ikkinchi qatlam: sessiyasiz hech narsa render qilinmaydi.
   const user = await requirePageActor(locale);
 
+  // Tashkilotlar ro'yxati backenddan (GET /organizations/); xato bo'lsa /auth/me ro'yxati ishlatiladi.
+  const orgs = await fetchOrganizations();
+  const organizations = orgs.ok ? orgs.value : user.organizations;
+
   const initialSidebar = parseSidebarState((await cookies()).get(SIDEBAR_COOKIE)?.value);
 
   return (
@@ -34,7 +39,7 @@ export default async function AppLayout({
         role: user.role,
         dept: user.dept,
         organization: toShellOrg(user.organization),
-        organizations: user.organizations.map(toShellOrg),
+        organizations: organizations.map(toShellOrg),
       }}
       initialSidebar={initialSidebar}
     >

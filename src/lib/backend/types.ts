@@ -116,3 +116,12 @@ export type BackendInvitation = {
   role: Role;
   expires_at: string;
 };
+
+/** `GET /branches/` elementi. */
+export type BackendBranch = {
+  id: number;
+  name: string;
+  address: string;
+  is_active: boolean;
+  created_at: string;
+};
