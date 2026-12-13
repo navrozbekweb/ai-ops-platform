@@ -296,17 +296,3 @@ export function nextId(prefix: string): string {
   database.seq += 1;
   return `${prefix}_${database.seq}`;
 }
-
-/** Audit jurnaliga yozuv qo'shadi (eng yangisi boshida, 200 tagacha saqlanadi). */
-export function logAudit(actor: Person, action: AuditEntry["action"], target: string) {
-  const database = db();
-  database.audit.unshift({
-    id: nextId("a"),
-    at: new Date().toISOString(),
-    actorId: actor.id,
-    actorName: actor.name,
-    action,
-    target,
-  });
-  if (database.audit.length > 200) database.audit.length = 200;
-}

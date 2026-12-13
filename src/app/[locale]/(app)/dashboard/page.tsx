@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requirePageActor } from "@/lib/auth/actor-page";
-import { statsFor } from "@/lib/data/service";
+import { fetchStats, orThrow, type Stats } from "@/lib/backend/services";
 import type { Role } from "@/lib/auth/roles";
 
 export async function generateMetadata({
@@ -13,30 +13,28 @@ export async function generateMetadata({
   return { title: t("dashboard") };
 }
 
-type Stats = ReturnType<typeof statsFor>;
-
-// Raqamlar ma'lumotlar ombordan hisoblanadi (Vazifalar sahifasi bilan mos). Sessiyalar,
-// samaradorlik va tizim holati hozircha namunaviy: ularning manbai keyingi bosqichda ulanadi.
+// Raqamlar backend `/dashboard/stats` dan (Vazifalar sahifasi bilan mos). Faqat "tizim holati"
+// hozircha doimiy matn: backendda unga mos ko'rsatkich yo'q.
 const KPI_BY_ROLE: Record<
   Role,
   (s: Stats) => ReadonlyArray<{ key: string; value: string }>
 > = {
   admin: (s) => [
     { key: "users", value: String(s.users) },
-    { key: "sessions", value: "42" },
+    { key: "sessions", value: String(s.sessions) },
     { key: "requests", value: String(s.pending) },
     { key: "system", value: "stable" },
   ],
   manager: (s) => [
     { key: "teamTasks", value: String(s.teamTasks) },
     { key: "pending", value: String(s.pending) },
-    { key: "teamPerf", value: "88%" },
+    { key: "teamPerf", value: `${s.teamRate}%` },
     { key: "late", value: String(s.late) },
   ],
   employee: (s) => [
     { key: "myTasks", value: String(s.myTasks) },
     { key: "doneWeek", value: String(s.doneWeek) },
-    { key: "myPerf", value: "91%" },
+    { key: "myPerf", value: `${s.myRate}%` },
   ],
 };
 
@@ -48,7 +46,7 @@ export default async function DashboardPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const user = await requirePageActor(locale);
-  const stats = statsFor(user);
+  const stats = orThrow(await fetchStats());
 
   const t = await getTranslations("dashboard");
   const tRoles = await getTranslations("roles");

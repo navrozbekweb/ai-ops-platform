@@ -12,11 +12,13 @@ export function Header({
   onOpenMenu,
   onOpenSearch,
   onLogout,
+  onSwitchOrganization,
 }: {
   user: ShellUser;
   onOpenMenu: () => void;
   onOpenSearch: () => void;
   onLogout: () => void;
+  onSwitchOrganization: (organizationId: string) => Promise<string | null>;
 }) {
   const t = useTranslations();
 
@@ -53,7 +55,11 @@ export function Header({
           </kbd>
         </button>
         <NotificationsMenu role={user.role} />
-        <ProfileMenu user={user} onLogout={onLogout} />
+        <ProfileMenu
+          user={user}
+          onLogout={onLogout}
+          onSwitchOrganization={onSwitchOrganization}
+        />
       </div>
     </header>
   );

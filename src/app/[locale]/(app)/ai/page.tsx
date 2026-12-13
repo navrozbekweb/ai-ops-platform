@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { requirePageActor } from "@/lib/auth/actor-page";
 import { isLiveAi } from "@/lib/ai/live";
-import { getSettings } from "@/lib/data/sections";
+import { aiEnabled as isAiEnabled } from "@/lib/command-center/session";
 
 export async function generateMetadata({
   params,
@@ -25,7 +25,7 @@ export default async function AiPage({
   setRequestLocale(locale);
   await requirePageActor(locale, "ai");
   const t = await getTranslations("ai");
-  const enabled = getSettings().aiEnabled;
+  const enabled = await isAiEnabled();
 
   return (
     <>

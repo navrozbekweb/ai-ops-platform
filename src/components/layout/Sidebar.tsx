@@ -6,7 +6,16 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { NAV_GROUPS_BY_ROLE, type Role } from "@/lib/auth/roles";
 import { NavIcon } from "./nav-icons";
 
-export type ShellUser = { name: string; email: string; role: Role; dept: string };
+export type ShellOrganization = { id: string; name: string; role: Role };
+export type ShellUser = {
+  name: string;
+  email: string;
+  role: Role;
+  dept: string;
+  /** Joriy tashkilot va foydalanuvchi a'zo bo'lgan barcha tashkilotlar (backenddan). */
+  organization: ShellOrganization;
+  organizations: ShellOrganization[];
+};
 
 const itemBase =
   "flex min-h-11 items-center rounded-lg text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300";

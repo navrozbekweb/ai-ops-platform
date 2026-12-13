@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { initials } from "@/lib/initials";
-import type { ProfileStats } from "@/lib/data/sections";
+import type { ProfileStats } from "@/lib/backend/services";
 
 type HeroProfile = {
   name: string;
@@ -9,13 +9,14 @@ type HeroProfile = {
   roleLabel: string;
   dept: string;
   managerName: string | null;
+  organizationName: string;
+  branchName: string | null;
 };
 
 const TONES = {
   open: "bg-blue-500",
   done: "bg-emerald-500",
   late: "bg-red-500",
-  docs: "bg-violet-500",
 } as const;
 
 /** Profil sahifasining yuqori qismi: avatar, asosiy ma'lumot va shaxsiy ko'rsatkichlar. */
@@ -32,7 +33,6 @@ export async function ProfileHero({
     { key: "open", href: "/tasks", value: stats.open },
     { key: "done", href: "/tasks", value: stats.done },
     { key: "late", href: "/tasks", value: stats.late },
-    { key: "docs", href: "/documents", value: stats.docs },
   ] as const;
 
   return (
@@ -65,6 +65,14 @@ export async function ProfileHero({
           <li className="bg-surface-2 text-muted rounded-full px-3 py-1">
             {profile.dept}
           </li>
+          <li className="bg-surface-2 text-muted rounded-full px-3 py-1">
+            {profile.organizationName}
+          </li>
+          {profile.branchName ? (
+            <li className="bg-surface-2 text-muted rounded-full px-3 py-1">
+              {profile.branchName}
+            </li>
+          ) : null}
           {profile.managerName ? (
             <li className="text-muted px-1 font-medium">
               {t("hero.manager", { name: profile.managerName })}

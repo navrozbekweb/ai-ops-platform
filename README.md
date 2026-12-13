@@ -152,11 +152,38 @@ Ruxsatlar bitta joyda: [`src/lib/auth/roles.ts`](./src/lib/auth/roles.ts). Himoy
 
 E2E uchun bir marta `npx playwright install chromium` kerak. Tayyor Chromium bo'lsa, `PW_CHROMIUM_PATH=/yo'l/chrome` bilan ishga tushirish mumkin. Testlar production serverda (`next start`) ishlaydi. `git commit` oldidan Husky `lint-staged` va `typecheck` ni ishga tushiradi.
 
-## Backend ulanganda
+## Haqiqiy backend bilan ishlash
 
-Batafsil qo'llanma: [docs/BACKENDCHI-UCHUN.md](./docs/BACKENDCHI-UCHUN.md) (o'rnatish, API shartnomasi, ma'lumot modeli).
+Asosiy platforma [CRM backend](https://github.com/ABUBAKR12u/CRM) (FastAPI, ko'p tashkilotli, `/api/v1`) ga ulangan. Brauzer faqat Next.js bilan gaplashadi (BFF); backend tokenlari imzolangan `httpOnly` `aiops_session` cookie'sida turadi va JavaScript'ga ko'rinmaydi.
 
-1. `src/lib/mock/users.ts` dagi `verifyCredentials` va `src/lib/data/service.ts` funksiyalarini API chaqiruvlariga almashtiring.
-2. `forgot-password` va `reset-password` route'lariga haqiqiy pochta va bir martalik token qo'shing.
-3. `MOCK_AUTH_ENABLED` va `src/lib/mock/` ni olib tashlang.
-4. Xotiradagi `rateLimit` ni markaziy (masalan Redis) limitga almashtiring.
+1. Backend'ni ishga tushiring (`uvicorn app.main:app --port 8000`) va `.env.local` ga yozing:
+
+   ```
+   BACKEND_API_URL=http://127.0.0.1:8000/api/v1
+   SESSION_SECRET=<kamida 32 belgi>
+   ```
+
+   Productionda `BACKEND_API_URL` majburiy. Backend login limiti IP bo'yicha bo'lgani uchun, Next.js backend oldida proxy bo'lsa, `BACKEND_TRUST_PROXY=true` qo'ying (backendning `TRUSTED_PROXIES` ro'yxatiga Next.js serveri manzili ham kiritilgan bo'lishi kerak).
+
+2. Backend test hisoblari: `admin@aiops.uz` / `Admin#2026` (AI Ops), `admin@beta.uz` / `Admin#2026` (Beta Savdo).
+
+| Funksiya            | Qanday ishlaydi                                                                                                      |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Login / Logout      | `POST /auth/login`, `POST /auth/logout`; logout backend sessiyasini ham yopadi                                       |
+| Profil              | `GET /auth/me` (ism, email, rol, tashkilot), `PATCH /profile/`                                                       |
+| Sessiya yangilash   | Access token 15 daqiqa. `proxy.ts` tugashiga 60 soniya qolganda, shuningdek 401 da refresh token bilan yangilaydi    |
+| Refresh token       | Bir martalik (rotatsiya). Parallel so'rovlar bitta yangilashga birlashtiriladi (`src/lib/backend/refresh.ts`)        |
+| Tashkilotlar        | `/auth/me` ro'yxati, almashtirish: `POST /auth/switch-organization`                                                  |
+| Xodimlar, vazifalar | `/members/`, `/tasks/` va boshqalar (`src/lib/backend/services.ts`); tashkilot ma'lumoti backend sessiyasidan keladi |
+
+Backend o'chiq bo'lsa foydalanuvchi tizimdan chiqarilmaydi: sahifa `503 unavailable` xabarini ko'rsatadi.
+
+**Hali mock bo'lib qolganlar:** Hujjatlar moduli (backendda fayl yuklash yo'q), AI Markaz (xotirada, tashkilot+foydalanuvchi bo'yicha ajratilgan), parolni tiklash (`forgot-password`/`reset-password`) va taklifni qabul qilish sahifasi.
+
+E2E testlar backendni talab qiladi (`e2e/global-setup.ts` backenddagi test ma'lumotlarini tekshiradi/tayyorlaydi); `BACKEND_API_URL` bilan ko'rsating.
+
+## Keyingi qadamlar
+
+1. Parolni tiklash va taklifni qabul qilish (`/auth/forgot-password`, `/auth/reset-password`, `/invitations/accept`) ni backendga ulash.
+2. Hujjatlar uchun backendda fayl saqlash API'si paydo bo'lganda mock'ni almashtirish.
+3. Production'da backend manzilini Vercel muhit o'zgaruvchisi sifatida (`BACKEND_API_URL`) kiriting va markaziy (Redis) limitdan foydalaning.

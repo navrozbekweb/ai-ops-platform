@@ -56,9 +56,11 @@
       "errors": {
         "invalid": "Email yoki parol noto'g'ri.",
         "rateLimited": "Juda ko'p urinish. Bir necha daqiqadan keyin qayta urinib ko'ring.",
-        "disabled": "Demo kirish hozircha o'chirilgan.",
         "generic": "Xatolik yuz berdi. Qayta urinib ko'ring.",
-        "blocked": "Hisob bloklangan. Administrator bilan bog'laning."
+        "blocked": "Hisob bloklangan. Administrator bilan bog'laning.",
+        "unavailable": "Server hozircha javob bermayapti. Birozdan keyin qayta urinib ko'ring.",
+        "noOrganization": "Sizning faol tashkilotingiz yo'q: hisob bloklangan yoki a'zolik yo'q. Administrator bilan bog'laning.",
+        "expired": "Sessiya tugagan. Qayta kiring."
       }
     },
     "forgot": {
@@ -153,7 +155,9 @@
     "account": "Hisob menyusi",
     "profile": "Profil",
     "language": "Til",
-    "theme": "Mavzu"
+    "theme": "Mavzu",
+    "organization": "Tashkilot",
+    "switching": "Almashtirilmoqda…"
   },
   "palette": {
     "title": "Tezkor qidiruv",
@@ -293,7 +297,20 @@
     "aiUnavailable": "AI xizmati hozir javob bermayapti. Birozdan keyin qayta urinib ko'ring.",
     "fileTooLarge": "Fayl juda katta. Eng ko'pi bilan 2 MB.",
     "fileType": "Bu fayl turi qabul qilinmaydi yoki fayl kengaytmasiga mos emas.",
-    "storageFull": "Fayl ombori to'lgan. Administratorga murojaat qiling."
+    "storageFull": "Fayl ombori to'lgan. Administratorga murojaat qiling.",
+    "invalidCredentials": "Email yoki parol noto'g'ri.",
+    "invalidToken": "Havola yoki sessiya yaroqsiz. Qayta urinib ko'ring.",
+    "tokenReused": "Sessiya xavfsizlik sababli yopildi. Qayta kiring.",
+    "blocked": "Hisob bloklangan. Administrator bilan bog'laning.",
+    "noOrganization": "Siz hech bir tashkilotga a'zo emassiz.",
+    "nameTaken": "Bu nom allaqachon band.",
+    "alreadyMember": "Foydalanuvchi allaqachon shu tashkilotda.",
+    "inUse": "Bu bo'limga faol a'zolar biriktirilgan.",
+    "invalidBranch": "Filial noto'g'ri tanlangan.",
+    "invalidDepartment": "Bo'lim noto'g'ri tanlangan.",
+    "nameRequired": "Ismni kiriting.",
+    "passwordWeak": "Parol kamida 8 belgi, katta va kichik harf hamda raqamdan iborat bo'lsin.",
+    "unavailable": "Server hozircha javob bermayapti. Birozdan keyin qayta urinib ko'ring."
   },
   "users": {
     "title": "Foydalanuvchilar",
@@ -328,20 +345,21 @@
     },
     "form": {
       "createTitle": "Yangi foydalanuvchi",
-      "createDesc": "Ma'lumotlarni kiriting. Foydalanuvchi taklif sifatida ro'yxatga qo'shiladi.",
+      "createDesc": "Email, rol va bo'limni kiriting. Foydalanuvchiga taklif yuboriladi: ismni va parolni u o'zi belgilaydi.",
       "editTitle": "Foydalanuvchini tahrirlash",
       "editDesc": "Rol o'zgarsa, huquqlar darhol o'zgaradi.",
       "name": "To'liq ism",
       "email": "Email",
       "emailLocked": "Email hisob identifikatori, uni o'zgartirib bo'lmaydi.",
-      "inviteNote": "Parolni foydalanuvchi o'zi belgilaydi (mock rejimda faqat demo hisoblar kira oladi).",
+      "inviteNote": "Taklif shu manzilga yuboriladi. Foydalanuvchi qabul qilgach, ro'yxatga qo'shiladi.",
       "role": "Rol",
       "dept": "Bo'lim",
       "manager": "Rahbar",
       "managerNone": "Rahbarsiz",
       "managerHint": "Rahbar shu xodimga vazifa tayinlaydi va ishini tasdiqlaydi.",
-      "submitCreate": "Qo'shish",
-      "submitEdit": "Saqlash"
+      "submitCreate": "Taklif yuborish",
+      "submitEdit": "Saqlash",
+      "nameLocked": "Ismni foydalanuvchining o'zi profilida o'zgartiradi."
     },
     "confirm": {
       "blockTitle": "Hisobni bloklaymizmi?",
@@ -356,7 +374,8 @@
       "updated": "{name} yangilandi",
       "blocked": "{name} bloklandi",
       "unblocked": "{name} faollashtirildi",
-      "deleted": "{name} o'chirildi"
+      "deleted": "{name} o'chirildi",
+      "invited": "Taklif {email} manziliga yuborildi"
     },
     "empty": {
       "title": "Foydalanuvchilar yo'q",
