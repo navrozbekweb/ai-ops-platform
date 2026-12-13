@@ -3,11 +3,10 @@ import type {
   PlatformSession,
   PlatformUserRole,
 } from "@/features/command-center/types/api";
-import { getSettings } from "@/lib/data/sections";
-import type { Person } from "@/lib/data/types";
-import { ORG_ID } from "./store";
+import { fetchSettings } from "@/lib/backend/services";
+import type { Actor } from "@/lib/data/types";
 
-const ROLE_LABEL: Record<Person["role"], PlatformUserRole> = {
+const ROLE_LABEL: Record<Actor["role"], PlatformUserRole> = {
   admin: "Workspace Admin",
   manager: "Operations Lead",
   employee: "Systems Analyst",
@@ -18,8 +17,25 @@ export function backendConfigured(): boolean {
   return Boolean(process.env.FASTAPI_BACKEND_URL?.trim());
 }
 
-export function buildSession(actor: Person, locale = "uz"): PlatformSession {
-  const settings = getSettings();
+/**
+ * AI Markaz suhbatlari va fayllari (hozircha xotiradagi mock) tashkilot VA foydalanuvchi bo'yicha
+ * ajratiladi: backend id'lari tashkilotlar ichida takrorlanishi mumkin, shuning uchun faqat
+ * foydalanuvchi id'si yetarli emas.
+ */
+export const ownerKey = (actor: Actor): string => `${actor.organization.id}:${actor.id}`;
+
+/** Sozlamani backenddan oladi; xato bo'lsa AI o'chiq deb hisoblanadi (xavfsiz tomon). */
+export async function aiEnabled(): Promise<boolean> {
+  const result = await fetchSettings();
+  return result.ok && result.value.aiEnabled;
+}
+
+export async function buildSession(
+  actor: Actor,
+  locale = "uz",
+): Promise<PlatformSession> {
+  const settings = await fetchSettings();
+  const aiOn = settings.ok && settings.value.aiEnabled;
   const privileged = actor.role !== "employee";
   return {
     authenticated: true,
@@ -32,13 +48,16 @@ export function buildSession(actor: Person, locale = "uz"): PlatformSession {
       role: ROLE_LABEL[actor.role],
       avatarUrl: "",
     },
-    organizations: [
-      { id: ORG_ID, name: settings.companyName, code: "AIOPS", region: "UZ" },
-    ],
-    activeOrganizationId: ORG_ID,
+    organizations: actor.organizations.map((org) => ({
+      id: org.id,
+      name: org.name,
+      code: org.slug.toUpperCase().slice(0, 12),
+      region: "UZ",
+    })),
+    activeOrganizationId: actor.organization.id,
     permissions: {
-      canAccessCommandCenter: settings.aiEnabled,
-      canUploadFiles: settings.aiEnabled,
+      canAccessCommandCenter: aiOn,
+      canUploadFiles: aiOn,
       canViewTasks: privileged,
       canDecideTasks: privileged,
     },

@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { requirePageActor } from "@/lib/auth/actor-page";
 import { buildSession } from "@/lib/command-center/session";
-import { getSettings } from "@/lib/data/sections";
+import { aiEnabled as isAiEnabled } from "@/lib/command-center/session";
 
 export async function generateMetadata({
   params,
@@ -20,7 +20,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const { locale } = await params;
   setRequestLocale(locale);
   const actor = await requirePageActor(locale, "ai-tasks");
-  const enabled = getSettings().aiEnabled;
+  const enabled = await isAiEnabled();
 
   if (!enabled) {
     const t = await getTranslations("ai");
@@ -35,5 +35,5 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     );
   }
 
-  return <CommandCenterHost session={buildSession(actor, locale)} route="tasks" />;
+  return <CommandCenterHost session={await buildSession(actor, locale)} route="tasks" />;
 }

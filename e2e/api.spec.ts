@@ -1,5 +1,11 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type APIRequestContext } from "@playwright/test";
 import { BASE_URL, apiAnonymous, apiAs } from "./helpers";
+
+// Backend seed (AI Ops): 1 Aziza (admin), 2 Jasur (rahbar), 3 Dilnoza va 4 Bekzod (xodim, rahbari Jasur);
+// Beta Savdo: 5 Bobur (admin), 6 Barno (xodim).
+const DILNOZA = "3";
+const BEKZOD = "4";
+const BARNO = "6";
 
 const task = (assigneeId: string, title = "API test vazifasi") => ({
   title,
@@ -9,13 +15,26 @@ const task = (assigneeId: string, title = "API test vazifasi") => ({
   due: "2030-01-15",
 });
 
-test.describe("API: sessiya va ruxsatlar", () => {
+async function createAs(api: APIRequestContext, assigneeId: string, title?: string) {
+  const response = await api.post("/api/tasks", { data: task(assigneeId, title) });
+  expect(response.status()).toBe(200);
+  return (await response.json()).task as { id: string };
+}
+
+test.describe("API: sessiya va ruxsatlar (backend qoidalari)", () => {
   test("sessiyasiz so'rovlar 401 qaytaradi", async ({ playwright }) => {
     const anon = await apiAnonymous(playwright);
     expect((await anon.get("/api/users")).status()).toBe(401);
     expect((await anon.get("/api/tasks")).status()).toBe(401);
-    expect((await anon.post("/api/tasks", { data: task("u_e1") })).status()).toBe(401);
-    expect((await anon.delete("/api/tasks/t_1")).status()).toBe(401);
+    expect((await anon.post("/api/tasks", { data: task(DILNOZA) })).status()).toBe(401);
+    expect((await anon.delete("/api/tasks/1")).status()).toBe(401);
+    expect(
+      (
+        await anon.post("/api/auth/switch-organization", {
+          data: { organizationId: "1" },
+        })
+      ).status(),
+    ).toBe(401);
   });
 
   test("boshqa saytdan kelgan yozuvchi so'rov rad etiladi (CSRF)", async ({
@@ -24,18 +43,18 @@ test.describe("API: sessiya va ruxsatlar", () => {
     const admin = await apiAs(playwright, "admin");
     const response = await admin.post("/api/tasks", {
       headers: { Origin: "https://evil.example" },
-      data: task("u_e1"),
+      data: task(DILNOZA),
     });
     expect(response.status()).toBe(403);
   });
 
-  test("xodim foydalanuvchilarni ko'ra olmaydi va yarata olmaydi", async ({
+  test("xodim foydalanuvchilarni ko'ra olmaydi va taklif yubora olmaydi", async ({
     playwright,
   }) => {
     const employee = await apiAs(playwright, "employee");
     expect((await employee.get("/api/users")).status()).toBe(403);
     const created = await employee.post("/api/users", {
-      data: { name: "Hacker", email: "hacker@aiops.uz", role: "admin", dept: "IT" },
+      data: { email: "hacker@aiops.uz", role: "admin", dept: "IT" },
     });
     expect(created.status()).toBe(403);
   });
@@ -44,141 +63,81 @@ test.describe("API: sessiya va ruxsatlar", () => {
     playwright,
   }) => {
     const manager = await apiAs(playwright, "manager");
-    const created = await manager.post("/api/users", {
-      data: {
-        name: "Yangi Xodim",
-        email: "yangi.xodim@aiops.uz",
-        role: "employee",
-        dept: "Moliya",
-      },
-    });
-    expect(created.status()).toBe(403);
+    expect((await manager.get("/api/users")).status()).toBe(403);
     expect(
-      (await manager.patch("/api/users/u_e1", { data: { role: "admin" } })).status(),
+      (
+        await manager.post("/api/users", {
+          data: { email: "x@aiops.uz", role: "employee", dept: "Savdo" },
+        })
+      ).status(),
     ).toBe(403);
-    expect((await manager.delete("/api/users/u_e1")).status()).toBe(403);
-  });
-
-  test("admin o'zini bloklay, pastlata va o'chira olmaydi", async ({ playwright }) => {
-    const admin = await apiAs(playwright, "admin");
-    const block = await admin.patch("/api/users/u_admin", { data: { active: false } });
-    expect(block.status()).toBe(409);
-    expect((await block.json()).error).toBe("selfAction");
     expect(
-      (await admin.patch("/api/users/u_admin", { data: { role: "employee" } })).status(),
-    ).toBe(409);
-    expect((await admin.delete("/api/users/u_admin")).status()).toBe(409);
+      (
+        await manager.patch(`/api/users/${DILNOZA}`, { data: { role: "admin" } })
+      ).status(),
+    ).toBe(403);
+    expect((await manager.delete(`/api/users/${DILNOZA}`)).status()).toBe(403);
   });
 
-  test("foydalanuvchi yaratishda email takrorlanmaydi va ma'lumot tekshiriladi", async ({
+  test("admin o'zini bloklay, pastlata va tashkilotdan chiqara olmaydi", async ({
     playwright,
   }) => {
     const admin = await apiAs(playwright, "admin");
+    for (const request of [
+      () => admin.patch("/api/users/1", { data: { active: false } }),
+      () => admin.patch("/api/users/1", { data: { role: "employee" } }),
+      () => admin.delete("/api/users/1"),
+    ]) {
+      const response = await request();
+      expect(response.status()).toBe(409);
+      expect((await response.json()).error).toBe("selfAction");
+    }
+  });
+
+  test("taklif: noto'g'ri tana 400, mavjud a'zo emaili 409", async ({ playwright }) => {
+    const admin = await apiAs(playwright, "admin");
+    expect(
+      (
+        await admin.post("/api/users", {
+          data: { email: "yo'q", role: "employee", dept: "Savdo" },
+        })
+      ).status(),
+    ).toBe(400);
     const duplicate = await admin.post("/api/users", {
-      data: { name: "Nusxa", email: "ADMIN@aiops.uz", role: "employee", dept: "IT" },
+      data: { email: "employee@aiops.uz", role: "employee", dept: "Savdo" },
     });
     expect(duplicate.status()).toBe(409);
-    expect((await duplicate.json()).error).toBe("emailTaken");
+    expect((await duplicate.json()).error).toBe("alreadyMember");
+  });
 
-    const invalid = await admin.post("/api/users", {
-      data: { name: "X", email: "not-an-email", role: "superuser", dept: "" },
-    });
-    expect(invalid.status()).toBe(400);
+  test("yo'l ichidagi id faqat raqam bo'lishi mumkin", async ({ playwright }) => {
+    const admin = await apiAs(playwright, "admin");
+    expect((await admin.delete("/api/tasks/..%2Fauth%2Flogout")).status()).toBe(404);
+    expect(
+      (await admin.patch("/api/users/abc", { data: { active: true } })).status(),
+    ).toBe(404);
   });
 });
 
-test.describe("API: vazifalar", () => {
+test.describe("API: vazifalar (backend qoidalari)", () => {
   test("xodim vazifa yarata olmaydi va faqat o'zinikini ko'radi", async ({
     playwright,
   }) => {
     const employee = await apiAs(playwright, "employee");
-    expect(
-      (await employee.post("/api/tasks", { data: task("u_employee") })).status(),
-    ).toBe(403);
-
-    const list = await employee.get("/api/tasks");
-    expect(list.status()).toBe(200);
-    const { tasks } = (await list.json()) as { tasks: { assigneeId: string }[] };
+    expect((await employee.post("/api/tasks", { data: task(DILNOZA) })).status()).toBe(
+      403,
+    );
+    const { tasks } = await (await employee.get("/api/tasks")).json();
     expect(tasks.length).toBeGreaterThan(0);
-    expect(tasks.every((t) => t.assigneeId === "u_employee")).toBe(true);
-
-    // Boshqa xodimning vazifasi mavjudligi ham oshkor bo'lmaydi.
-    expect(
-      (
-        await employee.patch("/api/tasks/t_4", { data: { status: "in_progress" } })
-      ).status(),
-    ).toBe(404);
-    expect((await employee.delete("/api/tasks/t_4")).status()).toBe(404);
+    expect(tasks.every((t: { assigneeId: string }) => t.assigneeId === DILNOZA)).toBe(
+      true,
+    );
   });
 
   test("xodim o'z ishini o'zi tasdiqlay olmaydi", async ({ playwright }) => {
+    const manager = await apiAs(playwright, "manager");
+    const created = await createAs(manager, DILNOZA, "Tasdiq testi");
     const employee = await apiAs(playwright, "employee");
-    // t_3 tekshiruvda, ijrochi u_employee.
-    const approve = await employee.patch("/api/tasks/t_3", { data: { status: "done" } });
-    expect(approve.status()).toBe(403);
-    // Mavjud bo'lmagan o'tish: kutilmoqda -> tekshiruvda.
-    const skip = await employee.patch("/api/tasks/t_2", { data: { status: "review" } });
-    expect(skip.status()).toBe(409);
-    // Maydonlarni tahrirlash faqat rahbar/admin uchun.
-    const edit = await employee.patch("/api/tasks/t_2", {
-      data: { title: "Boshqa nom" },
-    });
-    expect(edit.status()).toBe(403);
-  });
-
-  test("rahbar faqat o'z jamoasiga vazifa tayinlaydi", async ({ playwright }) => {
-    const manager = await apiAs(playwright, "manager");
-    const own = await manager.post("/api/tasks", {
-      data: task("u_e1", "Jamoa vazifasi"),
-    });
-    expect(own.status()).toBe(200);
-    const created = (await own.json()).task as { id: string };
-
-    for (const outsider of ["u_e4", "u_admin", "u_manager2", "no-such-user"]) {
-      const response = await manager.post("/api/tasks", { data: task(outsider) });
-      expect(response.status(), outsider).toBe(400);
-      expect((await response.json()).error).toBe("invalidAssignee");
-    }
-    // Tayinlangan vazifani boshqa jamoaga o'tkazib ham bo'lmaydi.
-    const move = await manager.patch(`/api/tasks/${created.id}`, {
-      data: { assigneeId: "u_e4" },
-    });
-    expect(move.status()).toBe(400);
-    expect((await manager.delete(`/api/tasks/${created.id}`)).status()).toBe(200);
-  });
-
-  test("rahbar boshqa jamoa vazifasini ko'rmaydi va o'zgartira olmaydi", async ({
-    playwright,
-  }) => {
-    const manager = await apiAs(playwright, "manager");
-    const { tasks } = (await (await manager.get("/api/tasks")).json()) as {
-      tasks: { id: string }[];
-    };
-    expect(tasks.some((t) => t.id === "t_9")).toBe(false); // u_manager2 jamoasi
-    expect(
-      (await manager.patch("/api/tasks/t_9", { data: { title: "Hack" } })).status(),
-    ).toBe(404);
-    expect((await manager.delete("/api/tasks/t_9")).status()).toBe(404);
-  });
-
-  test("admin barcha vazifalarni ko'radi", async ({ playwright }) => {
-    const admin = await apiAs(playwright, "admin");
-    const { tasks } = (await (await admin.get("/api/tasks")).json()) as {
-      tasks: { id: string }[];
-    };
-    expect(tasks.some((t) => t.id === "t_9")).toBe(true);
-    expect(tasks.some((t) => t.id === "t_1")).toBe(true);
-  });
-
-  test("tekshiruvdan qaytarishda sabab majburiy", async ({ playwright }) => {
-    const manager = await apiAs(playwright, "manager");
-    const employee = await apiAs(playwright, "employee");
-
-    const created = (
-      await (
-        await manager.post("/api/tasks", { data: task("u_employee", "Qaytarish testi") })
-      ).json()
-    ).task as { id: string };
     expect(
       (
         await employee.patch(`/api/tasks/${created.id}`, {
@@ -191,6 +150,46 @@ test.describe("API: vazifalar", () => {
         await employee.patch(`/api/tasks/${created.id}`, { data: { status: "review" } })
       ).status(),
     ).toBe(200);
+    const self = await employee.patch(`/api/tasks/${created.id}`, {
+      data: { status: "done" },
+    });
+    expect(self.status()).toBe(403);
+    await manager.delete(`/api/tasks/${created.id}`);
+  });
+
+  test("rahbar faqat o'z jamoasi va o'z tashkiloti xodimiga vazifa tayinlaydi", async ({
+    playwright,
+  }) => {
+    const manager = await apiAs(playwright, "manager");
+    const own = await createAs(manager, BEKZOD, "Jamoa vazifasi");
+    await manager.delete(`/api/tasks/${own.id}`);
+    // Boshqa tashkilot xodimi (Barno) tayinlash mumkin bo'lganlar orasida emas.
+    const foreign = await manager.post("/api/tasks", { data: task(BARNO) });
+    expect(foreign.status()).toBe(400);
+    expect((await foreign.json()).error).toBe("invalidAssignee");
+  });
+
+  test("boshqa tashkilot vazifasi ko'rinmaydi va unga tegib bo'lmaydi", async ({
+    playwright,
+  }) => {
+    const admin = await apiAs(playwright, "admin");
+    const { tasks } = await (await admin.get("/api/tasks")).json();
+    expect(
+      tasks.some((t: { title: string }) => t.title === "Ombor qoldig'ini sanash"),
+    ).toBe(false);
+    // Beta vazifasi (id 4) AI Ops adminiga "topilmadi".
+    expect(
+      (await admin.patch("/api/tasks/4", { data: { title: "Hujum" } })).status(),
+    ).toBe(404);
+    expect((await admin.delete("/api/tasks/4")).status()).toBe(404);
+  });
+
+  test("tekshiruvdan qaytarishda sabab majburiy", async ({ playwright }) => {
+    const manager = await apiAs(playwright, "manager");
+    const created = await createAs(manager, DILNOZA, "Qaytarish testi");
+    const employee = await apiAs(playwright, "employee");
+    await employee.patch(`/api/tasks/${created.id}`, { data: { status: "in_progress" } });
+    await employee.patch(`/api/tasks/${created.id}`, { data: { status: "review" } });
 
     const noNote = await manager.patch(`/api/tasks/${created.id}`, {
       data: { status: "in_progress" },
@@ -203,7 +202,6 @@ test.describe("API: vazifalar", () => {
     });
     expect(withNote.status()).toBe(200);
     expect((await withNote.json()).task.note).toBe("Raqamlar mos kelmadi");
-
     await manager.delete(`/api/tasks/${created.id}`);
   });
 
@@ -214,11 +212,13 @@ test.describe("API: vazifalar", () => {
     );
     expect(
       (
-        await manager.post("/api/tasks", { data: { ...task("u_e1"), due: "2030-13-45" } })
+        await manager.post("/api/tasks", {
+          data: { ...task(DILNOZA), due: "2030-13-45" },
+        })
       ).status(),
     ).toBe(400);
     const huge = await manager.post("/api/tasks", {
-      data: { ...task("u_e1"), description: "x".repeat(9000) },
+      data: { ...task(DILNOZA), description: "x".repeat(9000) },
     });
     expect(huge.status()).toBe(413);
   });

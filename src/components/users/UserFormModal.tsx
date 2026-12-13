@@ -110,12 +110,16 @@ function UserForm({
       if (editing) {
         await api(`/api/users/${editing.id}`, {
           method: "PATCH",
-          body: { name: values.name, role: values.role, dept: values.dept, managerId },
+          body: { role: values.role, dept: values.dept, managerId },
         });
-        toast.show(t("toast.updated", { name: values.name }));
+        toast.show(t("toast.updated", { name: editing.name }));
       } else {
-        await api("/api/users", { method: "POST", body: { ...values, managerId } });
-        toast.show(t("toast.created", { name: values.name }));
+        // Backendda xodim taklif orqali qo'shiladi: ismni foydalanuvchi o'zi kiritadi.
+        await api("/api/users", {
+          method: "POST",
+          body: { email: values.email, role: values.role, dept: values.dept, managerId },
+        });
+        toast.show(t("toast.invited", { email: values.email }));
       }
       router.refresh();
       onDone();
@@ -130,19 +134,21 @@ function UserForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4 pb-2">
-      <InputField
-        label={t("form.name")}
-        required
-        autoComplete="off"
-        data-autofocus
-        error={fieldError(errors.name?.message)}
-        {...register("name")}
-      />
+      {editing ? (
+        <InputField
+          label={t("form.name")}
+          readOnly
+          autoComplete="off"
+          hint={t("form.nameLocked")}
+          {...register("name")}
+        />
+      ) : null}
       <InputField
         label={t("form.email")}
         type="email"
         required
         autoComplete="off"
+        data-autofocus={editing ? undefined : true}
         disabled={Boolean(editing)}
         hint={editing ? t("form.emailLocked") : t("form.inviteNote")}
         error={fieldError(errors.email?.message)}

@@ -1,9 +1,10 @@
 import type { NextRequest } from "next/server";
 import { clientIp, jsonError, rateLimit, readJson } from "@/lib/api/guard";
-import { respond, withActor } from "@/lib/api/respond";
-import { changeOwnPassword } from "@/lib/data/sections";
+import { respondBackend, withActor } from "@/lib/api/respond";
+import { backendAuthed } from "@/lib/backend/authed";
 import { passwordChangeSchema } from "@/lib/schemas/sections";
 
+/** Parol backendda almashtiriladi; boshqa qurilmalardagi sessiyalar backend tomonidan yopiladi. */
 export async function POST(request: NextRequest) {
   return withActor(
     request,
@@ -18,7 +19,15 @@ export async function POST(request: NextRequest) {
         response.headers.set("Retry-After", String(limit.retryAfter));
         return response;
       }
-      return respond(changeOwnPassword(actor, body.data), () => ({}));
+      const result = await backendAuthed<{ msg: string }>("/profile/password", {
+        method: "POST",
+        json: {
+          current: body.data.current,
+          password: body.data.password,
+          confirm: body.data.confirm,
+        },
+      });
+      return respondBackend(result, () => ({}));
     },
     { write: true },
   );

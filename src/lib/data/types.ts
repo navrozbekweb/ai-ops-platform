@@ -12,6 +12,18 @@ export type Person = {
   active: boolean;
 };
 
+/** Foydalanuvchi a'zo bo'lgan tashkilot (backend `organizations`). */
+export type OrgRef = { id: string; name: string; slug: string; role: Role };
+
+/** Joriy foydalanuvchi: backend `/auth/me` dan, joriy tashkilot va a'zo bo'lgan tashkilotlar bilan. */
+export type Actor = Person & {
+  organization: OrgRef;
+  organizations: OrgRef[];
+  managerName: string | null;
+  /** Faol tashkilotdagi filial (backend `membership.branch_id`). */
+  branchId: string | null;
+};
+
 export type Task = {
   id: string;
   title: string;

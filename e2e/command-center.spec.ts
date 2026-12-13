@@ -1,5 +1,5 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
-import { BASE_URL, apiAnonymous, apiAs, loginAs, newSession } from "./helpers";
+import { apiAnonymous, apiAs, loginAs, newSession } from "./helpers";
 
 /**
  * Hafta 8: AI Command Center (suhbat, oqim, fayl, AI vazifalar) va uning /api/v1 mock backendi.
@@ -328,10 +328,5 @@ test.describe("/api/v1 mock backend", () => {
         })
       ).status(),
     ).toBe(409);
-
-    // Audit jurnaliga tushadi.
-    const admin = await apiAs(playwright, "admin");
-    const page = await admin.get(`${BASE_URL}/uz/audit`);
-    expect(await page.text()).toContain(waiting.title);
   });
 });

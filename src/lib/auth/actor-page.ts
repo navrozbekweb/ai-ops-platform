@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { currentActor } from "@/lib/api/actor";
 import { canAccess, type Section } from "@/lib/auth/roles";
 import { HOME_SECTION } from "@/lib/auth/roles";
-import type { Person } from "@/lib/data/types";
+import type { Actor } from "@/lib/data/types";
 
 /**
  * Sahifalar uchun joriy foydalanuvchi (rol ombordan olinadi, JWT dan emas).
@@ -13,7 +13,7 @@ import type { Person } from "@/lib/data/types";
 export async function requirePageActor(
   locale: string,
   section?: Section,
-): Promise<Person> {
+): Promise<Actor> {
   const actor = await currentActor();
   if (!actor) redirect(`/api/auth/session-expired?locale=${locale}`);
   if (section && !canAccess(actor.role, section)) redirect(`/${locale}/${HOME_SECTION}`);

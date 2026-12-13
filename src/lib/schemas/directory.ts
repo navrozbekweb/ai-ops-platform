@@ -19,8 +19,9 @@ const email = z
   .pipe(z.email("emailInvalid"))
   .transform((value) => value.toLowerCase());
 
+/** Yangi xodim taklif sifatida qo'shiladi: ismni foydalanuvchi taklifni qabul qilganda o'zi kiritadi. */
 export const userCreateSchema = z.object({
-  name: z.string().trim().min(2, "nameRequired").max(80, "nameTooLong"),
+  name: z.string().trim().max(80, "nameTooLong").optional(),
   email,
   role: z.enum(ROLES, "roleRequired"),
   dept: z.string().trim().min(2, "deptRequired").max(60, "deptTooLong"),

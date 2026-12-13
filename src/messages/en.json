@@ -56,9 +56,11 @@
       "errors": {
         "invalid": "Incorrect email or password.",
         "rateLimited": "Too many attempts. Please try again in a few minutes.",
-        "disabled": "Demo sign-in is currently turned off.",
         "generic": "Something went wrong. Please try again.",
-        "blocked": "This account is blocked. Contact an administrator."
+        "blocked": "This account is blocked. Contact an administrator.",
+        "unavailable": "The server is not responding right now. Please try again shortly.",
+        "noOrganization": "You have no active organization: the account is blocked or you are not a member. Contact your administrator.",
+        "expired": "Your session has expired. Please sign in again."
       }
     },
     "forgot": {
@@ -153,7 +155,9 @@
     "account": "Account menu",
     "profile": "Profile",
     "language": "Language",
-    "theme": "Theme"
+    "theme": "Theme",
+    "organization": "Organization",
+    "switching": "Switching…"
   },
   "palette": {
     "title": "Quick search",
@@ -293,7 +297,20 @@
     "aiUnavailable": "The AI service is not responding right now. Please try again shortly.",
     "fileTooLarge": "The file is too large. Up to 2 MB.",
     "fileType": "This file type is not accepted or does not match its extension.",
-    "storageFull": "File storage is full. Contact the administrator."
+    "storageFull": "File storage is full. Contact the administrator.",
+    "invalidCredentials": "Incorrect email or password.",
+    "invalidToken": "The link or session is invalid. Please try again.",
+    "tokenReused": "Your session was closed for security reasons. Please sign in again.",
+    "blocked": "This account is blocked. Contact an administrator.",
+    "noOrganization": "You are not a member of any organization.",
+    "nameTaken": "This name is already taken.",
+    "alreadyMember": "The user is already in this organization.",
+    "inUse": "Active members are assigned to this department.",
+    "invalidBranch": "The branch is not valid.",
+    "invalidDepartment": "The department is not valid.",
+    "nameRequired": "Enter a name.",
+    "passwordWeak": "Password needs at least 8 characters with upper- and lower-case letters and a digit.",
+    "unavailable": "The server is not responding right now. Please try again shortly."
   },
   "users": {
     "title": "Users",
@@ -328,20 +345,21 @@
     },
     "form": {
       "createTitle": "New user",
-      "createDesc": "Enter the details. The user is added as invited.",
+      "createDesc": "Enter the email, role and department. An invitation is sent: the user sets their own name and password.",
       "editTitle": "Edit user",
       "editDesc": "If the role changes, permissions change immediately.",
       "name": "Full name",
       "email": "Email",
       "emailLocked": "Email identifies the account and can't be changed.",
-      "inviteNote": "The user sets their own password (in mock mode only the demo accounts can sign in).",
+      "inviteNote": "The invitation is sent to this address. The user appears in the list once they accept.",
       "role": "Role",
       "dept": "Department",
       "manager": "Manager",
       "managerNone": "No manager",
       "managerHint": "The manager assigns tasks to this employee and approves their work.",
-      "submitCreate": "Add",
-      "submitEdit": "Save"
+      "submitCreate": "Send invitation",
+      "submitEdit": "Save",
+      "nameLocked": "Users change their own name in their profile."
     },
     "confirm": {
       "blockTitle": "Block this account?",
@@ -356,7 +374,8 @@
       "updated": "{name} updated",
       "blocked": "{name} blocked",
       "unblocked": "{name} activated",
-      "deleted": "{name} deleted"
+      "deleted": "{name} deleted",
+      "invited": "Invitation sent to {email}"
     },
     "empty": {
       "title": "No users",

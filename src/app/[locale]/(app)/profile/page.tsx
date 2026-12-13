@@ -3,8 +3,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { ProfileHero } from "@/components/profile/ProfileHero";
 import { ProfileView } from "@/components/profile/ProfileView";
 import { requirePageActor } from "@/lib/auth/actor-page";
-import { managerNameOf } from "@/lib/data/service";
-import { profileStats } from "@/lib/data/sections";
+import { fetchBranches, fetchProfileStats } from "@/lib/backend/services";
 
 export async function generateMetadata({
   params,
@@ -26,6 +25,12 @@ export default async function ProfilePage({
   const actor = await requirePageActor(locale, "profile");
   const t = await getTranslations("profile");
   const tRoles = await getTranslations("roles");
+  // Filial nomi GET /branches/ dan; ro'yxat olinmasa filial ko'rsatilmaydi.
+  const branches = await fetchBranches();
+  const branchName =
+    branches.ok && actor.branchId
+      ? (branches.value.find((b) => String(b.id) === actor.branchId)?.name ?? null)
+      : null;
 
   return (
     <>
@@ -36,9 +41,11 @@ export default async function ProfilePage({
           email: actor.email,
           roleLabel: tRoles(actor.role),
           dept: actor.dept,
-          managerName: managerNameOf(actor),
+          managerName: actor.managerName,
+          organizationName: actor.organization.name,
+          branchName,
         }}
-        stats={profileStats(actor)}
+        stats={await fetchProfileStats(actor)}
       />
       <ProfileView profile={{ name: actor.name, email: actor.email }} />
     </>

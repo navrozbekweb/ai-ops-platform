@@ -1,10 +1,14 @@
 import "server-only";
-import { analytics, listDocs } from "@/lib/data/sections";
-import { listTasks, statsFor, teamOf, todayIso } from "@/lib/data/service";
-import type { Person } from "@/lib/data/types";
+import {
+  fetchAnalytics,
+  fetchStats,
+  fetchTasks,
+  fetchTeam,
+} from "@/lib/backend/services";
+import { todayIso } from "@/lib/data/service";
+import type { Actor } from "@/lib/data/types";
 
 const MAX_TASKS = 40;
-const MAX_DOCS = 30;
 
 /** Foydalanuvchi kiritgan matn (sarlavha, ism) bitta qatorda va qisqa bo'lsin: promptni buzmasligi uchun. */
 const clean = (value: string, max = 120) =>
@@ -15,13 +19,15 @@ const clean = (value: string, max = 120) =>
     .slice(0, max);
 
 /**
- * Modelga beriladigan ma'lumotlar. Faqat so'rayotgan foydalanuvchi o'zi ko'ra oladigan narsalar
- * (listTasks/listDocs allaqachon rol bo'yicha filtrlangan), shuning uchun AI orqali boshqaning
- * yopiq ma'lumotiga yetib bo'lmaydi.
+ * Modelga beriladigan ma'lumotlar (backenddan). Faqat so'rayotgan foydalanuvchi joriy tashkilotda
+ * o'zi ko'ra oladigan narsalar (backend rol va tashkilot bo'yicha filtrlaydi), shuning uchun AI
+ * orqali boshqaning yoki boshqa tashkilotning yopiq ma'lumotiga yetib bo'lmaydi.
+ * Hujjatlar hozircha backendga ulanmagan, shuning uchun kontekstga kiritilmaydi.
  */
-export function buildContext(actor: Person): string {
+export async function buildContext(actor: Actor): Promise<string> {
   const today = todayIso();
-  const stats = statsFor(actor);
+  const statsResult = await fetchStats();
+  const stats = statsResult.ok ? statsResult.value : { myTasks: 0, late: 0, pending: 0 };
   const lines: string[] = [`Today: ${today}`];
 
   lines.push(
@@ -29,7 +35,8 @@ export function buildContext(actor: Person): string {
       `waiting for the user's approval=${stats.pending}.`,
   );
 
-  const tasks = listTasks(actor);
+  const tasksResult = await fetchTasks();
+  const tasks = tasksResult.ok ? tasksResult.value : [];
   lines.push(
     `Visible tasks (${tasks.length}${tasks.length > MAX_TASKS ? `, first ${MAX_TASKS}` : ""}):`,
   );
@@ -41,26 +48,16 @@ export function buildContext(actor: Person): string {
     );
   }
 
-  const docs = listDocs(actor);
-  lines.push(
-    `Visible documents (${docs.length}${docs.length > MAX_DOCS ? `, first ${MAX_DOCS}` : ""}):`,
-  );
-  for (const doc of docs.slice(0, MAX_DOCS)) {
-    lines.push(
-      `- "${clean(doc.title)}" | type=${doc.category} | ${doc.shared ? "shared" : "private"} | ` +
-        `author=${clean(doc.ownerName, 60)}`,
-    );
-  }
-
   if (actor.role === "manager") {
-    const team = teamOf(actor);
+    const teamResult = await fetchTeam();
+    const team = teamResult.ok ? teamResult.value : [];
     lines.push(
       `Team members (${team.length}): ${team.map((p) => clean(p.name, 60)).join(", ") || "none"}`,
     );
   }
 
   if (actor.role !== "employee") {
-    const report = analytics(actor);
+    const report = await fetchAnalytics();
     if (report.ok) {
       const { totals, byDept } = report.value;
       lines.push(
