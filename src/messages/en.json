@@ -785,7 +785,8 @@
       "actions": "Actions",
       "aria": "{action}: {name}",
       "all": "All",
-      "none": "None"
+      "none": "None",
+      "open": "Open"
     },
     "customers": {
       "title": "Customers (CRM)",
@@ -858,6 +859,141 @@
       "confirm": {
         "deleteTitle": "Delete customer",
         "deleteText": "Delete “{name}”? Its contact history will be deleted too."
+      },
+      "detail": {
+        "leads": "Leads",
+        "noLeads": "No leads for this customer."
+      },
+      "history": {
+        "title": "Contact history",
+        "kind": "Contact type",
+        "summary": "What was discussed",
+        "placeholder": "For example: price call, asked for a 5% discount.",
+        "add": "Add entry",
+        "added": "Contact entry added",
+        "removed": "Contact entry deleted",
+        "empty": "No contact entries yet.",
+        "remove": "Delete",
+        "removeAria": "Delete contact entry: {summary}",
+        "kinds": {
+          "call": "Call",
+          "meeting": "Meeting",
+          "email": "Email",
+          "note": "Note"
+        }
+      }
+    },
+    "pipeline": {
+      "title": "Lead pipeline",
+      "subtitle": {
+        "admin": "All leads of the organization by stage. Sample data.",
+        "manager": "All leads of the organization by stage. Sample data.",
+        "employee": "Your leads by stage. Sample data."
+      },
+      "board": "Lead stage board",
+      "search": "Search by lead or customer",
+      "owner": "Owner",
+      "add": "Add lead",
+      "emptyColumn": "No leads at this stage.",
+      "stage": {
+        "new": "New",
+        "contacted": "Contacted",
+        "proposal": "Proposal",
+        "negotiation": "Negotiation",
+        "won": "Won",
+        "lost": "Lost"
+      },
+      "stats": {
+        "open": "Open leads",
+        "openAmount": "Pipeline value",
+        "won": "Won amount",
+        "wonCount": "{count} deals",
+        "winRate": "Win rate"
+      },
+      "card": {
+        "close": "Close",
+        "overdue": "Overdue",
+        "reason": "Reason",
+        "moveAria": "Change stage: {title}"
+      },
+      "form": {
+        "createTitle": "New lead",
+        "createDesc": "Enter the potential deal's details.",
+        "editTitle": "Edit lead",
+        "editDesc": "Update the details.",
+        "submitCreate": "Add",
+        "submitEdit": "Save",
+        "title": "Lead title",
+        "customer": "Customer",
+        "customerPlaceholder": "Select a customer",
+        "stage": "Stage",
+        "amount": "Amount (UZS)",
+        "expectedClose": "Expected close date",
+        "lostReason": "Reason lost"
+      },
+      "toast": {
+        "created": "Lead added",
+        "updated": "Lead updated",
+        "deleted": "Lead deleted",
+        "moved": "Lead moved to “{stage}”"
+      },
+      "confirm": {
+        "deleteTitle": "Delete lead",
+        "deleteText": "Delete “{name}”?"
+      }
+    },
+    "sales": {
+      "title": "Sales statistics",
+      "subtitle": {
+        "admin": "Sales figures for the whole organization. Sample data.",
+        "manager": "Sales figures for the whole organization. Sample data.",
+        "employee": "Your sales figures. Sample data."
+      },
+      "stats": {
+        "won": "Won deals amount",
+        "wonHint": "Won: {won}, lost: {lost}",
+        "winRate": "Win rate",
+        "open": "Open pipeline",
+        "openHint": "{count} open leads",
+        "avgDeal": "Average deal"
+      },
+      "unit": {
+        "million": "M",
+        "billion": "B"
+      },
+      "months": {
+        "title": "Won amount by month (last 6 months)"
+      },
+      "funnel": {
+        "title": "Pipeline stages",
+        "count": "{count}"
+      },
+      "top": {
+        "title": "Top customers (won amount)",
+        "deals": "{count} deals"
+      },
+      "orders": {
+        "title": "Orders",
+        "summary": "{count} orders in total, non-cancelled amount: {revenue}"
+      },
+      "owners": {
+        "title": "Manager performance",
+        "name": "Manager",
+        "won": "Won amount",
+        "deals": "Deals",
+        "open": "Open pipeline",
+        "winRate": "Win rate"
+      },
+      "empty": "No data."
+    },
+    "orders": {
+      "status": {
+        "new": "New",
+        "confirmed": "Confirmed",
+        "in_production": "In production",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
       }
     }
   }

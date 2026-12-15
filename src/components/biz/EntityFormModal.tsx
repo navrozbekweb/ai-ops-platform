@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm, type FieldValues, type Resolver } from "react-hook-form";
+import { useForm, useWatch, type FieldValues, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import type { ZodType } from "zod";
@@ -116,13 +116,13 @@ function EntityForm({
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<FieldValues>({
     resolver: zodResolver(schema as never) as unknown as Resolver<FieldValues>,
     defaultValues: initial,
   });
-  const values = watch();
+  const values = useWatch({ control });
   const fieldError = (name: string) => {
     const message = errors[name]?.message;
     return typeof message === "string" ? tv(message) : undefined;
@@ -135,91 +135,89 @@ function EntityForm({
     else onDone();
   });
 
-  let autofocusSet = false;
+  const shown = fields.filter((field) => !field.visibleWhen || field.visibleWhen(values));
+  // Ochilganda fokus birinchi (belgilash katakchasi bo'lmagan) maydonga tushadi.
+  const firstFocusable = shown.findIndex((field) => field.kind !== "checkbox");
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4 pb-2">
       <div className="grid gap-4 sm:grid-cols-2">
-        {fields
-          .filter((field) => !field.visibleWhen || field.visibleWhen(values))
-          .map((field) => {
-            const common = {
-              label: field.label,
-              required: field.required,
-              hint: field.hint,
-              error: fieldError(field.name),
-            };
-            const focus = !autofocusSet && field.kind !== "checkbox";
-            if (focus) autofocusSet = true;
-            const wrapper =
-              field.full || field.kind === "textarea" ? "sm:col-span-2" : "";
-            let control;
-            switch (field.kind) {
-              case "textarea":
-                control = (
-                  <TextareaField
-                    {...common}
-                    data-autofocus={focus || undefined}
-                    {...register(field.name)}
-                  />
-                );
-                break;
-              case "select":
-                control = (
-                  <SelectField
-                    {...common}
-                    data-autofocus={focus || undefined}
-                    {...register(field.name)}
-                  >
-                    {field.placeholder ? (
-                      <option value="">{field.placeholder}</option>
-                    ) : null}
-                    {field.options?.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
-                    ))}
-                  </SelectField>
-                );
-                break;
-              case "checkbox":
-                control = (
-                  <CheckboxField
-                    label={field.label}
-                    hint={field.hint}
-                    {...register(field.name)}
-                  />
-                );
-                break;
-              case "number":
-                control = (
-                  <InputField
-                    {...common}
-                    type="number"
-                    inputMode="numeric"
-                    min={field.min}
-                    max={field.max}
-                    data-autofocus={focus || undefined}
-                    {...register(field.name, { valueAsNumber: true })}
-                  />
-                );
-                break;
-              default:
-                control = (
-                  <InputField
-                    {...common}
-                    type={field.kind}
-                    autoComplete="off"
-                    data-autofocus={focus || undefined}
-                    {...register(field.name)}
-                  />
-                );
-            }
-            return (
-              <div key={field.name} className={wrapper}>
-                {control}
-              </div>
-            );
-          })}
+        {shown.map((field, index) => {
+          const common = {
+            label: field.label,
+            required: field.required,
+            hint: field.hint,
+            error: fieldError(field.name),
+          };
+          const focus = index === firstFocusable;
+          const wrapper = field.full || field.kind === "textarea" ? "sm:col-span-2" : "";
+          let control;
+          switch (field.kind) {
+            case "textarea":
+              control = (
+                <TextareaField
+                  {...common}
+                  data-autofocus={focus || undefined}
+                  {...register(field.name)}
+                />
+              );
+              break;
+            case "select":
+              control = (
+                <SelectField
+                  {...common}
+                  data-autofocus={focus || undefined}
+                  {...register(field.name)}
+                >
+                  {field.placeholder ? (
+                    <option value="">{field.placeholder}</option>
+                  ) : null}
+                  {field.options?.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </SelectField>
+              );
+              break;
+            case "checkbox":
+              control = (
+                <CheckboxField
+                  label={field.label}
+                  hint={field.hint}
+                  {...register(field.name)}
+                />
+              );
+              break;
+            case "number":
+              control = (
+                <InputField
+                  {...common}
+                  type="number"
+                  inputMode="numeric"
+                  min={field.min}
+                  max={field.max}
+                  data-autofocus={focus || undefined}
+                  {...register(field.name, { valueAsNumber: true })}
+                />
+              );
+              break;
+            default:
+              control = (
+                <InputField
+                  {...common}
+                  type={field.kind}
+                  autoComplete="off"
+                  data-autofocus={focus || undefined}
+                  {...register(field.name)}
+                />
+              );
+          }
+          return (
+            <div key={field.name} className={wrapper}>
+              {control}
+            </div>
+          );
+        })}
       </div>
 
       {formError ? (

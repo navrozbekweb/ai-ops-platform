@@ -10,11 +10,13 @@ import { useBiz } from "./useBiz";
 /** Qatordagi "Tahrirlash / O'chirish" tugmalari; aria-label qator nomini o'z ichiga oladi. */
 export function RowActions({
   name,
+  onOpen,
   onEdit,
   onDelete,
   children,
 }: {
   name: string;
+  onOpen?: () => void;
   onEdit?: () => void;
   onDelete?: () => void;
   children?: ReactNode;
@@ -23,6 +25,16 @@ export function RowActions({
   return (
     <div className="flex flex-wrap justify-end gap-1.5">
       {children}
+      {onOpen ? (
+        <Button
+          size="sm"
+          variant="ghost"
+          aria-label={t("aria", { action: t("open"), name })}
+          onClick={onOpen}
+        >
+          {t("open")}
+        </Button>
+      ) : null}
       {onEdit ? (
         <Button
           size="sm"

@@ -378,7 +378,7 @@ function seedAiOps(): BizDb {
     ["Oylik buyurtma (noyabr)", orient, "won", 41_000_000, -35, 35, "", JASUR],
     ["Mato partiyasi", navoiy, "won", 98_000_000, -70, 70, "", JASUR],
     ["Quvur (sentabr)", samarqand, "won", 64_000_000, -100, 100, "", AZIZA],
-    ["LED yoritish", malika, "won", 8_900_000, -20, 20, "", DILNOZA],
+    ["LED yoritish", malika, "won", 8_900_000, -5, 5, "", DILNOZA],
     ["Mebel (avgust)", buxoro, "won", 47_000_000, -130, 130, "", JASUR],
     [
       "Katta tender",

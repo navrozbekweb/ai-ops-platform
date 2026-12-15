@@ -785,7 +785,8 @@
       "actions": "Amallar",
       "aria": "{action}: {name}",
       "all": "Hammasi",
-      "none": "Tanlanmagan"
+      "none": "Tanlanmagan",
+      "open": "Ochish"
     },
     "customers": {
       "title": "Mijozlar (CRM)",
@@ -858,6 +859,141 @@
       "confirm": {
         "deleteTitle": "Mijozni o'chirish",
         "deleteText": "«{name}» o'chirilsin? Aloqa tarixi ham o'chadi."
+      },
+      "detail": {
+        "leads": "Leadlar",
+        "noLeads": "Bu mijoz uchun lead yo'q."
+      },
+      "history": {
+        "title": "Aloqa tarixi",
+        "kind": "Aloqa turi",
+        "summary": "Nima haqida gaplashildi",
+        "placeholder": "Masalan: narx bo'yicha qo'ng'iroq, 5% chegirma so'radi.",
+        "add": "Yozuv qo'shish",
+        "added": "Aloqa yozuvi qo'shildi",
+        "removed": "Aloqa yozuvi o'chirildi",
+        "empty": "Hali aloqa yozuvlari yo'q.",
+        "remove": "O'chirish",
+        "removeAria": "Aloqa yozuvini o'chirish: {summary}",
+        "kinds": {
+          "call": "Qo'ng'iroq",
+          "meeting": "Uchrashuv",
+          "email": "Email",
+          "note": "Qaydnoma"
+        }
+      }
+    },
+    "pipeline": {
+      "title": "Lead pipeline",
+      "subtitle": {
+        "admin": "Tashkilotdagi barcha leadlar bosqichlar bo'yicha. Namuna ma'lumotlar.",
+        "manager": "Tashkilotdagi barcha leadlar bosqichlar bo'yicha. Namuna ma'lumotlar.",
+        "employee": "Siz mas'ul bo'lgan leadlar bosqichlar bo'yicha. Namuna ma'lumotlar."
+      },
+      "board": "Lead bosqichlari doskasi",
+      "search": "Lead yoki mijoz bo'yicha qidirish",
+      "owner": "Mas'ul",
+      "add": "Lead qo'shish",
+      "emptyColumn": "Bu bosqichda lead yo'q.",
+      "stage": {
+        "new": "Yangi",
+        "contacted": "Bog'lanildi",
+        "proposal": "Taklif",
+        "negotiation": "Muzokara",
+        "won": "Yutildi",
+        "lost": "Yo'qotildi"
+      },
+      "stats": {
+        "open": "Ochiq leadlar",
+        "openAmount": "Pipeline qiymati",
+        "won": "Yutilgan summa",
+        "wonCount": "{count} ta bitim",
+        "winRate": "Muvaffaqiyat darajasi"
+      },
+      "card": {
+        "close": "Yopilish",
+        "overdue": "Muddati o'tgan",
+        "reason": "Sabab",
+        "moveAria": "Bosqichni o'zgartirish: {title}"
+      },
+      "form": {
+        "createTitle": "Yangi lead",
+        "createDesc": "Potensial bitim ma'lumotlarini kiriting.",
+        "editTitle": "Leadni tahrirlash",
+        "editDesc": "Ma'lumotlarni yangilang.",
+        "submitCreate": "Qo'shish",
+        "submitEdit": "Saqlash",
+        "title": "Lead nomi",
+        "customer": "Mijoz",
+        "customerPlaceholder": "Mijozni tanlang",
+        "stage": "Bosqich",
+        "amount": "Summa (so'm)",
+        "expectedClose": "Kutilgan yopilish sanasi",
+        "lostReason": "Yo'qotish sababi"
+      },
+      "toast": {
+        "created": "Lead qo'shildi",
+        "updated": "Lead yangilandi",
+        "deleted": "Lead o'chirildi",
+        "moved": "Lead «{stage}» bosqichiga o'tdi"
+      },
+      "confirm": {
+        "deleteTitle": "Leadni o'chirish",
+        "deleteText": "«{name}» o'chirilsin?"
+      }
+    },
+    "sales": {
+      "title": "Savdo statistikasi",
+      "subtitle": {
+        "admin": "Butun tashkilot bo'yicha savdo ko'rsatkichlari. Namuna ma'lumotlar.",
+        "manager": "Butun tashkilot bo'yicha savdo ko'rsatkichlari. Namuna ma'lumotlar.",
+        "employee": "Sizning savdo ko'rsatkichlaringiz. Namuna ma'lumotlar."
+      },
+      "stats": {
+        "won": "Yutilgan bitimlar summasi",
+        "wonHint": "Yutilgan: {won}, yo'qotilgan: {lost}",
+        "winRate": "Muvaffaqiyat darajasi",
+        "open": "Ochiq pipeline",
+        "openHint": "{count} ta ochiq lead",
+        "avgDeal": "O'rtacha bitim"
+      },
+      "unit": {
+        "million": "mln",
+        "billion": "mlrd"
+      },
+      "months": {
+        "title": "Oylik yutilgan summa (oxirgi 6 oy)"
+      },
+      "funnel": {
+        "title": "Pipeline bosqichlari",
+        "count": "{count} ta"
+      },
+      "top": {
+        "title": "Eng yirik mijozlar (yutilgan summa)",
+        "deals": "{count} ta bitim"
+      },
+      "orders": {
+        "title": "Buyurtmalar",
+        "summary": "Jami {count} ta buyurtma, bekor qilinmaganlari summasi: {revenue}"
+      },
+      "owners": {
+        "title": "Menejerlar natijalari",
+        "name": "Menejer",
+        "won": "Yutilgan summa",
+        "deals": "Bitimlar",
+        "open": "Ochiq pipeline",
+        "winRate": "Muvaffaqiyat"
+      },
+      "empty": "Ma'lumot yo'q."
+    },
+    "orders": {
+      "status": {
+        "new": "Yangi",
+        "confirmed": "Tasdiqlangan",
+        "in_production": "Ishlab chiqarishda",
+        "shipped": "Jo'natilgan",
+        "delivered": "Yetkazilgan",
+        "cancelled": "Bekor qilingan"
       }
     }
   }

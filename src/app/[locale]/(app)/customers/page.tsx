@@ -24,12 +24,21 @@ export default async function CustomersPage({
   const actor = await requirePageActor(locale, "customers");
   const t = await getTranslations("biz.customers");
   const customers = listEntity(actor, "customers");
+  const leads = listEntity(actor, "leads");
+  const interactions = listEntity(actor, "interactions");
   if (!customers.ok) throw new Error(customers.error);
+  if (!leads.ok) throw new Error(leads.error);
+  if (!interactions.ok) throw new Error(interactions.error);
 
   return (
     <>
       <PageHeader title={t("title")} subtitle={t(`subtitle.${actor.role}`)} />
-      <CustomersView customers={customers.value} role={actor.role} />
+      <CustomersView
+        customers={customers.value}
+        leads={leads.value}
+        interactions={interactions.value}
+        role={actor.role}
+      />
     </>
   );
 }

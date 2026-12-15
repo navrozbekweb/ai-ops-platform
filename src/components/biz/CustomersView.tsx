@@ -14,21 +14,29 @@ import {
   CUSTOMER_STATUSES,
   CUSTOMER_TYPES,
   type Customer,
+  type Interaction,
+  type Lead,
 } from "@/lib/biz/types";
 import { CUSTOMER_TONES, StatusPill } from "./badges";
+import { CustomerDetail } from "./CustomerDetail";
 import { EntityFormModal, type Field } from "./EntityFormModal";
 import { DeleteDialog, RowActions } from "./shared";
 
 type Dialog =
   | { kind: "form"; customer: Customer | null }
   | { kind: "delete"; customer: Customer }
+  | { kind: "detail"; customer: Customer }
   | null;
 
 export function CustomersView({
   customers,
+  leads,
+  interactions,
   role,
 }: {
   customers: Customer[];
+  leads: Lead[];
+  interactions: Interaction[];
   role: Role;
 }) {
   const t = useTranslations("biz.customers");
@@ -59,7 +67,13 @@ export function CustomersView({
       sortValue: (c) => c.name,
       cell: (c) => (
         <div className="flex min-w-0 flex-col">
-          <span className="font-medium">{c.name}</span>
+          <button
+            type="button"
+            className="text-accent-text w-fit text-left font-medium hover:underline"
+            onClick={() => setDialog({ kind: "detail", customer: c })}
+          >
+            {c.name}
+          </button>
           <span className="text-muted text-xs">{t(`type.${c.type}`)}</span>
         </div>
       ),
@@ -116,6 +130,7 @@ export function CustomersView({
       cell: (c) => (
         <RowActions
           name={c.name}
+          onOpen={() => setDialog({ kind: "detail", customer: c })}
           onEdit={() => setDialog({ kind: "form", customer: c })}
           onDelete={
             canDelete ? () => setDialog({ kind: "delete", customer: c }) : undefined
@@ -246,6 +261,13 @@ export function CustomersView({
         description={editing ? t("form.editDesc") : t("form.createDesc")}
         submitLabel={editing ? t("form.submitEdit") : t("form.submitCreate")}
         toast={editing ? t("toast.updated") : t("toast.created")}
+      />
+      <CustomerDetail
+        customer={dialog?.kind === "detail" ? dialog.customer : null}
+        leads={leads}
+        interactions={interactions}
+        role={role}
+        onClose={close}
       />
       <DeleteDialog
         entity="customers"
