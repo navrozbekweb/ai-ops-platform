@@ -24,6 +24,14 @@ export type ApiErrorCode =
   | "fileTooLarge"
   | "fileType"
   | "storageFull"
+  | "invalidReference"
+  | "skuTaken"
+  | "quoteNotAccepted"
+  | "insufficientStock"
+  | "productInactive"
+  | "hasRecords"
+  | "inUse"
+  | "producedTooMuch"
   | "empty";
 
 const STATUS_BY_CODE: Record<ApiErrorCode, number> = {
@@ -46,6 +54,14 @@ const STATUS_BY_CODE: Record<ApiErrorCode, number> = {
   fileType: 415,
   storageFull: 507,
   empty: 400,
+  invalidReference: 400,
+  skuTaken: 409,
+  quoteNotAccepted: 409,
+  insufficientStock: 409,
+  productInactive: 409,
+  hasRecords: 409,
+  inUse: 409,
+  producedTooMuch: 400,
 };
 
 export type Result<T> =
