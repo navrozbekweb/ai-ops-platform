@@ -160,7 +160,7 @@ export function PipelineView({
       ) : null}
 
       <div
-        className="grid auto-cols-[minmax(16.5rem,1fr)] grid-flow-col gap-4 overflow-x-auto pb-4"
+        className="relative grid auto-cols-[minmax(16.5rem,1fr)] grid-flow-col gap-4 overflow-x-auto pb-4"
         role="group"
         aria-label={t("board")}
       >

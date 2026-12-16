@@ -994,6 +994,195 @@
         "shipped": "Shipped",
         "delivered": "Delivered",
         "cancelled": "Cancelled"
+      },
+      "title": "Orders",
+      "subtitle": {
+        "admin": "All orders of the organization and their statuses.",
+        "manager": "All orders of the organization and their statuses.",
+        "employee": "Your orders and their statuses."
+      },
+      "caption": "Orders list",
+      "add": "Create order",
+      "columns": {
+        "number": "Order",
+        "total": "Amount",
+        "status": "Status",
+        "dueDate": "Due",
+        "owner": "Owner",
+        "quote": "Quote"
+      },
+      "filters": {
+        "status": "Status",
+        "all": "All"
+      },
+      "empty": {
+        "title": "No orders",
+        "filtered": "No orders match the filter",
+        "text": "Create the first order or use an accepted quote."
+      },
+      "form": {
+        "createTitle": "New order",
+        "createDesc": "Choose a customer and products. Stock is checked.",
+        "editTitle": "Edit order",
+        "editDesc": "Update the status and due date.",
+        "customer": "Customer",
+        "customerPlaceholder": "Select a customer",
+        "status": "Status",
+        "dueDate": "Due date",
+        "total": "Total",
+        "submitCreate": "Create order",
+        "submitEdit": "Save"
+      },
+      "toast": {
+        "created": "Order created",
+        "updated": "Order saved",
+        "deleted": "Order deleted"
+      },
+      "confirm": {
+        "deleteTitle": "Delete order",
+        "deleteText": "Delete {name}?"
+      }
+    },
+    "documents": {
+      "items": "Items",
+      "product": "Item {n}: product",
+      "productPlaceholder": "Select a product",
+      "qty": "Item {n}: quantity",
+      "removeAria": "Remove item {n}",
+      "remove": "Remove",
+      "unitPrice": "Price: {price}. In stock: {stock}",
+      "addItem": "Add item",
+      "columns": {
+        "product": "Product",
+        "qty": "Qty",
+        "price": "Price",
+        "sum": "Amount"
+      },
+      "discount": "Discount: {value}%",
+      "total": "Total"
+    },
+    "catalog": {
+      "title": "Product catalog",
+      "subtitle": {
+        "admin": "Products, prices and stock of the organization. Sample data.",
+        "manager": "Products, prices and stock of the organization. Sample data.",
+        "employee": "Products and prices (read-only). Sample data."
+      },
+      "caption": "Products list",
+      "add": "Add product",
+      "columns": {
+        "name": "Product",
+        "category": "Category",
+        "price": "Price",
+        "stock": "Stock",
+        "status": "Status"
+      },
+      "unit": {
+        "pcs": "pcs",
+        "kg": "kg",
+        "m": "m",
+        "l": "l",
+        "box": "box"
+      },
+      "lowStock": "Low stock",
+      "state": {
+        "active": "On sale",
+        "inactive": "Not on sale"
+      },
+      "filters": {
+        "category": "Category",
+        "state": "Status",
+        "all": "All"
+      },
+      "empty": {
+        "title": "No products",
+        "filtered": "No products match the filters",
+        "text": "Add your first product.",
+        "textReadonly": "An admin or manager fills in the catalog."
+      },
+      "form": {
+        "name": "Name",
+        "sku": "SKU",
+        "skuHint": "Latin letters, digits, - and _",
+        "category": "Category",
+        "unit": "Unit",
+        "price": "Price (UZS)",
+        "stock": "Stock",
+        "active": "On sale (selectable in quotes and orders)",
+        "createTitle": "New product",
+        "createDesc": "Fill in the product card.",
+        "editTitle": "Edit product",
+        "editDesc": "A price change does not affect existing documents.",
+        "submitCreate": "Add",
+        "submitEdit": "Save"
+      },
+      "toast": {
+        "created": "Product added",
+        "updated": "Product saved",
+        "deleted": "Product deleted"
+      },
+      "confirm": {
+        "deleteTitle": "Delete product",
+        "deleteText": "Delete “{name}”? A product used in a quote or order cannot be deleted."
+      }
+    },
+    "quotes": {
+      "title": "Quotes",
+      "subtitle": {
+        "admin": "Quotes sent to customers. Accepted quotes become orders.",
+        "manager": "Quotes sent to customers. Accepted quotes become orders.",
+        "employee": "Your quotes. Accepted quotes become orders."
+      },
+      "caption": "Quotes list",
+      "add": "Create quote",
+      "columns": {
+        "number": "Quote",
+        "total": "Amount",
+        "status": "Status",
+        "validUntil": "Valid until",
+        "owner": "Owner",
+        "created": "Created"
+      },
+      "status": {
+        "draft": "Draft",
+        "sent": "Sent",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
+      },
+      "filters": {
+        "status": "Status",
+        "all": "All"
+      },
+      "empty": {
+        "title": "No quotes",
+        "filtered": "No quotes match the filter",
+        "text": "Prepare the first quote for a customer."
+      },
+      "form": {
+        "createTitle": "New quote",
+        "createDesc": "Choose a customer, products and a discount.",
+        "editTitle": "Edit quote",
+        "editDesc": "Existing lines keep their prices; new lines use current prices.",
+        "customer": "Customer",
+        "customerPlaceholder": "Select a customer",
+        "status": "Status",
+        "validUntil": "Valid until",
+        "discount": "Discount (%)",
+        "total": "Total",
+        "submitCreate": "Save quote",
+        "submitEdit": "Save"
+      },
+      "toast": {
+        "created": "Quote created",
+        "updated": "Quote saved",
+        "deleted": "Quote deleted",
+        "orderCreated": "Order created from {number}"
+      },
+      "createOrder": "Create order",
+      "orderHint": "Orders can only be created from accepted quotes.",
+      "confirm": {
+        "deleteTitle": "Delete quote",
+        "deleteText": "Delete {name}?"
       }
     }
   }

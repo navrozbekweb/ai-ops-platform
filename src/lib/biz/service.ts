@@ -497,6 +497,12 @@ export function removeEntity(actor: Actor, entity: EntityKey, id: string): Resul
     if (used) return fail("hasRecords");
     d.interactions = d.interactions.filter((i) => i.customerId !== id);
   }
+  if (
+    entity === "products" &&
+    (d.quotes.some((q) => q.items.some((i) => i.productId === id)) ||
+      d.orders.some((o) => o.items.some((i) => i.productId === id)))
+  )
+    return fail("inUse");
   if (entity === "suppliers" && d.purchases.some((p) => p.supplierId === id))
     return fail("inUse");
   if (entity === "workshops" && d.production.some((p) => p.workshopId === id))

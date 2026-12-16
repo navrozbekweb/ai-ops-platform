@@ -994,6 +994,195 @@
         "shipped": "Jo'natilgan",
         "delivered": "Yetkazilgan",
         "cancelled": "Bekor qilingan"
+      },
+      "title": "Buyurtmalar",
+      "subtitle": {
+        "admin": "Tashkilotdagi barcha buyurtmalar va ularning holati.",
+        "manager": "Tashkilotdagi barcha buyurtmalar va ularning holati.",
+        "employee": "Sizning buyurtmalaringiz va ularning holati."
+      },
+      "caption": "Buyurtmalar ro'yxati",
+      "add": "Buyurtma yaratish",
+      "columns": {
+        "number": "Buyurtma",
+        "total": "Summa",
+        "status": "Holat",
+        "dueDate": "Muddat",
+        "owner": "Mas'ul",
+        "quote": "Taklif"
+      },
+      "filters": {
+        "status": "Holat",
+        "all": "Hammasi"
+      },
+      "empty": {
+        "title": "Buyurtmalar yo'q",
+        "filtered": "Filtrga mos buyurtma topilmadi",
+        "text": "Birinchi buyurtmani yarating yoki qabul qilingan taklifdan oling."
+      },
+      "form": {
+        "createTitle": "Yangi buyurtma",
+        "createDesc": "Mijoz va mahsulotlarni tanlang. Ombor qoldig'i tekshiriladi.",
+        "editTitle": "Buyurtmani tahrirlash",
+        "editDesc": "Holat va muddatni yangilang.",
+        "customer": "Mijoz",
+        "customerPlaceholder": "Mijozni tanlang",
+        "status": "Holat",
+        "dueDate": "Yetkazish muddati",
+        "total": "Jami",
+        "submitCreate": "Buyurtmani yaratish",
+        "submitEdit": "Saqlash"
+      },
+      "toast": {
+        "created": "Buyurtma yaratildi",
+        "updated": "Buyurtma saqlandi",
+        "deleted": "Buyurtma o'chirildi"
+      },
+      "confirm": {
+        "deleteTitle": "Buyurtmani o'chirish",
+        "deleteText": "{name} o'chirilsin?"
+      }
+    },
+    "documents": {
+      "items": "Qatorlar",
+      "product": "{n}-qator: mahsulot",
+      "productPlaceholder": "Mahsulotni tanlang",
+      "qty": "{n}-qator: miqdor",
+      "removeAria": "{n}-qatorni olib tashlash",
+      "remove": "Olib tashlash",
+      "unitPrice": "Narxi: {price}. Ombordagi qoldiq: {stock}",
+      "addItem": "Qator qo'shish",
+      "columns": {
+        "product": "Mahsulot",
+        "qty": "Miqdor",
+        "price": "Narxi",
+        "sum": "Summa"
+      },
+      "discount": "Chegirma: {value}%",
+      "total": "Jami"
+    },
+    "catalog": {
+      "title": "Mahsulot katalogi",
+      "subtitle": {
+        "admin": "Tashkilot mahsulotlari, narxlari va ombor qoldig'i. Namuna ma'lumotlar.",
+        "manager": "Tashkilot mahsulotlari, narxlari va ombor qoldig'i. Namuna ma'lumotlar.",
+        "employee": "Mahsulotlar va narxlar (faqat ko'rish). Namuna ma'lumotlar."
+      },
+      "caption": "Mahsulotlar ro'yxati",
+      "add": "Mahsulot qo'shish",
+      "columns": {
+        "name": "Mahsulot",
+        "category": "Toifa",
+        "price": "Narxi",
+        "stock": "Qoldiq",
+        "status": "Holat"
+      },
+      "unit": {
+        "pcs": "dona",
+        "kg": "kg",
+        "m": "m",
+        "l": "l",
+        "box": "quti"
+      },
+      "lowStock": "Kam qolgan",
+      "state": {
+        "active": "Sotuvda",
+        "inactive": "Sotuvda emas"
+      },
+      "filters": {
+        "category": "Toifa",
+        "state": "Holat",
+        "all": "Hammasi"
+      },
+      "empty": {
+        "title": "Mahsulotlar yo'q",
+        "filtered": "Filtrga mos mahsulot topilmadi",
+        "text": "Birinchi mahsulotni qo'shing.",
+        "textReadonly": "Katalogni administrator yoki menejer to'ldiradi."
+      },
+      "form": {
+        "name": "Nomi",
+        "sku": "Artikul (SKU)",
+        "skuHint": "Lotin harflari, raqamlar, - va _",
+        "category": "Toifa",
+        "unit": "O'lchov birligi",
+        "price": "Narxi (so'm)",
+        "stock": "Ombordagi qoldiq",
+        "active": "Sotuvda (takliflar va buyurtmalarda tanlanadi)",
+        "createTitle": "Yangi mahsulot",
+        "createDesc": "Mahsulot kartochkasini to'ldiring.",
+        "editTitle": "Mahsulotni tahrirlash",
+        "editDesc": "Narx o'zgarishi mavjud hujjatlarga ta'sir qilmaydi.",
+        "submitCreate": "Qo'shish",
+        "submitEdit": "Saqlash"
+      },
+      "toast": {
+        "created": "Mahsulot qo'shildi",
+        "updated": "Mahsulot saqlandi",
+        "deleted": "Mahsulot o'chirildi"
+      },
+      "confirm": {
+        "deleteTitle": "Mahsulotni o'chirish",
+        "deleteText": "«{name}» o'chirilsin? Taklif yoki buyurtmada ishlatilgan mahsulotni o'chirib bo'lmaydi."
+      }
+    },
+    "quotes": {
+      "title": "Tijoriy takliflar",
+      "subtitle": {
+        "admin": "Mijozlarga yuborilgan takliflar. Qabul qilingan taklifdan buyurtma yaratiladi.",
+        "manager": "Mijozlarga yuborilgan takliflar. Qabul qilingan taklifdan buyurtma yaratiladi.",
+        "employee": "Sizning takliflaringiz. Qabul qilingan taklifdan buyurtma yaratiladi."
+      },
+      "caption": "Tijoriy takliflar ro'yxati",
+      "add": "Taklif yaratish",
+      "columns": {
+        "number": "Taklif",
+        "total": "Summa",
+        "status": "Holat",
+        "validUntil": "Amal qiladi",
+        "owner": "Mas'ul",
+        "created": "Yaratilgan"
+      },
+      "status": {
+        "draft": "Qoralama",
+        "sent": "Yuborilgan",
+        "accepted": "Qabul qilingan",
+        "rejected": "Rad etilgan"
+      },
+      "filters": {
+        "status": "Holat",
+        "all": "Hammasi"
+      },
+      "empty": {
+        "title": "Takliflar yo'q",
+        "filtered": "Filtrga mos taklif topilmadi",
+        "text": "Mijozga birinchi tijoriy taklifni tayyorlang."
+      },
+      "form": {
+        "createTitle": "Yangi tijoriy taklif",
+        "createDesc": "Mijoz, mahsulotlar va chegirmani kiriting.",
+        "editTitle": "Taklifni tahrirlash",
+        "editDesc": "Mavjud qatorlar narxi o'zgarmaydi, yangi qatorlar joriy narxda olinadi.",
+        "customer": "Mijoz",
+        "customerPlaceholder": "Mijozni tanlang",
+        "status": "Holat",
+        "validUntil": "Amal qilish muddati",
+        "discount": "Chegirma (%)",
+        "total": "Jami",
+        "submitCreate": "Taklifni saqlash",
+        "submitEdit": "Saqlash"
+      },
+      "toast": {
+        "created": "Taklif yaratildi",
+        "updated": "Taklif saqlandi",
+        "deleted": "Taklif o'chirildi",
+        "orderCreated": "{number} asosida buyurtma yaratildi"
+      },
+      "createOrder": "Buyurtma yaratish",
+      "orderHint": "Buyurtma faqat qabul qilingan takliflardan yaratiladi.",
+      "confirm": {
+        "deleteTitle": "Taklifni o'chirish",
+        "deleteText": "{name} o'chirilsin?"
       }
     }
   }
