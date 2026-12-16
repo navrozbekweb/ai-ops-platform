@@ -1184,6 +1184,147 @@
         "deleteTitle": "Taklifni o'chirish",
         "deleteText": "{name} o'chirilsin?"
       }
+    },
+    "suppliers": {
+      "title": "Yetkazib beruvchilar",
+      "subtitle": "Xom ashyo va xizmat yetkazib beruvchilar. Namuna ma'lumotlar.",
+      "caption": "Yetkazib beruvchilar ro'yxati",
+      "add": "Yetkazib beruvchi qo'shish",
+      "columns": {
+        "name": "Kompaniya",
+        "contact": "Aloqa",
+        "rating": "Reyting",
+        "requests": "So'rovlar",
+        "status": "Holat"
+      },
+      "status": {
+        "active": "Faol",
+        "inactive": "Nofaol"
+      },
+      "ratingAria": "Reyting: {value} / 5",
+      "filters": {
+        "status": "Holat",
+        "category": "Toifa",
+        "all": "Hammasi"
+      },
+      "empty": {
+        "title": "Yetkazib beruvchilar yo'q",
+        "filtered": "Filtrga mos yetkazib beruvchi topilmadi",
+        "text": "Birinchi yetkazib beruvchini qo'shing."
+      },
+      "form": {
+        "name": "Kompaniya nomi",
+        "contactPerson": "Mas'ul shaxs",
+        "category": "Toifa",
+        "phone": "Telefon",
+        "phoneHint": "Masalan: +998 90 123 45 67",
+        "email": "Email",
+        "rating": "Reyting (1-5)",
+        "status": "Holat",
+        "createTitle": "Yangi yetkazib beruvchi",
+        "createDesc": "Kompaniya ma'lumotlarini kiriting.",
+        "editTitle": "Yetkazib beruvchini tahrirlash",
+        "editDesc": "Ma'lumotlar xarid so'rovlarida ham yangilanadi.",
+        "submitCreate": "Qo'shish",
+        "submitEdit": "Saqlash"
+      },
+      "toast": {
+        "created": "Yetkazib beruvchi qo'shildi",
+        "updated": "Yetkazib beruvchi saqlandi",
+        "deleted": "Yetkazib beruvchi o'chirildi"
+      },
+      "confirm": {
+        "deleteTitle": "Yetkazib beruvchini o'chirish",
+        "deleteText": "«{name}» o'chirilsin? Xarid so'rovi bor yetkazib beruvchini o'chirib bo'lmaydi."
+      }
+    },
+    "purchases": {
+      "title": "Xarid so'rovlari",
+      "subtitle": {
+        "admin": "So'rovlarni tasdiqlang, buyurtma bering va qabul qiling. Namuna ma'lumotlar.",
+        "manager": "So'rov tayyorlang va tasdiqlashga yuboring. Tasdiqlashni administrator bajaradi."
+      },
+      "stats": {
+        "pending": "Tasdiqlash kutilmoqda",
+        "inProgress": "Jarayonda",
+        "received": "Qabul qilingan",
+        "rejected": "Rad etilgan"
+      },
+      "caption": "Xarid so'rovlari ro'yxati",
+      "add": "So'rov yaratish",
+      "columns": {
+        "request": "So'rov",
+        "quantity": "Miqdor",
+        "cost": "Taxminiy narx",
+        "neededBy": "Kerak muddati",
+        "requester": "Muallif",
+        "status": "Holat"
+      },
+      "status": {
+        "draft": "Qoralama",
+        "pending": "Tasdiqlash kutilmoqda",
+        "approved": "Tasdiqlangan",
+        "ordered": "Buyurtma berilgan",
+        "received": "Qabul qilingan",
+        "rejected": "Rad etilgan"
+      },
+      "unit": {
+        "pcs": "dona",
+        "kg": "kg",
+        "m": "m",
+        "l": "l",
+        "box": "quti"
+      },
+      "steps": {
+        "approved": "Tasdiqlash",
+        "rejected": "Rad etish",
+        "ordered": "Buyurtma berish",
+        "received": "Qabul qilish"
+      },
+      "stepAria": "{step}: {name}",
+      "toast": {
+        "created": "So'rov yaratildi",
+        "updated": "So'rov saqlandi",
+        "deleted": "So'rov o'chirildi",
+        "moved": {
+          "approved": "{number} tasdiqlandi",
+          "rejected": "{number} rad etildi",
+          "ordered": "{number} bo'yicha buyurtma berildi",
+          "received": "{number} qabul qilindi"
+        }
+      },
+      "filters": {
+        "status": "Holat",
+        "supplier": "Yetkazib beruvchi",
+        "all": "Hammasi"
+      },
+      "empty": {
+        "title": "Xarid so'rovlari yo'q",
+        "filtered": "Filtrga mos so'rov topilmadi",
+        "text": "Birinchi xarid so'rovini yarating."
+      },
+      "form": {
+        "title": "Nima xarid qilinadi",
+        "supplier": "Yetkazib beruvchi",
+        "supplierPlaceholder": "Yetkazib beruvchini tanlang",
+        "status": "Holat",
+        "statusHint": "Tasdiqlashni administrator bajaradi.",
+        "quantity": "Miqdor",
+        "unit": "O'lchov birligi",
+        "estimatedCost": "Taxminiy narx (so'm)",
+        "neededBy": "Kerak muddati",
+        "note": "Izoh",
+        "createTitle": "Yangi xarid so'rovi",
+        "createDesc": "Nima, qancha va qachongacha kerakligini kiriting.",
+        "editTitle": "So'rovni tahrirlash",
+        "editDesc": "Rahbar faqat qoralama va kutilayotgan so'rovlarni tahrirlaydi.",
+        "submitCreate": "Yaratish",
+        "submitEdit": "Saqlash"
+      },
+      "confirm": {
+        "deleteTitle": "So'rovni o'chirish",
+        "deleteText": "{name} o'chirilsin?"
+      }
     }
   }
 }

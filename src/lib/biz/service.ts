@@ -503,6 +503,14 @@ export function removeEntity(actor: Actor, entity: EntityKey, id: string): Resul
       d.orders.some((o) => o.items.some((i) => i.productId === id)))
   )
     return fail("inUse");
+  if (
+    entity === "purchases" &&
+    actor.role !== "admin" &&
+    !MANAGER_PURCHASE_STATUSES.includes(
+      (row as unknown as { status: PurchaseStatus }).status,
+    )
+  )
+    return fail("forbidden");
   if (entity === "suppliers" && d.purchases.some((p) => p.supplierId === id))
     return fail("inUse");
   if (entity === "workshops" && d.production.some((p) => p.workshopId === id))

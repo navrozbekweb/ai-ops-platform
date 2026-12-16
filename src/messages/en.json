@@ -1184,6 +1184,147 @@
         "deleteTitle": "Delete quote",
         "deleteText": "Delete {name}?"
       }
+    },
+    "suppliers": {
+      "title": "Suppliers",
+      "subtitle": "Raw material and service suppliers. Sample data.",
+      "caption": "Suppliers list",
+      "add": "Add supplier",
+      "columns": {
+        "name": "Company",
+        "contact": "Contact",
+        "rating": "Rating",
+        "requests": "Requests",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "ratingAria": "Rating: {value} of 5",
+      "filters": {
+        "status": "Status",
+        "category": "Category",
+        "all": "All"
+      },
+      "empty": {
+        "title": "No suppliers",
+        "filtered": "No suppliers match the filters",
+        "text": "Add your first supplier."
+      },
+      "form": {
+        "name": "Company name",
+        "contactPerson": "Contact person",
+        "category": "Category",
+        "phone": "Phone",
+        "phoneHint": "For example: +998 90 123 45 67",
+        "email": "Email",
+        "rating": "Rating (1-5)",
+        "status": "Status",
+        "createTitle": "New supplier",
+        "createDesc": "Enter the company details.",
+        "editTitle": "Edit supplier",
+        "editDesc": "Changes also apply to purchase requests.",
+        "submitCreate": "Add",
+        "submitEdit": "Save"
+      },
+      "toast": {
+        "created": "Supplier added",
+        "updated": "Supplier saved",
+        "deleted": "Supplier deleted"
+      },
+      "confirm": {
+        "deleteTitle": "Delete supplier",
+        "deleteText": "Delete “{name}”? A supplier with purchase requests cannot be deleted."
+      }
+    },
+    "purchases": {
+      "title": "Purchase requests",
+      "subtitle": {
+        "admin": "Approve requests, place orders and receive deliveries. Sample data.",
+        "manager": "Prepare a request and submit it for approval. An admin approves it."
+      },
+      "stats": {
+        "pending": "Awaiting approval",
+        "inProgress": "In progress",
+        "received": "Received",
+        "rejected": "Rejected"
+      },
+      "caption": "Purchase requests list",
+      "add": "Create request",
+      "columns": {
+        "request": "Request",
+        "quantity": "Quantity",
+        "cost": "Estimated cost",
+        "neededBy": "Needed by",
+        "requester": "Requester",
+        "status": "Status"
+      },
+      "status": {
+        "draft": "Draft",
+        "pending": "Pending approval",
+        "approved": "Approved",
+        "ordered": "Ordered",
+        "received": "Received",
+        "rejected": "Rejected"
+      },
+      "unit": {
+        "pcs": "pcs",
+        "kg": "kg",
+        "m": "m",
+        "l": "l",
+        "box": "box"
+      },
+      "steps": {
+        "approved": "Approve",
+        "rejected": "Reject",
+        "ordered": "Place order",
+        "received": "Receive"
+      },
+      "stepAria": "{step}: {name}",
+      "toast": {
+        "created": "Request created",
+        "updated": "Request saved",
+        "deleted": "Request deleted",
+        "moved": {
+          "approved": "{number} approved",
+          "rejected": "{number} rejected",
+          "ordered": "Order placed for {number}",
+          "received": "{number} received"
+        }
+      },
+      "filters": {
+        "status": "Status",
+        "supplier": "Supplier",
+        "all": "All"
+      },
+      "empty": {
+        "title": "No purchase requests",
+        "filtered": "No requests match the filters",
+        "text": "Create the first purchase request."
+      },
+      "form": {
+        "title": "What to buy",
+        "supplier": "Supplier",
+        "supplierPlaceholder": "Select a supplier",
+        "status": "Status",
+        "statusHint": "An admin handles approval.",
+        "quantity": "Quantity",
+        "unit": "Unit",
+        "estimatedCost": "Estimated cost (UZS)",
+        "neededBy": "Needed by",
+        "note": "Note",
+        "createTitle": "New purchase request",
+        "createDesc": "Enter what, how much and by when.",
+        "editTitle": "Edit request",
+        "editDesc": "Managers can edit only drafts and pending requests.",
+        "submitCreate": "Create",
+        "submitEdit": "Save"
+      },
+      "confirm": {
+        "deleteTitle": "Delete request",
+        "deleteText": "Delete {name}?"
+      }
     }
   }
 }
