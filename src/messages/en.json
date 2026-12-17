@@ -511,7 +511,7 @@
   },
   "team": {
     "title": "My team",
-    "subtitle": "Employees assigned to you and their workload. Only an admin can add employees.",
+    "subtitle": "Your team members, their work status, deadlines and activity history. Only an admin can add members.",
     "caption": "Team table",
     "columns": {
       "member": "Employee",
@@ -519,13 +519,41 @@
       "open": "Active tasks",
       "review": "In review",
       "done": "Done",
-      "actions": "Actions"
+      "actions": "Actions",
+      "state": "Work status",
+      "overdue": "Overdue",
+      "nextDue": "Next due"
     },
     "assign": "Assign task",
     "assignAria": "Assign task to {name}",
     "empty": {
       "title": "No team members",
       "text": "An admin assigns employees to you."
+    },
+    "work": {
+      "idle": "Available",
+      "active": "Working",
+      "busy": "Busy",
+      "late": "Running late",
+      "inactive": "Inactive"
+    },
+    "stats": {
+      "members": "Active members",
+      "open": "Open tasks",
+      "openHint": "In review: {review}",
+      "overdue": "Overdue tasks",
+      "overdueHint": "Past due and not done",
+      "done": "Completed tasks"
+    },
+    "activityAria": "Activity history: {name}",
+    "activity": {
+      "open": "Activity",
+      "title": "{name}: activity history",
+      "description": "Tasks assigned to the member and their latest changes, newest first.",
+      "listLabel": "Activity list",
+      "empty": "No activity yet.",
+      "due": "Due: {date}",
+      "overdue": "Overdue"
     }
   },
   "approvals": {

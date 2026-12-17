@@ -511,7 +511,7 @@
   },
   "team": {
     "title": "Mening jamoam",
-    "subtitle": "Sizga biriktirilgan xodimlar va ularning yuklamasi. Xodim qo'shish faqat admin huquqida.",
+    "subtitle": "Sizga biriktirilgan xodimlar, ularning ish holati, muddatlari va faoliyat tarixi. Xodim qo'shish faqat admin huquqida.",
     "caption": "Jamoa jadvali",
     "columns": {
       "member": "Xodim",
@@ -519,13 +519,41 @@
       "open": "Faol vazifalar",
       "review": "Tekshiruvda",
       "done": "Bajarilgan",
-      "actions": "Amallar"
+      "actions": "Amallar",
+      "state": "Ish holati",
+      "overdue": "Kechikkan",
+      "nextDue": "Eng yaqin muddat"
     },
     "assign": "Vazifa tayinlash",
     "assignAria": "Vazifa tayinlash: {name}",
     "empty": {
       "title": "Jamoada xodimlar yo'q",
       "text": "Xodimlarni admin sizga biriktiradi."
+    },
+    "work": {
+      "idle": "Bo'sh",
+      "active": "Ishlamoqda",
+      "busy": "Band",
+      "late": "Kechikish bor",
+      "inactive": "Faol emas"
+    },
+    "stats": {
+      "members": "Faol xodimlar",
+      "open": "Ochiq vazifalar",
+      "openHint": "Shundan tekshiruvda: {review}",
+      "overdue": "Kechikkan vazifalar",
+      "overdueHint": "Muddati o'tib, bajarilmagan",
+      "done": "Bajarilgan vazifalar"
+    },
+    "activityAria": "Faoliyat tarixi: {name}",
+    "activity": {
+      "open": "Faoliyat",
+      "title": "{name}: faoliyat tarixi",
+      "description": "Xodimga tayinlangan vazifalar va ularning oxirgi o'zgarishlari, eng yangisi birinchi.",
+      "listLabel": "Faoliyat ro'yxati",
+      "empty": "Hozircha faoliyat yo'q.",
+      "due": "Muddat: {date}",
+      "overdue": "Kechikkan"
     }
   },
   "approvals": {
