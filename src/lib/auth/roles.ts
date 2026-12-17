@@ -14,6 +14,15 @@ export const SECTIONS = [
   "team",
   "tasks",
   "approvals",
+  "customers",
+  "pipeline",
+  "sales",
+  "catalog",
+  "quotes",
+  "orders",
+  "suppliers",
+  "purchases",
+  "production",
   "documents",
   "ai",
   "command-center",
@@ -24,7 +33,13 @@ export const SECTIONS = [
 ] as const;
 export type Section = (typeof SECTIONS)[number];
 
-export const NAV_GROUP_IDS = ["overview", "work", "administration"] as const;
+export const NAV_GROUP_IDS = [
+  "overview",
+  "sales",
+  "operations",
+  "work",
+  "administration",
+] as const;
 export type NavGroupId = (typeof NAV_GROUP_IDS)[number];
 export type NavGroup = { id: NavGroupId; items: readonly Section[] };
 
@@ -35,11 +50,21 @@ export type NavGroup = { id: NavGroupId; items: readonly Section[] };
 export const NAV_GROUPS_BY_ROLE: Record<Role, readonly NavGroup[]> = {
   admin: [
     { id: "overview", items: ["dashboard", "analytics"] },
+    {
+      id: "sales",
+      items: ["customers", "pipeline", "sales", "catalog", "quotes", "orders"],
+    },
+    { id: "operations", items: ["suppliers", "purchases", "production"] },
     { id: "work", items: ["tasks", "documents", "ai", "command-center", "ai-tasks"] },
     { id: "administration", items: ["users", "roles", "audit", "settings"] },
   ],
   manager: [
     { id: "overview", items: ["dashboard", "analytics"] },
+    {
+      id: "sales",
+      items: ["customers", "pipeline", "sales", "catalog", "quotes", "orders"],
+    },
+    { id: "operations", items: ["suppliers", "purchases", "production"] },
     {
       id: "work",
       items: [
@@ -55,6 +80,7 @@ export const NAV_GROUPS_BY_ROLE: Record<Role, readonly NavGroup[]> = {
   ],
   employee: [
     { id: "overview", items: ["dashboard"] },
+    { id: "sales", items: ["customers", "pipeline", "catalog", "quotes", "orders"] },
     { id: "work", items: ["tasks", "documents", "ai", "command-center"] },
   ],
 };

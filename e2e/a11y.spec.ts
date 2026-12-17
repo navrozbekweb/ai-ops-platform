@@ -38,6 +38,7 @@ test.describe("qulaylik (axe, WCAG 2.2 AA)", () => {
         context,
         baseURL,
       }) => {
+        test.setTimeout(150_000); // barcha bo'limlar bo'ylab chiqiladi: bo'limlar ko'paygan sari vaqt kerak
         await context.addCookies([{ name: "aiops_theme", value: theme, url: baseURL! }]);
         await loginAs(page, role);
         const sections = [...new Set([...navItemsFor(role), "profile"])];
@@ -58,6 +59,7 @@ test.describe("qulaylik (axe, WCAG 2.2 AA)", () => {
         context,
         baseURL,
       }) => {
+        test.setTimeout(150_000); // barcha bo'limlar bo'ylab chiqiladi: bo'limlar ko'paygan sari vaqt kerak
         await context.addCookies([{ name: "aiops_theme", value: theme, url: baseURL! }]);
         for (const path of ["login", "forgot-password"]) {
           await page.goto(`/${locale}/${path}`);

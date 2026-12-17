@@ -311,6 +311,8 @@ test.describe("tahlil, audit, sozlamalar, rollar", () => {
   }) => {
     await loginAs(page, "admin");
     await page.goto("/uz/settings");
+    // Forma gidratsiyadan oldin to'ldirilsa, qiymat eski defaultValue bilan qo'shilib ketadi.
+    await page.waitForLoadState("networkidle");
     const company = page.getByLabel("Kompaniya nomi");
     await company.fill("E2E Kompaniya");
     await page.getByRole("button", { name: "Saqlash" }).click();
@@ -337,7 +339,7 @@ test.describe("tahlil, audit, sozlamalar, rollar", () => {
       "Rollar va huquqlar",
     );
     const table = page.getByRole("table", { name: "Rollar va bo'limlar matritsasi" });
-    await expect(table.getByRole("row")).toHaveCount(15); // sarlavha + 14 bo'lim
+    await expect(table.getByRole("row")).toHaveCount(24); // sarlavha + 23 bo'lim
     const row = table.getByRole("row", { name: /^Audit jurnali/ });
     await expect(row.getByRole("img", { name: "Ruxsat bor" })).toHaveCount(1);
     await expect(row.getByRole("img", { name: "Ruxsat yo'q" })).toHaveCount(2);

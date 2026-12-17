@@ -34,7 +34,16 @@
     "ai-tasks": "AI tasks",
     "audit": "Audit log",
     "settings": "System settings",
-    "profile": "Profile"
+    "profile": "Profile",
+    "customers": "Customers (CRM)",
+    "pipeline": "Lead pipeline",
+    "sales": "Sales statistics",
+    "catalog": "Product catalog",
+    "quotes": "Quotes",
+    "orders": "Orders",
+    "suppliers": "Suppliers",
+    "purchases": "Purchase requests",
+    "production": "Production"
   },
   "auth": {
     "login": {
@@ -143,7 +152,9 @@
   "navGroups": {
     "overview": "Overview",
     "work": "Work",
-    "administration": "Administration"
+    "administration": "Administration",
+    "sales": "Sales",
+    "operations": "Operations"
   },
   "shell": {
     "skip": "Skip to main content",
@@ -273,7 +284,30 @@
       "messageTooLong": "Question is too long (up to 500 characters)",
       "fileEmpty": "The file is empty",
       "fileTooLarge": "The file is too large (up to {size})",
-      "fileType": "This file type is not accepted"
+      "fileType": "This file type is not accepted",
+      "dateInvalid": "Enter a valid date",
+      "amountInvalid": "Enter a valid amount (0 or more)",
+      "qtyInvalid": "Enter a valid quantity (whole number)",
+      "phoneInvalid": "Invalid phone number",
+      "textTooLong": "Text is too long",
+      "typeRequired": "Select a type",
+      "statusRequired": "Select a status",
+      "sourceRequired": "Select a source",
+      "stageRequired": "Select a stage",
+      "customerRequired": "Select a customer",
+      "kindRequired": "Select a contact type",
+      "summaryRequired": "Write a summary (at least 3 characters)",
+      "skuRequired": "Enter a SKU (at least 2 characters)",
+      "skuInvalid": "SKU may contain letters, digits, dots and hyphens only",
+      "unitRequired": "Select a unit",
+      "productRequired": "Select a product",
+      "itemsRequired": "Add at least one product",
+      "itemsTooMany": "Too many items",
+      "discountInvalid": "Discount must be between 0 and 100",
+      "ratingInvalid": "Rating must be between 1 and 5",
+      "supplierRequired": "Select a supplier",
+      "loadInvalid": "Load must be between 0 and 100",
+      "workshopRequired": "Select a workshop"
     }
   },
   "apiErrors": {
@@ -305,12 +339,19 @@
     "noOrganization": "You are not a member of any organization.",
     "nameTaken": "This name is already taken.",
     "alreadyMember": "The user is already in this organization.",
-    "inUse": "Active members are assigned to this department.",
+    "inUse": "This record is in use and cannot be deleted.",
     "invalidBranch": "The branch is not valid.",
     "invalidDepartment": "The department is not valid.",
     "nameRequired": "Enter a name.",
     "passwordWeak": "Password needs at least 8 characters with upper- and lower-case letters and a digit.",
-    "unavailable": "The server is not responding right now. Please try again shortly."
+    "unavailable": "The server is not responding right now. Please try again shortly.",
+    "invalidReference": "The selected related record was not found.",
+    "skuTaken": "This SKU already exists.",
+    "quoteNotAccepted": "An order can only be created from an accepted quote.",
+    "insufficientStock": "Not enough stock available.",
+    "productInactive": "An inactive product cannot be added.",
+    "hasRecords": "This record has related leads, quotes or orders. Delete them first.",
+    "producedTooMuch": "Produced cannot exceed the plan, and defects cannot exceed produced."
   },
   "users": {
     "title": "Users",
@@ -470,7 +511,7 @@
   },
   "team": {
     "title": "My team",
-    "subtitle": "Employees assigned to you and their workload. Only an admin can add employees.",
+    "subtitle": "Your team members, their work status, deadlines and activity history. Only an admin can add members.",
     "caption": "Team table",
     "columns": {
       "member": "Employee",
@@ -478,13 +519,41 @@
       "open": "Active tasks",
       "review": "In review",
       "done": "Done",
-      "actions": "Actions"
+      "actions": "Actions",
+      "state": "Work status",
+      "overdue": "Overdue",
+      "nextDue": "Next due"
     },
     "assign": "Assign task",
     "assignAria": "Assign task to {name}",
     "empty": {
       "title": "No team members",
       "text": "An admin assigns employees to you."
+    },
+    "work": {
+      "idle": "Available",
+      "active": "Working",
+      "busy": "Busy",
+      "late": "Running late",
+      "inactive": "Inactive"
+    },
+    "stats": {
+      "members": "Active members",
+      "open": "Open tasks",
+      "openHint": "In review: {review}",
+      "overdue": "Overdue tasks",
+      "overdueHint": "Past due and not done",
+      "done": "Completed tasks"
+    },
+    "activityAria": "Activity history: {name}",
+    "activity": {
+      "open": "Activity",
+      "title": "{name}: activity history",
+      "description": "Tasks assigned to the member and their latest changes, newest first.",
+      "listLabel": "Activity list",
+      "empty": "No activity yet.",
+      "due": "Due: {date}",
+      "overdue": "Overdue"
     }
   },
   "approvals": {
@@ -734,6 +803,678 @@
   "commandCenter": {
     "reply": {
       "attached": "{count} file(s) attached: {names}. In sample mode the file content is not read; with the real AI connected, text files (TXT, CSV) are read."
+    }
+  },
+  "biz": {
+    "common": {
+      "currency": "UZS",
+      "edit": "Edit",
+      "delete": "Delete",
+      "actions": "Actions",
+      "aria": "{action}: {name}",
+      "all": "All",
+      "none": "None",
+      "open": "Open"
+    },
+    "customers": {
+      "title": "Customers (CRM)",
+      "subtitle": {
+        "admin": "All customers of the organization. Sample data.",
+        "manager": "All customers of the organization. Sample data.",
+        "employee": "Customers you are responsible for. Sample data."
+      },
+      "caption": "Customers list",
+      "add": "Add customer",
+      "columns": {
+        "name": "Customer",
+        "contact": "Contact",
+        "city": "City",
+        "status": "Status",
+        "owner": "Owner",
+        "created": "Added"
+      },
+      "filters": {
+        "status": "Status",
+        "source": "Source",
+        "type": "Type",
+        "all": "All"
+      },
+      "status": {
+        "prospect": "Prospect",
+        "active": "Active",
+        "vip": "VIP",
+        "inactive": "Inactive"
+      },
+      "source": {
+        "web": "Website",
+        "referral": "Referral",
+        "ads": "Advertising",
+        "cold": "Cold call",
+        "event": "Event"
+      },
+      "type": {
+        "company": "Company",
+        "person": "Individual"
+      },
+      "form": {
+        "createTitle": "New customer",
+        "createDesc": "Enter the customer's details.",
+        "editTitle": "Edit customer",
+        "editDesc": "Update the details.",
+        "submitCreate": "Add",
+        "submitEdit": "Save",
+        "name": "Name",
+        "type": "Type",
+        "status": "Status",
+        "contactPerson": "Contact person",
+        "phone": "Phone",
+        "phoneHint": "Example: +998 90 123 45 67",
+        "email": "Email",
+        "city": "City",
+        "source": "Source",
+        "notes": "Notes"
+      },
+      "toast": {
+        "created": "Customer added",
+        "updated": "Customer updated",
+        "deleted": "Customer deleted"
+      },
+      "empty": {
+        "title": "No customers yet",
+        "text": "Add your first customer, then track leads and orders for them.",
+        "filtered": "No customers match the filter"
+      },
+      "confirm": {
+        "deleteTitle": "Delete customer",
+        "deleteText": "Delete “{name}”? Its contact history will be deleted too."
+      },
+      "detail": {
+        "leads": "Leads",
+        "noLeads": "No leads for this customer."
+      },
+      "history": {
+        "title": "Contact history",
+        "kind": "Contact type",
+        "summary": "What was discussed",
+        "placeholder": "For example: price call, asked for a 5% discount.",
+        "add": "Add entry",
+        "added": "Contact entry added",
+        "removed": "Contact entry deleted",
+        "empty": "No contact entries yet.",
+        "remove": "Delete",
+        "removeAria": "Delete contact entry: {summary}",
+        "kinds": {
+          "call": "Call",
+          "meeting": "Meeting",
+          "email": "Email",
+          "note": "Note"
+        }
+      }
+    },
+    "pipeline": {
+      "title": "Lead pipeline",
+      "subtitle": {
+        "admin": "All leads of the organization by stage. Sample data.",
+        "manager": "All leads of the organization by stage. Sample data.",
+        "employee": "Your leads by stage. Sample data."
+      },
+      "board": "Lead stage board",
+      "search": "Search by lead or customer",
+      "owner": "Owner",
+      "add": "Add lead",
+      "emptyColumn": "No leads at this stage.",
+      "stage": {
+        "new": "New",
+        "contacted": "Contacted",
+        "proposal": "Proposal",
+        "negotiation": "Negotiation",
+        "won": "Won",
+        "lost": "Lost"
+      },
+      "stats": {
+        "open": "Open leads",
+        "openAmount": "Pipeline value",
+        "won": "Won amount",
+        "wonCount": "{count} deals",
+        "winRate": "Win rate"
+      },
+      "card": {
+        "close": "Close",
+        "overdue": "Overdue",
+        "reason": "Reason",
+        "moveAria": "Change stage: {title}"
+      },
+      "form": {
+        "createTitle": "New lead",
+        "createDesc": "Enter the potential deal's details.",
+        "editTitle": "Edit lead",
+        "editDesc": "Update the details.",
+        "submitCreate": "Add",
+        "submitEdit": "Save",
+        "title": "Lead title",
+        "customer": "Customer",
+        "customerPlaceholder": "Select a customer",
+        "stage": "Stage",
+        "amount": "Amount (UZS)",
+        "expectedClose": "Expected close date",
+        "lostReason": "Reason lost"
+      },
+      "toast": {
+        "created": "Lead added",
+        "updated": "Lead updated",
+        "deleted": "Lead deleted",
+        "moved": "Lead moved to “{stage}”"
+      },
+      "confirm": {
+        "deleteTitle": "Delete lead",
+        "deleteText": "Delete “{name}”?"
+      }
+    },
+    "sales": {
+      "title": "Sales statistics",
+      "subtitle": {
+        "admin": "Sales figures for the whole organization. Sample data.",
+        "manager": "Sales figures for the whole organization. Sample data.",
+        "employee": "Your sales figures. Sample data."
+      },
+      "stats": {
+        "won": "Won deals amount",
+        "wonHint": "Won: {won}, lost: {lost}",
+        "winRate": "Win rate",
+        "open": "Open pipeline",
+        "openHint": "{count} open leads",
+        "avgDeal": "Average deal"
+      },
+      "unit": {
+        "million": "M",
+        "billion": "B"
+      },
+      "months": {
+        "title": "Won amount by month (last 6 months)"
+      },
+      "funnel": {
+        "title": "Pipeline stages",
+        "count": "{count}"
+      },
+      "top": {
+        "title": "Top customers (won amount)",
+        "deals": "{count} deals"
+      },
+      "orders": {
+        "title": "Orders",
+        "summary": "{count} orders in total, non-cancelled amount: {revenue}"
+      },
+      "owners": {
+        "title": "Manager performance",
+        "name": "Manager",
+        "won": "Won amount",
+        "deals": "Deals",
+        "open": "Open pipeline",
+        "winRate": "Win rate"
+      },
+      "empty": "No data."
+    },
+    "orders": {
+      "status": {
+        "new": "New",
+        "confirmed": "Confirmed",
+        "in_production": "In production",
+        "shipped": "Shipped",
+        "delivered": "Delivered",
+        "cancelled": "Cancelled"
+      },
+      "title": "Orders",
+      "subtitle": {
+        "admin": "All orders of the organization and their statuses.",
+        "manager": "All orders of the organization and their statuses.",
+        "employee": "Your orders and their statuses."
+      },
+      "caption": "Orders list",
+      "add": "Create order",
+      "columns": {
+        "number": "Order",
+        "total": "Amount",
+        "status": "Status",
+        "dueDate": "Due",
+        "owner": "Owner",
+        "quote": "Quote"
+      },
+      "filters": {
+        "status": "Status",
+        "all": "All"
+      },
+      "empty": {
+        "title": "No orders",
+        "filtered": "No orders match the filter",
+        "text": "Create the first order or use an accepted quote."
+      },
+      "form": {
+        "createTitle": "New order",
+        "createDesc": "Choose a customer and products. Stock is checked.",
+        "editTitle": "Edit order",
+        "editDesc": "Update the status and due date.",
+        "customer": "Customer",
+        "customerPlaceholder": "Select a customer",
+        "status": "Status",
+        "dueDate": "Due date",
+        "total": "Total",
+        "submitCreate": "Create order",
+        "submitEdit": "Save"
+      },
+      "toast": {
+        "created": "Order created",
+        "updated": "Order saved",
+        "deleted": "Order deleted"
+      },
+      "confirm": {
+        "deleteTitle": "Delete order",
+        "deleteText": "Delete {name}?"
+      }
+    },
+    "documents": {
+      "items": "Items",
+      "product": "Item {n}: product",
+      "productPlaceholder": "Select a product",
+      "qty": "Item {n}: quantity",
+      "removeAria": "Remove item {n}",
+      "remove": "Remove",
+      "unitPrice": "Price: {price}. In stock: {stock}",
+      "addItem": "Add item",
+      "columns": {
+        "product": "Product",
+        "qty": "Qty",
+        "price": "Price",
+        "sum": "Amount"
+      },
+      "discount": "Discount: {value}%",
+      "total": "Total"
+    },
+    "catalog": {
+      "title": "Product catalog",
+      "subtitle": {
+        "admin": "Products, prices and stock of the organization. Sample data.",
+        "manager": "Products, prices and stock of the organization. Sample data.",
+        "employee": "Products and prices (read-only). Sample data."
+      },
+      "caption": "Products list",
+      "add": "Add product",
+      "columns": {
+        "name": "Product",
+        "category": "Category",
+        "price": "Price",
+        "stock": "Stock",
+        "status": "Status"
+      },
+      "unit": {
+        "pcs": "pcs",
+        "kg": "kg",
+        "m": "m",
+        "l": "l",
+        "box": "box"
+      },
+      "lowStock": "Low stock",
+      "state": {
+        "active": "On sale",
+        "inactive": "Not on sale"
+      },
+      "filters": {
+        "category": "Category",
+        "state": "Status",
+        "all": "All"
+      },
+      "empty": {
+        "title": "No products",
+        "filtered": "No products match the filters",
+        "text": "Add your first product.",
+        "textReadonly": "An admin or manager fills in the catalog."
+      },
+      "form": {
+        "name": "Name",
+        "sku": "SKU",
+        "skuHint": "Latin letters, digits, - and _",
+        "category": "Category",
+        "unit": "Unit",
+        "price": "Price (UZS)",
+        "stock": "Stock",
+        "active": "On sale (selectable in quotes and orders)",
+        "createTitle": "New product",
+        "createDesc": "Fill in the product card.",
+        "editTitle": "Edit product",
+        "editDesc": "A price change does not affect existing documents.",
+        "submitCreate": "Add",
+        "submitEdit": "Save"
+      },
+      "toast": {
+        "created": "Product added",
+        "updated": "Product saved",
+        "deleted": "Product deleted"
+      },
+      "confirm": {
+        "deleteTitle": "Delete product",
+        "deleteText": "Delete “{name}”? A product used in a quote or order cannot be deleted."
+      }
+    },
+    "quotes": {
+      "title": "Quotes",
+      "subtitle": {
+        "admin": "Quotes sent to customers. Accepted quotes become orders.",
+        "manager": "Quotes sent to customers. Accepted quotes become orders.",
+        "employee": "Your quotes. Accepted quotes become orders."
+      },
+      "caption": "Quotes list",
+      "add": "Create quote",
+      "columns": {
+        "number": "Quote",
+        "total": "Amount",
+        "status": "Status",
+        "validUntil": "Valid until",
+        "owner": "Owner",
+        "created": "Created"
+      },
+      "status": {
+        "draft": "Draft",
+        "sent": "Sent",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
+      },
+      "filters": {
+        "status": "Status",
+        "all": "All"
+      },
+      "empty": {
+        "title": "No quotes",
+        "filtered": "No quotes match the filter",
+        "text": "Prepare the first quote for a customer."
+      },
+      "form": {
+        "createTitle": "New quote",
+        "createDesc": "Choose a customer, products and a discount.",
+        "editTitle": "Edit quote",
+        "editDesc": "Existing lines keep their prices; new lines use current prices.",
+        "customer": "Customer",
+        "customerPlaceholder": "Select a customer",
+        "status": "Status",
+        "validUntil": "Valid until",
+        "discount": "Discount (%)",
+        "total": "Total",
+        "submitCreate": "Save quote",
+        "submitEdit": "Save"
+      },
+      "toast": {
+        "created": "Quote created",
+        "updated": "Quote saved",
+        "deleted": "Quote deleted",
+        "orderCreated": "Order created from {number}"
+      },
+      "createOrder": "Create order",
+      "orderHint": "Orders can only be created from accepted quotes.",
+      "confirm": {
+        "deleteTitle": "Delete quote",
+        "deleteText": "Delete {name}?"
+      }
+    },
+    "suppliers": {
+      "title": "Suppliers",
+      "subtitle": "Raw material and service suppliers. Sample data.",
+      "caption": "Suppliers list",
+      "add": "Add supplier",
+      "columns": {
+        "name": "Company",
+        "contact": "Contact",
+        "rating": "Rating",
+        "requests": "Requests",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "ratingAria": "Rating: {value} of 5",
+      "filters": {
+        "status": "Status",
+        "category": "Category",
+        "all": "All"
+      },
+      "empty": {
+        "title": "No suppliers",
+        "filtered": "No suppliers match the filters",
+        "text": "Add your first supplier."
+      },
+      "form": {
+        "name": "Company name",
+        "contactPerson": "Contact person",
+        "category": "Category",
+        "phone": "Phone",
+        "phoneHint": "For example: +998 90 123 45 67",
+        "email": "Email",
+        "rating": "Rating (1-5)",
+        "status": "Status",
+        "createTitle": "New supplier",
+        "createDesc": "Enter the company details.",
+        "editTitle": "Edit supplier",
+        "editDesc": "Changes also apply to purchase requests.",
+        "submitCreate": "Add",
+        "submitEdit": "Save"
+      },
+      "toast": {
+        "created": "Supplier added",
+        "updated": "Supplier saved",
+        "deleted": "Supplier deleted"
+      },
+      "confirm": {
+        "deleteTitle": "Delete supplier",
+        "deleteText": "Delete “{name}”? A supplier with purchase requests cannot be deleted."
+      }
+    },
+    "purchases": {
+      "title": "Purchase requests",
+      "subtitle": {
+        "admin": "Approve requests, place orders and receive deliveries. Sample data.",
+        "manager": "Prepare a request and submit it for approval. An admin approves it."
+      },
+      "stats": {
+        "pending": "Awaiting approval",
+        "inProgress": "In progress",
+        "received": "Received",
+        "rejected": "Rejected"
+      },
+      "caption": "Purchase requests list",
+      "add": "Create request",
+      "columns": {
+        "request": "Request",
+        "quantity": "Quantity",
+        "cost": "Estimated cost",
+        "neededBy": "Needed by",
+        "requester": "Requester",
+        "status": "Status"
+      },
+      "status": {
+        "draft": "Draft",
+        "pending": "Pending approval",
+        "approved": "Approved",
+        "ordered": "Ordered",
+        "received": "Received",
+        "rejected": "Rejected"
+      },
+      "unit": {
+        "pcs": "pcs",
+        "kg": "kg",
+        "m": "m",
+        "l": "l",
+        "box": "box"
+      },
+      "steps": {
+        "approved": "Approve",
+        "rejected": "Reject",
+        "ordered": "Place order",
+        "received": "Receive"
+      },
+      "stepAria": "{step}: {name}",
+      "toast": {
+        "created": "Request created",
+        "updated": "Request saved",
+        "deleted": "Request deleted",
+        "moved": {
+          "approved": "{number} approved",
+          "rejected": "{number} rejected",
+          "ordered": "Order placed for {number}",
+          "received": "{number} received"
+        }
+      },
+      "filters": {
+        "status": "Status",
+        "supplier": "Supplier",
+        "all": "All"
+      },
+      "empty": {
+        "title": "No purchase requests",
+        "filtered": "No requests match the filters",
+        "text": "Create the first purchase request."
+      },
+      "form": {
+        "title": "What to buy",
+        "supplier": "Supplier",
+        "supplierPlaceholder": "Select a supplier",
+        "status": "Status",
+        "statusHint": "An admin handles approval.",
+        "quantity": "Quantity",
+        "unit": "Unit",
+        "estimatedCost": "Estimated cost (UZS)",
+        "neededBy": "Needed by",
+        "note": "Note",
+        "createTitle": "New purchase request",
+        "createDesc": "Enter what, how much and by when.",
+        "editTitle": "Edit request",
+        "editDesc": "Managers can edit only drafts and pending requests.",
+        "submitCreate": "Create",
+        "submitEdit": "Save"
+      },
+      "confirm": {
+        "deleteTitle": "Delete request",
+        "deleteText": "Delete {name}?"
+      }
+    },
+    "production": {
+      "title": "Production",
+      "subtitle": {
+        "admin": "For the director: plan completion, defects, workshop load and order status. Sample data.",
+        "manager": "Production orders and workshop status. Sample data."
+      },
+      "stats": {
+        "completion": "Plan completion",
+        "completionHint": "{produced} / {planned} pcs",
+        "defects": "Defect rate",
+        "defectsHint": "{count} defective pcs",
+        "active": "Active orders",
+        "activeHint": "Queued and in progress. Done: {done}",
+        "late": "Running late",
+        "lateHint": "Delayed or overdue"
+      },
+      "statusPanel": {
+        "title": "Production orders by status",
+        "empty": "No data"
+      },
+      "salesOrders": {
+        "title": "Sales orders by status",
+        "hint": "Shows which stage customer orders are in."
+      },
+      "status": {
+        "queued": "Queued",
+        "in_progress": "In progress",
+        "done": "Done",
+        "delayed": "Delayed"
+      },
+      "workshops": {
+        "title": "Workshops",
+        "avgLoad": "Average load: {value}% (excluding workshops under maintenance)",
+        "noLoad": "No active workshops",
+        "add": "Add workshop",
+        "empty": "No workshops yet.",
+        "head": "Head: {name}",
+        "loadLabel": "Load",
+        "loadAria": "{name} load",
+        "capacity": "Capacity: {value} pcs/day",
+        "active": "{count} active orders",
+        "status": {
+          "running": "Running",
+          "idle": "Idle",
+          "maintenance": "Maintenance"
+        },
+        "form": {
+          "name": "Workshop name",
+          "head": "Head",
+          "capacity": "Daily capacity (pcs)",
+          "load": "Load (%)",
+          "status": "Status",
+          "createTitle": "New workshop",
+          "createDesc": "Enter the workshop details.",
+          "editTitle": "Edit workshop",
+          "editDesc": "The name is also updated in orders.",
+          "submitCreate": "Add",
+          "submitEdit": "Save"
+        },
+        "toast": {
+          "created": "Workshop added",
+          "updated": "Workshop saved",
+          "deleted": "Workshop deleted"
+        },
+        "confirm": {
+          "deleteTitle": "Delete workshop",
+          "deleteText": "Delete “{name}”? A workshop with orders cannot be deleted."
+        }
+      },
+      "orders": {
+        "title": "Production orders",
+        "caption": "Production orders list",
+        "add": "Add order",
+        "overdue": "Overdue",
+        "progressAria": "{name} progress",
+        "columns": {
+          "order": "Product",
+          "workshop": "Workshop",
+          "progress": "Progress",
+          "defects": "Defects",
+          "due": "Due",
+          "status": "Status"
+        },
+        "filters": {
+          "status": "Status",
+          "workshop": "Workshop",
+          "all": "All"
+        },
+        "empty": {
+          "title": "No production orders",
+          "filtered": "No orders match the filters",
+          "text": "Add the first production order."
+        },
+        "form": {
+          "product": "Product",
+          "orderNumber": "Sales order number",
+          "orderNumberHint": "Optional, for example ORD-0003",
+          "workshop": "Workshop",
+          "workshopPlaceholder": "Select a workshop",
+          "quantity": "Planned (pcs)",
+          "produced": "Produced (pcs)",
+          "defects": "Defects (pcs)",
+          "status": "Status",
+          "due": "Due date",
+          "createTitle": "New production order",
+          "createDesc": "Enter the product, workshop and plan.",
+          "editTitle": "Edit order",
+          "editDesc": "Keep produced and defect counts up to date.",
+          "submitCreate": "Add",
+          "submitEdit": "Save"
+        },
+        "toast": {
+          "created": "Order added",
+          "updated": "Order saved",
+          "deleted": "Order deleted"
+        },
+        "confirm": {
+          "deleteTitle": "Delete order",
+          "deleteText": "Delete {name}?"
+        }
+      }
     }
   }
 }
