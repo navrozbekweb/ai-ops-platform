@@ -34,7 +34,16 @@
     "ai-tasks": "AI vazifalar",
     "audit": "Audit jurnali",
     "settings": "Tizim sozlamalari",
-    "profile": "Profil"
+    "profile": "Profil",
+    "customers": "Mijozlar (CRM)",
+    "pipeline": "Lead pipeline",
+    "sales": "Savdo statistikasi",
+    "catalog": "Mahsulot katalogi",
+    "quotes": "Tijoriy takliflar",
+    "orders": "Buyurtmalar",
+    "suppliers": "Yetkazib beruvchilar",
+    "purchases": "Xarid so'rovlari",
+    "production": "Ishlab chiqarish"
   },
   "auth": {
     "login": {
@@ -143,7 +152,9 @@
   "navGroups": {
     "overview": "Umumiy",
     "work": "Ish",
-    "administration": "Ma'muriyat"
+    "administration": "Ma'muriyat",
+    "sales": "Savdo",
+    "operations": "Operatsiyalar"
   },
   "shell": {
     "skip": "Asosiy kontentga o'tish",
@@ -273,7 +284,30 @@
       "messageTooLong": "Savol juda uzun (500 belgigacha)",
       "fileEmpty": "Fayl bo'sh",
       "fileTooLarge": "Fayl juda katta (eng ko'pi bilan {size})",
-      "fileType": "Bu fayl turi qabul qilinmaydi"
+      "fileType": "Bu fayl turi qabul qilinmaydi",
+      "dateInvalid": "Sanani to'g'ri kiriting",
+      "amountInvalid": "Summani to'g'ri kiriting (0 yoki undan katta)",
+      "qtyInvalid": "Miqdorni to'g'ri kiriting (butun son)",
+      "phoneInvalid": "Telefon raqami noto'g'ri",
+      "textTooLong": "Matn juda uzun",
+      "typeRequired": "Turini tanlang",
+      "statusRequired": "Holatni tanlang",
+      "sourceRequired": "Manbani tanlang",
+      "stageRequired": "Bosqichni tanlang",
+      "customerRequired": "Mijozni tanlang",
+      "kindRequired": "Aloqa turini tanlang",
+      "summaryRequired": "Mazmunni yozing (kamida 3 belgi)",
+      "skuRequired": "Artikulni kiriting (kamida 2 belgi)",
+      "skuInvalid": "Artikulda faqat harf, raqam, nuqta va chiziqcha bo'lishi mumkin",
+      "unitRequired": "O'lchov birligini tanlang",
+      "productRequired": "Mahsulotni tanlang",
+      "itemsRequired": "Kamida bitta mahsulot qo'shing",
+      "itemsTooMany": "Mahsulotlar soni juda ko'p",
+      "discountInvalid": "Chegirma 0 dan 100 gacha bo'lishi kerak",
+      "ratingInvalid": "Reyting 1 dan 5 gacha bo'lishi kerak",
+      "supplierRequired": "Yetkazib beruvchini tanlang",
+      "loadInvalid": "Yuklama 0 dan 100 gacha bo'lishi kerak",
+      "workshopRequired": "Sexni tanlang"
     }
   },
   "apiErrors": {
@@ -305,12 +339,19 @@
     "noOrganization": "Siz hech bir tashkilotga a'zo emassiz.",
     "nameTaken": "Bu nom allaqachon band.",
     "alreadyMember": "Foydalanuvchi allaqachon shu tashkilotda.",
-    "inUse": "Bu bo'limga faol a'zolar biriktirilgan.",
+    "inUse": "Bu yozuv ishlatilmoqda, o'chirib bo'lmaydi.",
     "invalidBranch": "Filial noto'g'ri tanlangan.",
     "invalidDepartment": "Bo'lim noto'g'ri tanlangan.",
     "nameRequired": "Ismni kiriting.",
     "passwordWeak": "Parol kamida 8 belgi, katta va kichik harf hamda raqamdan iborat bo'lsin.",
-    "unavailable": "Server hozircha javob bermayapti. Birozdan keyin qayta urinib ko'ring."
+    "unavailable": "Server hozircha javob bermayapti. Birozdan keyin qayta urinib ko'ring.",
+    "invalidReference": "Tanlangan bog'liq yozuv topilmadi.",
+    "skuTaken": "Bu artikul (SKU) allaqachon mavjud.",
+    "quoteNotAccepted": "Buyurtma faqat qabul qilingan taklifdan yaratiladi.",
+    "insufficientStock": "Omborda yetarli miqdor yo'q.",
+    "productInactive": "Faol bo'lmagan mahsulotni qo'shib bo'lmaydi.",
+    "hasRecords": "Bu yozuvga bog'liq lead, taklif yoki buyurtmalar bor. Avval ularni o'chiring.",
+    "producedTooMuch": "Tayyor miqdor rejadan oshmasligi va brak tayyor sondan ko'p bo'lmasligi kerak."
   },
   "users": {
     "title": "Foydalanuvchilar",
@@ -470,7 +511,7 @@
   },
   "team": {
     "title": "Mening jamoam",
-    "subtitle": "Sizga biriktirilgan xodimlar va ularning yuklamasi. Xodim qo'shish faqat admin huquqida.",
+    "subtitle": "Sizga biriktirilgan xodimlar, ularning ish holati, muddatlari va faoliyat tarixi. Xodim qo'shish faqat admin huquqida.",
     "caption": "Jamoa jadvali",
     "columns": {
       "member": "Xodim",
@@ -478,13 +519,41 @@
       "open": "Faol vazifalar",
       "review": "Tekshiruvda",
       "done": "Bajarilgan",
-      "actions": "Amallar"
+      "actions": "Amallar",
+      "state": "Ish holati",
+      "overdue": "Kechikkan",
+      "nextDue": "Eng yaqin muddat"
     },
     "assign": "Vazifa tayinlash",
     "assignAria": "Vazifa tayinlash: {name}",
     "empty": {
       "title": "Jamoada xodimlar yo'q",
       "text": "Xodimlarni admin sizga biriktiradi."
+    },
+    "work": {
+      "idle": "Bo'sh",
+      "active": "Ishlamoqda",
+      "busy": "Band",
+      "late": "Kechikish bor",
+      "inactive": "Faol emas"
+    },
+    "stats": {
+      "members": "Faol xodimlar",
+      "open": "Ochiq vazifalar",
+      "openHint": "Shundan tekshiruvda: {review}",
+      "overdue": "Kechikkan vazifalar",
+      "overdueHint": "Muddati o'tib, bajarilmagan",
+      "done": "Bajarilgan vazifalar"
+    },
+    "activityAria": "Faoliyat tarixi: {name}",
+    "activity": {
+      "open": "Faoliyat",
+      "title": "{name}: faoliyat tarixi",
+      "description": "Xodimga tayinlangan vazifalar va ularning oxirgi o'zgarishlari, eng yangisi birinchi.",
+      "listLabel": "Faoliyat ro'yxati",
+      "empty": "Hozircha faoliyat yo'q.",
+      "due": "Muddat: {date}",
+      "overdue": "Kechikkan"
     }
   },
   "approvals": {
@@ -734,6 +803,678 @@
   "commandCenter": {
     "reply": {
       "attached": "{count} ta fayl biriktirildi: {names}. Namunaviy rejimda fayl mazmuni o'qilmaydi; haqiqiy AI ulanganda matnli fayllar (TXT, CSV) o'qiladi."
+    }
+  },
+  "biz": {
+    "common": {
+      "currency": "so'm",
+      "edit": "Tahrirlash",
+      "delete": "O'chirish",
+      "actions": "Amallar",
+      "aria": "{action}: {name}",
+      "all": "Hammasi",
+      "none": "Tanlanmagan",
+      "open": "Ochish"
+    },
+    "customers": {
+      "title": "Mijozlar (CRM)",
+      "subtitle": {
+        "admin": "Tashkilotdagi barcha mijozlar. Namuna ma'lumotlar.",
+        "manager": "Tashkilotdagi barcha mijozlar. Namuna ma'lumotlar.",
+        "employee": "Siz mas'ul bo'lgan mijozlar. Namuna ma'lumotlar."
+      },
+      "caption": "Mijozlar ro'yxati",
+      "add": "Mijoz qo'shish",
+      "columns": {
+        "name": "Mijoz",
+        "contact": "Aloqa",
+        "city": "Shahar",
+        "status": "Holat",
+        "owner": "Mas'ul",
+        "created": "Qo'shilgan"
+      },
+      "filters": {
+        "status": "Holat",
+        "source": "Manba",
+        "type": "Turi",
+        "all": "Hammasi"
+      },
+      "status": {
+        "prospect": "Potensial",
+        "active": "Faol",
+        "vip": "VIP",
+        "inactive": "Nofaol"
+      },
+      "source": {
+        "web": "Sayt",
+        "referral": "Tavsiya",
+        "ads": "Reklama",
+        "cold": "Sovuq qo'ng'iroq",
+        "event": "Tadbir"
+      },
+      "type": {
+        "company": "Kompaniya",
+        "person": "Jismoniy shaxs"
+      },
+      "form": {
+        "createTitle": "Yangi mijoz",
+        "createDesc": "Mijoz ma'lumotlarini kiriting.",
+        "editTitle": "Mijozni tahrirlash",
+        "editDesc": "Ma'lumotlarni yangilang.",
+        "submitCreate": "Qo'shish",
+        "submitEdit": "Saqlash",
+        "name": "Nomi / ism",
+        "type": "Turi",
+        "status": "Holat",
+        "contactPerson": "Mas'ul shaxs",
+        "phone": "Telefon",
+        "phoneHint": "Masalan: +998 90 123 45 67",
+        "email": "Email",
+        "city": "Shahar",
+        "source": "Manba",
+        "notes": "Izoh"
+      },
+      "toast": {
+        "created": "Mijoz qo'shildi",
+        "updated": "Mijoz yangilandi",
+        "deleted": "Mijoz o'chirildi"
+      },
+      "empty": {
+        "title": "Hali mijozlar yo'q",
+        "text": "Birinchi mijozni qo'shing, keyin ular bilan lead va buyurtmalar yuritasiz.",
+        "filtered": "Filtrga mos mijoz topilmadi"
+      },
+      "confirm": {
+        "deleteTitle": "Mijozni o'chirish",
+        "deleteText": "«{name}» o'chirilsin? Aloqa tarixi ham o'chadi."
+      },
+      "detail": {
+        "leads": "Leadlar",
+        "noLeads": "Bu mijoz uchun lead yo'q."
+      },
+      "history": {
+        "title": "Aloqa tarixi",
+        "kind": "Aloqa turi",
+        "summary": "Nima haqida gaplashildi",
+        "placeholder": "Masalan: narx bo'yicha qo'ng'iroq, 5% chegirma so'radi.",
+        "add": "Yozuv qo'shish",
+        "added": "Aloqa yozuvi qo'shildi",
+        "removed": "Aloqa yozuvi o'chirildi",
+        "empty": "Hali aloqa yozuvlari yo'q.",
+        "remove": "O'chirish",
+        "removeAria": "Aloqa yozuvini o'chirish: {summary}",
+        "kinds": {
+          "call": "Qo'ng'iroq",
+          "meeting": "Uchrashuv",
+          "email": "Email",
+          "note": "Qaydnoma"
+        }
+      }
+    },
+    "pipeline": {
+      "title": "Lead pipeline",
+      "subtitle": {
+        "admin": "Tashkilotdagi barcha leadlar bosqichlar bo'yicha. Namuna ma'lumotlar.",
+        "manager": "Tashkilotdagi barcha leadlar bosqichlar bo'yicha. Namuna ma'lumotlar.",
+        "employee": "Siz mas'ul bo'lgan leadlar bosqichlar bo'yicha. Namuna ma'lumotlar."
+      },
+      "board": "Lead bosqichlari doskasi",
+      "search": "Lead yoki mijoz bo'yicha qidirish",
+      "owner": "Mas'ul",
+      "add": "Lead qo'shish",
+      "emptyColumn": "Bu bosqichda lead yo'q.",
+      "stage": {
+        "new": "Yangi",
+        "contacted": "Bog'lanildi",
+        "proposal": "Taklif",
+        "negotiation": "Muzokara",
+        "won": "Yutildi",
+        "lost": "Yo'qotildi"
+      },
+      "stats": {
+        "open": "Ochiq leadlar",
+        "openAmount": "Pipeline qiymati",
+        "won": "Yutilgan summa",
+        "wonCount": "{count} ta bitim",
+        "winRate": "Muvaffaqiyat darajasi"
+      },
+      "card": {
+        "close": "Yopilish",
+        "overdue": "Muddati o'tgan",
+        "reason": "Sabab",
+        "moveAria": "Bosqichni o'zgartirish: {title}"
+      },
+      "form": {
+        "createTitle": "Yangi lead",
+        "createDesc": "Potensial bitim ma'lumotlarini kiriting.",
+        "editTitle": "Leadni tahrirlash",
+        "editDesc": "Ma'lumotlarni yangilang.",
+        "submitCreate": "Qo'shish",
+        "submitEdit": "Saqlash",
+        "title": "Lead nomi",
+        "customer": "Mijoz",
+        "customerPlaceholder": "Mijozni tanlang",
+        "stage": "Bosqich",
+        "amount": "Summa (so'm)",
+        "expectedClose": "Kutilgan yopilish sanasi",
+        "lostReason": "Yo'qotish sababi"
+      },
+      "toast": {
+        "created": "Lead qo'shildi",
+        "updated": "Lead yangilandi",
+        "deleted": "Lead o'chirildi",
+        "moved": "Lead «{stage}» bosqichiga o'tdi"
+      },
+      "confirm": {
+        "deleteTitle": "Leadni o'chirish",
+        "deleteText": "«{name}» o'chirilsin?"
+      }
+    },
+    "sales": {
+      "title": "Savdo statistikasi",
+      "subtitle": {
+        "admin": "Butun tashkilot bo'yicha savdo ko'rsatkichlari. Namuna ma'lumotlar.",
+        "manager": "Butun tashkilot bo'yicha savdo ko'rsatkichlari. Namuna ma'lumotlar.",
+        "employee": "Sizning savdo ko'rsatkichlaringiz. Namuna ma'lumotlar."
+      },
+      "stats": {
+        "won": "Yutilgan bitimlar summasi",
+        "wonHint": "Yutilgan: {won}, yo'qotilgan: {lost}",
+        "winRate": "Muvaffaqiyat darajasi",
+        "open": "Ochiq pipeline",
+        "openHint": "{count} ta ochiq lead",
+        "avgDeal": "O'rtacha bitim"
+      },
+      "unit": {
+        "million": "mln",
+        "billion": "mlrd"
+      },
+      "months": {
+        "title": "Oylik yutilgan summa (oxirgi 6 oy)"
+      },
+      "funnel": {
+        "title": "Pipeline bosqichlari",
+        "count": "{count} ta"
+      },
+      "top": {
+        "title": "Eng yirik mijozlar (yutilgan summa)",
+        "deals": "{count} ta bitim"
+      },
+      "orders": {
+        "title": "Buyurtmalar",
+        "summary": "Jami {count} ta buyurtma, bekor qilinmaganlari summasi: {revenue}"
+      },
+      "owners": {
+        "title": "Menejerlar natijalari",
+        "name": "Menejer",
+        "won": "Yutilgan summa",
+        "deals": "Bitimlar",
+        "open": "Ochiq pipeline",
+        "winRate": "Muvaffaqiyat"
+      },
+      "empty": "Ma'lumot yo'q."
+    },
+    "orders": {
+      "status": {
+        "new": "Yangi",
+        "confirmed": "Tasdiqlangan",
+        "in_production": "Ishlab chiqarishda",
+        "shipped": "Jo'natilgan",
+        "delivered": "Yetkazilgan",
+        "cancelled": "Bekor qilingan"
+      },
+      "title": "Buyurtmalar",
+      "subtitle": {
+        "admin": "Tashkilotdagi barcha buyurtmalar va ularning holati.",
+        "manager": "Tashkilotdagi barcha buyurtmalar va ularning holati.",
+        "employee": "Sizning buyurtmalaringiz va ularning holati."
+      },
+      "caption": "Buyurtmalar ro'yxati",
+      "add": "Buyurtma yaratish",
+      "columns": {
+        "number": "Buyurtma",
+        "total": "Summa",
+        "status": "Holat",
+        "dueDate": "Muddat",
+        "owner": "Mas'ul",
+        "quote": "Taklif"
+      },
+      "filters": {
+        "status": "Holat",
+        "all": "Hammasi"
+      },
+      "empty": {
+        "title": "Buyurtmalar yo'q",
+        "filtered": "Filtrga mos buyurtma topilmadi",
+        "text": "Birinchi buyurtmani yarating yoki qabul qilingan taklifdan oling."
+      },
+      "form": {
+        "createTitle": "Yangi buyurtma",
+        "createDesc": "Mijoz va mahsulotlarni tanlang. Ombor qoldig'i tekshiriladi.",
+        "editTitle": "Buyurtmani tahrirlash",
+        "editDesc": "Holat va muddatni yangilang.",
+        "customer": "Mijoz",
+        "customerPlaceholder": "Mijozni tanlang",
+        "status": "Holat",
+        "dueDate": "Yetkazish muddati",
+        "total": "Jami",
+        "submitCreate": "Buyurtmani yaratish",
+        "submitEdit": "Saqlash"
+      },
+      "toast": {
+        "created": "Buyurtma yaratildi",
+        "updated": "Buyurtma saqlandi",
+        "deleted": "Buyurtma o'chirildi"
+      },
+      "confirm": {
+        "deleteTitle": "Buyurtmani o'chirish",
+        "deleteText": "{name} o'chirilsin?"
+      }
+    },
+    "documents": {
+      "items": "Qatorlar",
+      "product": "{n}-qator: mahsulot",
+      "productPlaceholder": "Mahsulotni tanlang",
+      "qty": "{n}-qator: miqdor",
+      "removeAria": "{n}-qatorni olib tashlash",
+      "remove": "Olib tashlash",
+      "unitPrice": "Narxi: {price}. Ombordagi qoldiq: {stock}",
+      "addItem": "Qator qo'shish",
+      "columns": {
+        "product": "Mahsulot",
+        "qty": "Miqdor",
+        "price": "Narxi",
+        "sum": "Summa"
+      },
+      "discount": "Chegirma: {value}%",
+      "total": "Jami"
+    },
+    "catalog": {
+      "title": "Mahsulot katalogi",
+      "subtitle": {
+        "admin": "Tashkilot mahsulotlari, narxlari va ombor qoldig'i. Namuna ma'lumotlar.",
+        "manager": "Tashkilot mahsulotlari, narxlari va ombor qoldig'i. Namuna ma'lumotlar.",
+        "employee": "Mahsulotlar va narxlar (faqat ko'rish). Namuna ma'lumotlar."
+      },
+      "caption": "Mahsulotlar ro'yxati",
+      "add": "Mahsulot qo'shish",
+      "columns": {
+        "name": "Mahsulot",
+        "category": "Toifa",
+        "price": "Narxi",
+        "stock": "Qoldiq",
+        "status": "Holat"
+      },
+      "unit": {
+        "pcs": "dona",
+        "kg": "kg",
+        "m": "m",
+        "l": "l",
+        "box": "quti"
+      },
+      "lowStock": "Kam qolgan",
+      "state": {
+        "active": "Sotuvda",
+        "inactive": "Sotuvda emas"
+      },
+      "filters": {
+        "category": "Toifa",
+        "state": "Holat",
+        "all": "Hammasi"
+      },
+      "empty": {
+        "title": "Mahsulotlar yo'q",
+        "filtered": "Filtrga mos mahsulot topilmadi",
+        "text": "Birinchi mahsulotni qo'shing.",
+        "textReadonly": "Katalogni administrator yoki menejer to'ldiradi."
+      },
+      "form": {
+        "name": "Nomi",
+        "sku": "Artikul (SKU)",
+        "skuHint": "Lotin harflari, raqamlar, - va _",
+        "category": "Toifa",
+        "unit": "O'lchov birligi",
+        "price": "Narxi (so'm)",
+        "stock": "Ombordagi qoldiq",
+        "active": "Sotuvda (takliflar va buyurtmalarda tanlanadi)",
+        "createTitle": "Yangi mahsulot",
+        "createDesc": "Mahsulot kartochkasini to'ldiring.",
+        "editTitle": "Mahsulotni tahrirlash",
+        "editDesc": "Narx o'zgarishi mavjud hujjatlarga ta'sir qilmaydi.",
+        "submitCreate": "Qo'shish",
+        "submitEdit": "Saqlash"
+      },
+      "toast": {
+        "created": "Mahsulot qo'shildi",
+        "updated": "Mahsulot saqlandi",
+        "deleted": "Mahsulot o'chirildi"
+      },
+      "confirm": {
+        "deleteTitle": "Mahsulotni o'chirish",
+        "deleteText": "«{name}» o'chirilsin? Taklif yoki buyurtmada ishlatilgan mahsulotni o'chirib bo'lmaydi."
+      }
+    },
+    "quotes": {
+      "title": "Tijoriy takliflar",
+      "subtitle": {
+        "admin": "Mijozlarga yuborilgan takliflar. Qabul qilingan taklifdan buyurtma yaratiladi.",
+        "manager": "Mijozlarga yuborilgan takliflar. Qabul qilingan taklifdan buyurtma yaratiladi.",
+        "employee": "Sizning takliflaringiz. Qabul qilingan taklifdan buyurtma yaratiladi."
+      },
+      "caption": "Tijoriy takliflar ro'yxati",
+      "add": "Taklif yaratish",
+      "columns": {
+        "number": "Taklif",
+        "total": "Summa",
+        "status": "Holat",
+        "validUntil": "Amal qiladi",
+        "owner": "Mas'ul",
+        "created": "Yaratilgan"
+      },
+      "status": {
+        "draft": "Qoralama",
+        "sent": "Yuborilgan",
+        "accepted": "Qabul qilingan",
+        "rejected": "Rad etilgan"
+      },
+      "filters": {
+        "status": "Holat",
+        "all": "Hammasi"
+      },
+      "empty": {
+        "title": "Takliflar yo'q",
+        "filtered": "Filtrga mos taklif topilmadi",
+        "text": "Mijozga birinchi tijoriy taklifni tayyorlang."
+      },
+      "form": {
+        "createTitle": "Yangi tijoriy taklif",
+        "createDesc": "Mijoz, mahsulotlar va chegirmani kiriting.",
+        "editTitle": "Taklifni tahrirlash",
+        "editDesc": "Mavjud qatorlar narxi o'zgarmaydi, yangi qatorlar joriy narxda olinadi.",
+        "customer": "Mijoz",
+        "customerPlaceholder": "Mijozni tanlang",
+        "status": "Holat",
+        "validUntil": "Amal qilish muddati",
+        "discount": "Chegirma (%)",
+        "total": "Jami",
+        "submitCreate": "Taklifni saqlash",
+        "submitEdit": "Saqlash"
+      },
+      "toast": {
+        "created": "Taklif yaratildi",
+        "updated": "Taklif saqlandi",
+        "deleted": "Taklif o'chirildi",
+        "orderCreated": "{number} asosida buyurtma yaratildi"
+      },
+      "createOrder": "Buyurtma yaratish",
+      "orderHint": "Buyurtma faqat qabul qilingan takliflardan yaratiladi.",
+      "confirm": {
+        "deleteTitle": "Taklifni o'chirish",
+        "deleteText": "{name} o'chirilsin?"
+      }
+    },
+    "suppliers": {
+      "title": "Yetkazib beruvchilar",
+      "subtitle": "Xom ashyo va xizmat yetkazib beruvchilar. Namuna ma'lumotlar.",
+      "caption": "Yetkazib beruvchilar ro'yxati",
+      "add": "Yetkazib beruvchi qo'shish",
+      "columns": {
+        "name": "Kompaniya",
+        "contact": "Aloqa",
+        "rating": "Reyting",
+        "requests": "So'rovlar",
+        "status": "Holat"
+      },
+      "status": {
+        "active": "Faol",
+        "inactive": "Nofaol"
+      },
+      "ratingAria": "Reyting: {value} / 5",
+      "filters": {
+        "status": "Holat",
+        "category": "Toifa",
+        "all": "Hammasi"
+      },
+      "empty": {
+        "title": "Yetkazib beruvchilar yo'q",
+        "filtered": "Filtrga mos yetkazib beruvchi topilmadi",
+        "text": "Birinchi yetkazib beruvchini qo'shing."
+      },
+      "form": {
+        "name": "Kompaniya nomi",
+        "contactPerson": "Mas'ul shaxs",
+        "category": "Toifa",
+        "phone": "Telefon",
+        "phoneHint": "Masalan: +998 90 123 45 67",
+        "email": "Email",
+        "rating": "Reyting (1-5)",
+        "status": "Holat",
+        "createTitle": "Yangi yetkazib beruvchi",
+        "createDesc": "Kompaniya ma'lumotlarini kiriting.",
+        "editTitle": "Yetkazib beruvchini tahrirlash",
+        "editDesc": "Ma'lumotlar xarid so'rovlarida ham yangilanadi.",
+        "submitCreate": "Qo'shish",
+        "submitEdit": "Saqlash"
+      },
+      "toast": {
+        "created": "Yetkazib beruvchi qo'shildi",
+        "updated": "Yetkazib beruvchi saqlandi",
+        "deleted": "Yetkazib beruvchi o'chirildi"
+      },
+      "confirm": {
+        "deleteTitle": "Yetkazib beruvchini o'chirish",
+        "deleteText": "«{name}» o'chirilsin? Xarid so'rovi bor yetkazib beruvchini o'chirib bo'lmaydi."
+      }
+    },
+    "purchases": {
+      "title": "Xarid so'rovlari",
+      "subtitle": {
+        "admin": "So'rovlarni tasdiqlang, buyurtma bering va qabul qiling. Namuna ma'lumotlar.",
+        "manager": "So'rov tayyorlang va tasdiqlashga yuboring. Tasdiqlashni administrator bajaradi."
+      },
+      "stats": {
+        "pending": "Tasdiqlash kutilmoqda",
+        "inProgress": "Jarayonda",
+        "received": "Qabul qilingan",
+        "rejected": "Rad etilgan"
+      },
+      "caption": "Xarid so'rovlari ro'yxati",
+      "add": "So'rov yaratish",
+      "columns": {
+        "request": "So'rov",
+        "quantity": "Miqdor",
+        "cost": "Taxminiy narx",
+        "neededBy": "Kerak muddati",
+        "requester": "Muallif",
+        "status": "Holat"
+      },
+      "status": {
+        "draft": "Qoralama",
+        "pending": "Tasdiqlash kutilmoqda",
+        "approved": "Tasdiqlangan",
+        "ordered": "Buyurtma berilgan",
+        "received": "Qabul qilingan",
+        "rejected": "Rad etilgan"
+      },
+      "unit": {
+        "pcs": "dona",
+        "kg": "kg",
+        "m": "m",
+        "l": "l",
+        "box": "quti"
+      },
+      "steps": {
+        "approved": "Tasdiqlash",
+        "rejected": "Rad etish",
+        "ordered": "Buyurtma berish",
+        "received": "Qabul qilish"
+      },
+      "stepAria": "{step}: {name}",
+      "toast": {
+        "created": "So'rov yaratildi",
+        "updated": "So'rov saqlandi",
+        "deleted": "So'rov o'chirildi",
+        "moved": {
+          "approved": "{number} tasdiqlandi",
+          "rejected": "{number} rad etildi",
+          "ordered": "{number} bo'yicha buyurtma berildi",
+          "received": "{number} qabul qilindi"
+        }
+      },
+      "filters": {
+        "status": "Holat",
+        "supplier": "Yetkazib beruvchi",
+        "all": "Hammasi"
+      },
+      "empty": {
+        "title": "Xarid so'rovlari yo'q",
+        "filtered": "Filtrga mos so'rov topilmadi",
+        "text": "Birinchi xarid so'rovini yarating."
+      },
+      "form": {
+        "title": "Nima xarid qilinadi",
+        "supplier": "Yetkazib beruvchi",
+        "supplierPlaceholder": "Yetkazib beruvchini tanlang",
+        "status": "Holat",
+        "statusHint": "Tasdiqlashni administrator bajaradi.",
+        "quantity": "Miqdor",
+        "unit": "O'lchov birligi",
+        "estimatedCost": "Taxminiy narx (so'm)",
+        "neededBy": "Kerak muddati",
+        "note": "Izoh",
+        "createTitle": "Yangi xarid so'rovi",
+        "createDesc": "Nima, qancha va qachongacha kerakligini kiriting.",
+        "editTitle": "So'rovni tahrirlash",
+        "editDesc": "Rahbar faqat qoralama va kutilayotgan so'rovlarni tahrirlaydi.",
+        "submitCreate": "Yaratish",
+        "submitEdit": "Saqlash"
+      },
+      "confirm": {
+        "deleteTitle": "So'rovni o'chirish",
+        "deleteText": "{name} o'chirilsin?"
+      }
+    },
+    "production": {
+      "title": "Ishlab chiqarish",
+      "subtitle": {
+        "admin": "Direktor uchun: reja bajarilishi, brak, sexlar yuklamasi va buyurtmalar holati. Namuna ma'lumotlar.",
+        "manager": "Ishlab chiqarish buyurtmalari va sexlar holati. Namuna ma'lumotlar."
+      },
+      "stats": {
+        "completion": "Reja bajarilishi",
+        "completionHint": "{produced} / {planned} dona",
+        "defects": "Brak darajasi",
+        "defectsHint": "{count} dona brak",
+        "active": "Faol buyurtmalar",
+        "activeHint": "Navbatda va jarayonda. Bajarilgan: {done}",
+        "late": "Kechikayotganlar",
+        "lateHint": "Kechikkan yoki muddati o'tgan"
+      },
+      "statusPanel": {
+        "title": "Ishlab chiqarish buyurtmalari holati",
+        "empty": "Ma'lumot yo'q"
+      },
+      "salesOrders": {
+        "title": "Savdo buyurtmalari holati",
+        "hint": "Mijoz buyurtmalari qaysi bosqichda ekanini ko'rsatadi."
+      },
+      "status": {
+        "queued": "Navbatda",
+        "in_progress": "Jarayonda",
+        "done": "Bajarildi",
+        "delayed": "Kechikdi"
+      },
+      "workshops": {
+        "title": "Sexlar",
+        "avgLoad": "O'rtacha yuklama: {value}% (ta'mirdagi sexlarsiz)",
+        "noLoad": "Ishlayotgan sex yo'q",
+        "add": "Sex qo'shish",
+        "empty": "Sexlar hali qo'shilmagan.",
+        "head": "Mas'ul: {name}",
+        "loadLabel": "Yuklama",
+        "loadAria": "{name} yuklamasi",
+        "capacity": "Quvvat: {value} dona/kun",
+        "active": "{count} ta faol buyurtma",
+        "status": {
+          "running": "Ishlamoqda",
+          "idle": "Bo'sh",
+          "maintenance": "Ta'mirda"
+        },
+        "form": {
+          "name": "Sex nomi",
+          "head": "Mas'ul",
+          "capacity": "Kunlik quvvat (dona)",
+          "load": "Yuklama (%)",
+          "status": "Holat",
+          "createTitle": "Yangi sex",
+          "createDesc": "Sex ma'lumotlarini kiriting.",
+          "editTitle": "Sexni tahrirlash",
+          "editDesc": "Sex nomi buyurtmalarda ham yangilanadi.",
+          "submitCreate": "Qo'shish",
+          "submitEdit": "Saqlash"
+        },
+        "toast": {
+          "created": "Sex qo'shildi",
+          "updated": "Sex saqlandi",
+          "deleted": "Sex o'chirildi"
+        },
+        "confirm": {
+          "deleteTitle": "Sexni o'chirish",
+          "deleteText": "«{name}» o'chirilsin? Buyurtmasi bor sexni o'chirib bo'lmaydi."
+        }
+      },
+      "orders": {
+        "title": "Ishlab chiqarish buyurtmalari",
+        "caption": "Ishlab chiqarish buyurtmalari ro'yxati",
+        "add": "Buyurtma qo'shish",
+        "overdue": "Muddati o'tgan",
+        "progressAria": "{name} bajarilishi",
+        "columns": {
+          "order": "Mahsulot",
+          "workshop": "Sex",
+          "progress": "Bajarilishi",
+          "defects": "Brak",
+          "due": "Muddat",
+          "status": "Holat"
+        },
+        "filters": {
+          "status": "Holat",
+          "workshop": "Sex",
+          "all": "Hammasi"
+        },
+        "empty": {
+          "title": "Ishlab chiqarish buyurtmalari yo'q",
+          "filtered": "Filtrga mos buyurtma topilmadi",
+          "text": "Birinchi ishlab chiqarish buyurtmasini qo'shing."
+        },
+        "form": {
+          "product": "Mahsulot",
+          "orderNumber": "Savdo buyurtmasi raqami",
+          "orderNumberHint": "Ixtiyoriy, masalan ORD-0003",
+          "workshop": "Sex",
+          "workshopPlaceholder": "Sexni tanlang",
+          "quantity": "Reja (dona)",
+          "produced": "Tayyor (dona)",
+          "defects": "Brak (dona)",
+          "status": "Holat",
+          "due": "Muddat",
+          "createTitle": "Yangi ishlab chiqarish buyurtmasi",
+          "createDesc": "Mahsulot, sex va rejani kiriting.",
+          "editTitle": "Buyurtmani tahrirlash",
+          "editDesc": "Tayyor va brak miqdorini yangilab boring.",
+          "submitCreate": "Qo'shish",
+          "submitEdit": "Saqlash"
+        },
+        "toast": {
+          "created": "Buyurtma qo'shildi",
+          "updated": "Buyurtma saqlandi",
+          "deleted": "Buyurtma o'chirildi"
+        },
+        "confirm": {
+          "deleteTitle": "Buyurtmani o'chirish",
+          "deleteText": "{name} o'chirilsin?"
+        }
+      }
     }
   }
 }
