@@ -311,6 +311,8 @@ test.describe("tahlil, audit, sozlamalar, rollar", () => {
   }) => {
     await loginAs(page, "admin");
     await page.goto("/uz/settings");
+    // Forma gidratsiyadan oldin to'ldirilsa, qiymat eski defaultValue bilan qo'shilib ketadi.
+    await page.waitForLoadState("networkidle");
     const company = page.getByLabel("Kompaniya nomi");
     await company.fill("E2E Kompaniya");
     await page.getByRole("button", { name: "Saqlash" }).click();

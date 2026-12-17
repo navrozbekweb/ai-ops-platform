@@ -115,6 +115,8 @@ test.describe("4. profil backenddan", () => {
     try {
       await loginAs(page, "employee");
       await page.goto("/uz/profile");
+      // Forma gidratsiyadan oldin to'ldirilsa, qiymat eski defaultValue bilan qo'shilib ketadi.
+      await page.waitForLoadState("networkidle");
       await page.getByLabel(/^To'liq ism/).fill(next);
       await page.getByRole("button", { name: "Saqlash" }).first().click();
       await expect
