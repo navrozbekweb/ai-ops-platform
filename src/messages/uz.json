@@ -1325,6 +1325,128 @@
         "deleteTitle": "So'rovni o'chirish",
         "deleteText": "{name} o'chirilsin?"
       }
+    },
+    "production": {
+      "title": "Ishlab chiqarish",
+      "subtitle": {
+        "admin": "Direktor uchun: reja bajarilishi, brak, sexlar yuklamasi va buyurtmalar holati. Namuna ma'lumotlar.",
+        "manager": "Ishlab chiqarish buyurtmalari va sexlar holati. Namuna ma'lumotlar."
+      },
+      "stats": {
+        "completion": "Reja bajarilishi",
+        "completionHint": "{produced} / {planned} dona",
+        "defects": "Brak darajasi",
+        "defectsHint": "{count} dona brak",
+        "active": "Faol buyurtmalar",
+        "activeHint": "Navbatda va jarayonda. Bajarilgan: {done}",
+        "late": "Kechikayotganlar",
+        "lateHint": "Kechikkan yoki muddati o'tgan"
+      },
+      "statusPanel": {
+        "title": "Ishlab chiqarish buyurtmalari holati",
+        "empty": "Ma'lumot yo'q"
+      },
+      "salesOrders": {
+        "title": "Savdo buyurtmalari holati",
+        "hint": "Mijoz buyurtmalari qaysi bosqichda ekanini ko'rsatadi."
+      },
+      "status": {
+        "queued": "Navbatda",
+        "in_progress": "Jarayonda",
+        "done": "Bajarildi",
+        "delayed": "Kechikdi"
+      },
+      "workshops": {
+        "title": "Sexlar",
+        "avgLoad": "O'rtacha yuklama: {value}% (ta'mirdagi sexlarsiz)",
+        "noLoad": "Ishlayotgan sex yo'q",
+        "add": "Sex qo'shish",
+        "empty": "Sexlar hali qo'shilmagan.",
+        "head": "Mas'ul: {name}",
+        "loadLabel": "Yuklama",
+        "loadAria": "{name} yuklamasi",
+        "capacity": "Quvvat: {value} dona/kun",
+        "active": "{count} ta faol buyurtma",
+        "status": {
+          "running": "Ishlamoqda",
+          "idle": "Bo'sh",
+          "maintenance": "Ta'mirda"
+        },
+        "form": {
+          "name": "Sex nomi",
+          "head": "Mas'ul",
+          "capacity": "Kunlik quvvat (dona)",
+          "load": "Yuklama (%)",
+          "status": "Holat",
+          "createTitle": "Yangi sex",
+          "createDesc": "Sex ma'lumotlarini kiriting.",
+          "editTitle": "Sexni tahrirlash",
+          "editDesc": "Sex nomi buyurtmalarda ham yangilanadi.",
+          "submitCreate": "Qo'shish",
+          "submitEdit": "Saqlash"
+        },
+        "toast": {
+          "created": "Sex qo'shildi",
+          "updated": "Sex saqlandi",
+          "deleted": "Sex o'chirildi"
+        },
+        "confirm": {
+          "deleteTitle": "Sexni o'chirish",
+          "deleteText": "«{name}» o'chirilsin? Buyurtmasi bor sexni o'chirib bo'lmaydi."
+        }
+      },
+      "orders": {
+        "title": "Ishlab chiqarish buyurtmalari",
+        "caption": "Ishlab chiqarish buyurtmalari ro'yxati",
+        "add": "Buyurtma qo'shish",
+        "overdue": "Muddati o'tgan",
+        "progressAria": "{name} bajarilishi",
+        "columns": {
+          "order": "Mahsulot",
+          "workshop": "Sex",
+          "progress": "Bajarilishi",
+          "defects": "Brak",
+          "due": "Muddat",
+          "status": "Holat"
+        },
+        "filters": {
+          "status": "Holat",
+          "workshop": "Sex",
+          "all": "Hammasi"
+        },
+        "empty": {
+          "title": "Ishlab chiqarish buyurtmalari yo'q",
+          "filtered": "Filtrga mos buyurtma topilmadi",
+          "text": "Birinchi ishlab chiqarish buyurtmasini qo'shing."
+        },
+        "form": {
+          "product": "Mahsulot",
+          "orderNumber": "Savdo buyurtmasi raqami",
+          "orderNumberHint": "Ixtiyoriy, masalan ORD-0003",
+          "workshop": "Sex",
+          "workshopPlaceholder": "Sexni tanlang",
+          "quantity": "Reja (dona)",
+          "produced": "Tayyor (dona)",
+          "defects": "Brak (dona)",
+          "status": "Holat",
+          "due": "Muddat",
+          "createTitle": "Yangi ishlab chiqarish buyurtmasi",
+          "createDesc": "Mahsulot, sex va rejani kiriting.",
+          "editTitle": "Buyurtmani tahrirlash",
+          "editDesc": "Tayyor va brak miqdorini yangilab boring.",
+          "submitCreate": "Qo'shish",
+          "submitEdit": "Saqlash"
+        },
+        "toast": {
+          "created": "Buyurtma qo'shildi",
+          "updated": "Buyurtma saqlandi",
+          "deleted": "Buyurtma o'chirildi"
+        },
+        "confirm": {
+          "deleteTitle": "Buyurtmani o'chirish",
+          "deleteText": "{name} o'chirilsin?"
+        }
+      }
     }
   }
 }

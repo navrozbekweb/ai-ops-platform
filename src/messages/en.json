@@ -1325,6 +1325,128 @@
         "deleteTitle": "Delete request",
         "deleteText": "Delete {name}?"
       }
+    },
+    "production": {
+      "title": "Production",
+      "subtitle": {
+        "admin": "For the director: plan completion, defects, workshop load and order status. Sample data.",
+        "manager": "Production orders and workshop status. Sample data."
+      },
+      "stats": {
+        "completion": "Plan completion",
+        "completionHint": "{produced} / {planned} pcs",
+        "defects": "Defect rate",
+        "defectsHint": "{count} defective pcs",
+        "active": "Active orders",
+        "activeHint": "Queued and in progress. Done: {done}",
+        "late": "Running late",
+        "lateHint": "Delayed or overdue"
+      },
+      "statusPanel": {
+        "title": "Production orders by status",
+        "empty": "No data"
+      },
+      "salesOrders": {
+        "title": "Sales orders by status",
+        "hint": "Shows which stage customer orders are in."
+      },
+      "status": {
+        "queued": "Queued",
+        "in_progress": "In progress",
+        "done": "Done",
+        "delayed": "Delayed"
+      },
+      "workshops": {
+        "title": "Workshops",
+        "avgLoad": "Average load: {value}% (excluding workshops under maintenance)",
+        "noLoad": "No active workshops",
+        "add": "Add workshop",
+        "empty": "No workshops yet.",
+        "head": "Head: {name}",
+        "loadLabel": "Load",
+        "loadAria": "{name} load",
+        "capacity": "Capacity: {value} pcs/day",
+        "active": "{count} active orders",
+        "status": {
+          "running": "Running",
+          "idle": "Idle",
+          "maintenance": "Maintenance"
+        },
+        "form": {
+          "name": "Workshop name",
+          "head": "Head",
+          "capacity": "Daily capacity (pcs)",
+          "load": "Load (%)",
+          "status": "Status",
+          "createTitle": "New workshop",
+          "createDesc": "Enter the workshop details.",
+          "editTitle": "Edit workshop",
+          "editDesc": "The name is also updated in orders.",
+          "submitCreate": "Add",
+          "submitEdit": "Save"
+        },
+        "toast": {
+          "created": "Workshop added",
+          "updated": "Workshop saved",
+          "deleted": "Workshop deleted"
+        },
+        "confirm": {
+          "deleteTitle": "Delete workshop",
+          "deleteText": "Delete “{name}”? A workshop with orders cannot be deleted."
+        }
+      },
+      "orders": {
+        "title": "Production orders",
+        "caption": "Production orders list",
+        "add": "Add order",
+        "overdue": "Overdue",
+        "progressAria": "{name} progress",
+        "columns": {
+          "order": "Product",
+          "workshop": "Workshop",
+          "progress": "Progress",
+          "defects": "Defects",
+          "due": "Due",
+          "status": "Status"
+        },
+        "filters": {
+          "status": "Status",
+          "workshop": "Workshop",
+          "all": "All"
+        },
+        "empty": {
+          "title": "No production orders",
+          "filtered": "No orders match the filters",
+          "text": "Add the first production order."
+        },
+        "form": {
+          "product": "Product",
+          "orderNumber": "Sales order number",
+          "orderNumberHint": "Optional, for example ORD-0003",
+          "workshop": "Workshop",
+          "workshopPlaceholder": "Select a workshop",
+          "quantity": "Planned (pcs)",
+          "produced": "Produced (pcs)",
+          "defects": "Defects (pcs)",
+          "status": "Status",
+          "due": "Due date",
+          "createTitle": "New production order",
+          "createDesc": "Enter the product, workshop and plan.",
+          "editTitle": "Edit order",
+          "editDesc": "Keep produced and defect counts up to date.",
+          "submitCreate": "Add",
+          "submitEdit": "Save"
+        },
+        "toast": {
+          "created": "Order added",
+          "updated": "Order saved",
+          "deleted": "Order deleted"
+        },
+        "confirm": {
+          "deleteTitle": "Delete order",
+          "deleteText": "Delete {name}?"
+        }
+      }
     }
   }
 }

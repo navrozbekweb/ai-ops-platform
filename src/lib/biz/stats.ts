@@ -6,6 +6,9 @@ import {
   type LeadStage,
   type Order,
   type OrderStatus,
+  type ProductionOrder,
+  type ProductionStatus,
+  type Workshop,
 } from "./types";
 
 export type SalesStats = {
@@ -132,5 +135,71 @@ export function salesStats(
       revenue: live.reduce((t, o) => t + o.total, 0),
       byStatus,
     },
+  };
+}
+
+export type ProductionStats = {
+  plannedQty: number;
+  producedQty: number;
+  defectQty: number;
+  /** Ishlab chiqarilgan / reja, foizda (butun); reja bo'lmasa null. */
+  completion: number | null;
+  /** Brak / ishlab chiqarilgan, foizda (bitta kasr); hali ishlab chiqarilmagan bo'lsa null. */
+  defectRate: number | null;
+  /** Navbatda va jarayonda. */
+  activeCount: number;
+  /** Kechikkan holatida yoki muddati o'tib bitmagan. */
+  lateCount: number;
+  byStatus: Record<ProductionStatus, number>;
+  /** Ta'mirda bo'lmagan sexlar o'rtacha yuklamasi, foizda. */
+  avgLoad: number | null;
+  workshops: { id: string; active: number; planned: number; produced: number }[];
+};
+
+/** Ishlab chiqarish KPI: reja bajarilishi, brak, kechikishlar va sexlar yuklamasi. */
+export function productionStats(
+  workshops: Workshop[],
+  production: ProductionOrder[],
+  today: string,
+): ProductionStats {
+  const sum = (pick: (p: ProductionOrder) => number) =>
+    production.reduce((total, p) => total + pick(p), 0);
+  const plannedQty = sum((p) => p.quantity);
+  const producedQty = sum((p) => p.produced);
+  const defectQty = sum((p) => p.defects);
+
+  const byStatus = { queued: 0, in_progress: 0, done: 0, delayed: 0 } as Record<
+    ProductionStatus,
+    number
+  >;
+  for (const p of production) byStatus[p.status] += 1;
+
+  const working = workshops.filter((w) => w.status !== "maintenance");
+  return {
+    plannedQty,
+    producedQty,
+    defectQty,
+    completion: plannedQty > 0 ? Math.round((producedQty / plannedQty) * 100) : null,
+    defectRate:
+      producedQty > 0 ? Math.round((defectQty / producedQty) * 1000) / 10 : null,
+    activeCount: byStatus.queued + byStatus.in_progress,
+    lateCount: production.filter(
+      (p) => p.status === "delayed" || (p.status !== "done" && p.due < today),
+    ).length,
+    byStatus,
+    avgLoad:
+      working.length > 0
+        ? Math.round(working.reduce((t, w) => t + w.load, 0) / working.length)
+        : null,
+    workshops: workshops.map((w) => {
+      const own = production.filter((p) => p.workshopId === w.id);
+      return {
+        id: w.id,
+        active: own.filter((p) => p.status === "queued" || p.status === "in_progress")
+          .length,
+        planned: own.reduce((t, p) => t + p.quantity, 0),
+        produced: own.reduce((t, p) => t + p.produced, 0),
+      };
+    }),
   };
 }
